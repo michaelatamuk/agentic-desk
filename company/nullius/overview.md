@@ -1,8 +1,8 @@
-# Nullius, explained simply
+﻿# Nullius, explained simply
 
-**One-page summary:** [`nullius-onepages.svg`](nullius-onepages.svg).
+**One-page summary:** [`nullius-onepages.svg`](nullius-onepages.svg). **Deck:** [`nullius-product-deck.pptx`](nullius-product-deck.pptx).
 
-*As of 28 November 2026. Sources: the repository at `main@d0c6777`, version 0.2.0, its README, concepts, standard, architecture, builder, results and supported-agent documentation. Nullius is built by another team in the company. This note is context, not our roadmap.*
+*As of 28 November 2026. Sources: the repository at `main@2fa97e0`, version 0.3.0, its README, concepts, standard, architecture, builder, results and supported-agent documentation. Nullius is built by another team in the company. This note is context, not our roadmap.*
 
 ## The short version
 
@@ -11,11 +11,12 @@
 - It uses **controls**: an empty agent (`nop`) should score nothing, and a reference answer (`oracle`) should score everything. If those checks fail, the task is suspect.
 - It brings benchmarks, agents and capabilities in through a **catalogue** and a **proof system**. A benchmark says which abilities it needs; an agent proves those abilities with a test kit; only proven pairs are offered.
 - It runs on this machine, an SSH host, several machines, containers or Harbor, and reads Nullius/Harbor jobs plus ATIF and OpenTelemetry exports.
-- It is **Beta, version 0.2.0**, Apache-2.0, Python 3.12+, with a local web UI at `127.0.0.1:5057`. It is not a model or an agent; it is the evaluation layer around them.
+- From v0.3.0, an HTTP API opens results and starts runs from another machine, and a **Leaderboard** ranks agents from the workspace's finished runs, with every score opening its evidence.
+- It is **Beta, version 0.3.0**, Apache-2.0, Python 3.12+, with a local web UI at `127.0.0.1:5057`. It is not a model or an agent; it is the evaluation layer around them.
 
 ## What it looks like
 
-![The Nullius run page: one finished run, its score, cost, tokens and a link to results](assets/nullius-run-overview.png)
+![The Nullius run page: one finished run, its score, cost, tokens and a link to results](assets/nullius-run.png)
 
 *A finished run keeps the score, the cost, the token count, the agent and the path to the evidence together.*
 
@@ -156,7 +157,7 @@ That makes it useful as a viewer for evaluation results from other teams, not on
 
 ## Status and limits
 
-- **Version 0.2.0**, classifier **Beta**. The repository is active daily; `main` was at 27 November 2026 when this note was written.
+- **Version 0.3.0**, classifier **Beta**. The repository is active daily; `main` was at 27 November 2026 when this note was written.
 - **Apache-2.0**, with bundled fonts under the SIL Open Font License.
 - **Python 3.12+**, `uv`, Docker or Podman for the container backend, and Docker for Harbor. Flask is the only runtime dependency; the backend is designed to run without Flask.
 - **Not a hosted service.** It is a local workbench with a web UI and a CLI; there is no multi-tenant leaderboard service in the repository.
@@ -207,3 +208,4 @@ The practical lesson: Nullius makes a missing capability explicit. DigitalMate a
 - Read results: `docs/results.md`
 - Supported agents: `docs/agents/supported/README.md`, `digitalmate.md`, `jiuwenswarm.md`
 - Package metadata: `pyproject.toml`
+
