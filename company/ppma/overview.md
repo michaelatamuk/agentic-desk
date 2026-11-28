@@ -1,6 +1,6 @@
 # PPMA, explained simply
 
-**One-page summary:** [`ppma-onepages.svg`](ppma-onepages.svg).
+**One-page summary:** [`ppma-onepages.svg`](ppma-onepages.svg). **Deck:** [`ppma-product-deck.pptx`](ppma-product-deck.pptx).
 
 *One document. No other reading needed. Written 28 October 2026.*
 
