@@ -1,6 +1,6 @@
 # JiuwenSwarm and agent-core, explained simply
 
-**One-page summary:** [`openjiuwen-onepages.svg`](openjiuwen-onepages.svg).
+**One-page summary:** [`openjiuwen-onepages.svg`](openjiuwen-onepages.svg). **November deck:** [`jiuwenswarm-november-2026.pptx`](jiuwenswarm-november-2026.pptx).
 
 *As of 28 November 2026. Sources: the local checkouts `agent-core@e60add22a` and `jiuwenswarm@1586ff3e7`, the pinned `agent-gateway@e4eb71be`, their READMEs, the architecture notes and the November release notes. JiuwenSwarm is the company's open platform; our team contributes to it but does not own its roadmap.*
 

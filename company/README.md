@@ -9,6 +9,7 @@ folder holds its product context; our issues, designs and release notes are in
 `../projects/openjiuwen/`.
 
 **Deck:** [`company-products.pptx`](company-products.pptx) — all 12 one-pagers and their product images, one per slide, grouped by field.
+**JiuwenSwarm November deck:** [`openjiuwen/jiuwenswarm-november-2026.pptx`](openjiuwen/jiuwenswarm-november-2026.pptx) — 15 slides on the month's team, surface and platform changes.
 
 | Folder | Product | What it is |
 |---|---|---|
