@@ -1,0 +1,543 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1600px;background:#F7F7F2;font-family:'Segoe UI',Arial,sans-serif;color:#0B1B3A}
+.slide{width:1600px;height:900px;position:relative;overflow:hidden;background:#F7F7F2;padding:46px 72px 0}
+.kicker{font-size:15px;font-weight:700;letter-spacing:.14em;color:#2563EB;text-transform:uppercase}
+h1{font-size:44px;line-height:1.04;letter-spacing:-.03em;margin:10px 0 0;font-weight:700;max-width:1450px}
+.sub{font-size:20px;color:#5B6577;margin-top:12px;max-width:1400px}
+.rule{height:2px;background:#0B1B3A;opacity:.82;margin:18px 0 0}
+.foot{position:absolute;left:72px;bottom:22px;font-size:12.5px;color:#8A92A0}
+.card{background:#fff;border:1px solid #E1E6EE;border-radius:14px}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5B6577}
+.big{font-weight:700;letter-spacing:-.04em;line-height:1;color:#0B1B3A}
+.blue{color:#2563EB}.green{color:#16A34A}.orange{color:#C2410C}.purple{color:#7C3AED}.pink{color:#DB2777}
+.ic{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.ic svg{width:30px;height:30px}
+.h2{font-size:23px;font-weight:700;letter-spacing:-.015em}
+.p{font-size:16px;line-height:1.38;color:#33415C}
+.bar{height:12px;background:#E6EBF3;border-radius:6px;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;border-radius:6px;background:#0B1B3A}
+.chip2{background:#fff;border:1px solid #E1E6EE;border-radius:10px;padding:12px 16px;font-size:14px;color:#5B6577}
+.chip2 b{font-size:21px;color:#0B1B3A;margin-left:6px}
+
+/* S02 */
+.fact{position:absolute;left:72px;width:920px;height:98px;display:flex;gap:18px;align-items:flex-start}
+.fact .h2{margin-top:2px}
+.fact .p{margin-top:4px}
+.phone{position:absolute;left:1120px;top:180px;width:340px;height:650px;background:#0B1B3A;border-radius:46px;padding:12px;box-shadow:0 22px 44px rgba(11,27,58,.22)}
+.screen{width:100%;height:100%;background:#F2F5FA;border-radius:36px;overflow:hidden;position:relative}
+.status{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:11px;font-weight:600;color:#0B1B3A}
+.appgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px;padding:12px 14px}
+.app{display:flex;flex-direction:column;align-items:center;gap:5px}
+.app .sq{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:700}
+.app span{font-size:8px;color:#33415C}
+.dock{position:absolute;left:16px;right:16px;bottom:14px;height:62px;background:#fff;border-radius:22px;display:flex;align-items:center;justify-content:space-around}
+.dock .sq{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700}
+.json{position:absolute;left:72px;top:552px;width:990px;height:250px;background:#0B1B3A;border-radius:14px;padding:20px 24px;color:#D7E2F7}
+.json .lbl{color:#8FA0BD}
+.json pre{font-family:Consolas,'Courier New',monospace;font-size:17px;line-height:1.55;margin-top:12px;white-space:pre-wrap}
+.json .k{color:#7DD3FC}.json .s{color:#86EFAC}.json .n{color:#FCD34D}
+.json .note{position:absolute;left:24px;right:24px;bottom:16px;border-top:1px solid #29406B;padding-top:10px;font-size:13px;color:#8FA0BD}
+
+/* S06 */
+.wall{position:absolute;width:460px;padding:24px 26px}
+.wall .no{font-size:14px;font-weight:700;letter-spacing:.12em;color:#8A92A0}
+.wall .h2{margin-top:10px;font-size:24px}
+.wall .big{font-size:56px;margin-top:6px}
+.wall .p{margin-top:10px;min-height:66px}
+.wall .fix{position:absolute;left:26px;right:26px;bottom:20px;border-top:1px solid #E1E6EE;padding-top:12px;font-size:14px;line-height:1.35;color:#33415C}
+.wall .fix b{color:#0B1B3A}
+
+/* S07 */
+.stat3{position:absolute;top:190px;width:460px;height:118px;padding:18px 22px;background:#fff;border:1px solid #E1E6EE;border-radius:14px}
+.stat3 .big{font-size:46px;margin-top:2px}
+.stat3 .lbl{margin-top:2px}
+.appbox{position:absolute;left:72px;top:330px;width:820px;height:430px;padding:20px 22px}
+.appbox .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px 8px;margin-top:16px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:6px}
+.tile .sq{width:56px;height:56px;border-radius:15px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px}
+.tile span{font-size:10px;color:#33415C;text-align:center}
+.tpl{position:absolute;left:920px;top:330px;width:608px;height:430px;padding:22px 24px;background:#0B1B3A;color:#fff;border-radius:14px}
+.tpl .lbl{color:#8FA0BD}
+.tpl .code{font-family:Consolas,monospace;font-size:18px;line-height:1.5;color:#E2E8F0;margin-top:12px}
+.tpl .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{background:#172B52;border:1px solid #2E4570;border-radius:99px;padding:7px 12px;font-size:13px;color:#BFD3F5}
+.chip b{color:#fff}
+.tpl .note{margin-top:16px;font-size:15px;line-height:1.4;color:#A9B4C8}
+.tpl .ok{color:#4ADE80;font-weight:700}
+
+/* S08 */
+.kpi{position:absolute;width:300px;height:145px;padding:18px 20px;background:#fff;border:1px solid #E1E6EE;border-radius:14px}
+.kpi .big{font-size:46px;margin-top:2px}
+.kpi .lbl{margin-top:4px}
+.instances{position:absolute;left:830px;top:190px;width:650px;height:520px;display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start}
+.inst{width:34px;height:24px;border-radius:4px;border:2px solid #2563EB;background:#EEF4FF;position:relative}
+.inst:after{content:"";position:absolute;left:4px;bottom:2px;width:8px;height:2px;background:#2563EB;border-radius:2px}
+.cmp{position:absolute;left:72px;top:700px;width:1456px;height:88px;background:#0B1B3A;border-radius:12px;display:flex;align-items:center;padding:0 28px;color:#fff}
+.cmp .t{font-size:21px;font-weight:700}
+.cmp .n{font-size:27px;font-weight:700;color:#4ADE80;margin-left:26px}
+.cmp .m{font-size:13px;color:#A9B4C8;margin-left:10px}
+
+/* S09 */
+.rows{position:absolute;left:72px;top:190px;width:1000px}
+.row{display:flex;align-items:center;height:56px}
+.row .nm{width:300px;font-size:17px;font-weight:600;white-space:nowrap}
+.row .tr{width:560px;height:22px;background:#E6EBF3;border-radius:6px;overflow:hidden}
+.row .fl{height:100%;background:#0B1B3A;border-radius:6px}
+.row .sc{width:80px;text-align:right;font-size:19px;font-weight:700}
+.callout{position:absolute;right:72px;top:200px;width:430px;padding:26px;background:#0B1B3A;color:#fff;border-radius:14px}
+.callout .big{font-size:58px;color:#fff;margin-top:8px}
+.callout .cap{font-size:16px;line-height:1.4;color:#C7D2E5;margin-top:8px}
+
+/* S10 */
+.panel2{position:absolute;top:180px;width:480px;height:310px;padding:24px 26px}
+.panel2 .big{font-size:50px;margin-top:6px}
+.panel2 .from{font-size:18px;color:#5B6577;margin-top:4px}
+.ring{position:absolute;right:96px;top:196px;width:270px;height:270px;border-radius:50%;background:conic-gradient(#16A34A 0 95.1%,#DCE3EC 95.1% 100%);display:flex;align-items:center;justify-content:center}
+.ring .in{width:206px;height:206px;border-radius:50%;background:#F7F7F2;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .big{font-size:50px}
+.callout2{position:absolute;left:72px;top:530px;width:1456px;padding:20px 24px;background:#fff;border:1px solid #E1E6EE;border-radius:14px;font-size:17px;line-height:1.4;color:#33415C}
+.callout2 b{color:#0B1B3A}
+
+/* S11 */
+.paper{position:absolute;left:72px;top:190px;width:520px;height:590px;background:#fff;border:1px solid #E1E6EE;border-radius:14px;box-shadow:0 18px 36px rgba(11,27,58,.10);padding:30px}
+.paper .venue{display:inline-block;background:#EAF7EF;color:#15803D;font-size:11px;font-weight:700;letter-spacing:.1em;padding:6px 10px;border-radius:99px}
+.paper h2{font-size:26px;line-height:1.2;margin-top:18px;letter-spacing:-.02em}
+.paper .auth{font-size:13px;line-height:1.5;color:#5B6577;margin-top:14px}
+.paper .id{font-family:Consolas,monospace;font-size:14px;color:#2563EB;margin-top:16px}
+.paper .line{height:1px;background:#E1E6EE;margin:18px 0}
+.paper .p{font-size:15px}
+.paper .limits{position:absolute;left:30px;right:30px;bottom:22px;border-top:1px solid #E1E6EE;padding-top:12px;font-size:13px;line-height:1.45;color:#5B6577}
+.paper .limits b{color:#0B1B3A}
+.proof{position:absolute;left:650px;width:878px;height:140px;padding:20px 24px;background:#fff;border:1px solid #E1E6EE;border-radius:14px;display:flex;gap:22px;align-items:center}
+.proof .big{font-size:46px;width:175px;flex:0 0 175px}
+.proof .h2{font-size:19px}
+.proof .p{font-size:14px;margin-top:3px}
+.links{position:absolute;left:650px;top:690px;font-size:14px;color:#5B6577}
+.links b{color:#0B1B3A}
+
+/* S12 */
+.ad{position:absolute;width:340px;height:128px;padding:18px 20px;background:#fff;border:1px solid #E1E6EE;border-radius:14px}
+.ad .badge{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px}
+.ad .nm{font-size:21px;font-weight:700;margin-top:8px}
+.ad .st{font-size:12.5px;color:#5B6577;margin-top:3px}
+.human{position:absolute;left:72px;top:520px;width:1456px;height:80px;background:#EAF7EF;border:1px solid #C9EBD4;border-radius:14px;display:flex;align-items:center;padding:0 24px;gap:16px}
+.human .h2{font-size:22px}
+.human .p{font-size:15px;margin-left:auto}
+.proc{position:absolute;left:72px;top:640px;width:1456px;height:76px;display:flex;align-items:center;gap:18px}
+.proc .bx{flex:1;height:76px;background:#fff;border:1px solid #E1E6EE;border-radius:12px;display:flex;align-items:center;padding:0 20px;font-size:17px;font-weight:600}
+.proc .ar{font-size:24px;color:#2563EB;font-weight:700}
+
+/* S13 */
+.tl{position:absolute;left:72px;top:300px;width:1456px;height:2px;background:#D5DCE7}
+.node{position:absolute;top:260px;width:220px}
+.node .dot{width:18px;height:18px;border-radius:50%;background:#2563EB;border:4px solid #F7F7F2;margin:0 auto;position:relative;z-index:2}
+.node .dt{text-align:center;font-size:13px;font-weight:700;color:#2563EB;margin-top:14px}
+.node .tx{text-align:center;font-size:15px;line-height:1.35;color:#33415C;margin-top:6px}
+.big0{position:absolute;left:72px;top:450px;width:700px;height:230px;background:#0B1B3A;border-radius:14px;color:#fff;padding:24px 28px}
+.big0 .big{font-size:82px;color:#fff}
+.big0 .p{color:#A9B4C8;font-size:17px;margin-top:6px}
+.lic{position:absolute;right:72px;top:450px;width:700px;height:230px;padding:24px 28px;background:#fff;border:1px solid #E1E6EE;border-radius:14px}
+
+/* S14 */
+.ship{position:absolute;top:190px;width:300px;height:210px;padding:20px 22px;background:#fff;border:1px solid #E1E6EE;border-radius:14px}
+.ship .chk{width:34px;height:34px;border-radius:50%;background:#16A34A;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.ship .big{font-size:34px}
+.ship .p{font-size:14.5px;margin-top:4px}
+.leftcard{position:absolute;right:72px;top:190px;width:528px;height:440px;padding:26px 28px;background:#0B1B3A;color:#fff;border-radius:14px}
+.leftcard .big{font-size:66px;color:#fff;margin-top:2px}
+.leftcard .p{color:#C7D2E5;font-size:15px;line-height:1.45}
+.leftcard .row{display:flex;gap:12px;margin-top:16px;font-size:14.5px;line-height:1.4;color:#C7D2E5}
+.leftcard .dot{width:8px;height:8px;border-radius:50%;background:#4ADE80;margin-top:6px;flex:0 0 8px}
+</style></head><body>
+
+<!-- ===== 02 ===== -->
+<section class="slide" id="s02">
+  <div class="kicker">What it is</div>
+  <h1>The phone runs in a browser and its state is stored as JSON.</h1>
+  <div class="sub">It looks like Android. Contacts, chats, orders and balances are structured data.</div>
+  <div class="rule" style="width:980px"></div>
+
+  <div class="fact" style="top:190px">
+    <div class="ic" style="background:#EEF4FF"><svg viewBox="0 0 48 48" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round"><rect x="12" y="5" width="24" height="38" rx="4"/><path d="M18 36h12"/></svg></div>
+    <div><div class="h2">Android-like screen</div><div class="p">Launcher, status bar, notifications, back, home and recent apps.</div></div>
+  </div>
+  <div class="fact" style="top:304px">
+    <div class="ic" style="background:#EAF7EF"><svg viewBox="0 0 48 48" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h-6v32h6M30 8h6v32h-6"/><path d="M24 17v14M20 31l4 4 4-4"/></svg></div>
+    <div><div class="h2">State is JSON</div><div class="p">Contacts, chats, orders, balances and settings are structured objects.</div></div>
+  </div>
+  <div class="fact" style="top:418px">
+    <div class="ic" style="background:#FFF3E8"><svg viewBox="0 0 48 48" fill="none" stroke="#C2410C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M38 24a14 14 0 11-4-10"/><path d="M38 8v10H28"/><path d="M24 16v9l6 3"/></svg></div>
+    <div><div class="h2">Reset and clone</div><div class="p">Snapshot the whole phone and fork it into identical runs.</div></div>
+  </div>
+
+  <div class="json">
+    <div class="lbl">The judge reads this, not a screenshot</div>
+    <pre>{
+  <span class="k">"balance"</span>: <span class="n">128.40</span>,
+  <span class="k">"orders"</span>: [{ <span class="k">"id"</span>: <span class="s">"A102"</span>, <span class="k">"status"</span>: <span class="s">"paid"</span> }],
+  <span class="k">"chats"</span>:  [{ <span class="k">"with"</span>: <span class="s">"Mom"</span>, <span class="k">"unread"</span>: <span class="n">2</span> }]
+}</pre>
+    <div class="note">The same snapshot is the reset point, the fork source and the judge's input.</div>
+  </div>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="status"><span>9:41</span><span>5G &nbsp; 100%</span></div>
+      <div class="appgrid">
+        <div class="app"><div class="sq" style="background:#16A34A">W</div><span>WeChat</span></div>
+        <div class="app"><div class="sq" style="background:#2563EB">A</div><span>Alipay</span></div>
+        <div class="app"><div class="sq" style="background:#EF4444">R</div><span>RedNote</span></div>
+        <div class="app"><div class="sq" style="background:#F59E0B">B</div><span>Bilibili</span></div>
+        <div class="app"><div class="sq" style="background:#0EA5E9">123</div><span>Railway</span></div>
+        <div class="app"><div class="sq" style="background:#22C55E">M</div><span>Maps</span></div>
+        <div class="app"><div class="sq" style="background:#0B1B3A">X</div><span>X</span></div>
+        <div class="app"><div class="sq" style="background:#FF4500">r</div><span>Reddit</span></div>
+        <div class="app"><div class="sq" style="background:#1DB954">S</div><span>Spotify</span></div>
+        <div class="app"><div class="sq" style="background:#7C3AED">读</div><span>WeRead</span></div>
+        <div class="app"><div class="sq" style="background:#2563EB">T</div><span>Meeting</span></div>
+        <div class="app"><div class="sq" style="background:#64748B">e</div><span>eBay</span></div>
+        <div class="app"><div class="sq" style="background:#475569">⚙</div><span>Settings</span></div>
+        <div class="app"><div class="sq" style="background:#F472B6">▣</div><span>Gallery</span></div>
+        <div class="app"><div class="sq" style="background:#38BDF8">▤</div><span>Files</span></div>
+        <div class="app"><div class="sq" style="background:#FBBF24">▦</div><span>Calendar</span></div>
+      </div>
+      <div class="dock">
+        <div class="sq" style="background:#16A34A">W</div>
+        <div class="sq" style="background:#2563EB">A</div>
+        <div class="sq" style="background:#0B1B3A">X</div>
+        <div class="sq" style="background:#64748B">e</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">MobileGym · browser-hosted Android-like simulator · 28 apps</div>
+</section>
+
+<!-- ===== 06 ===== -->
+<section class="slide" id="s06">
+  <div class="kicker">Why state matters</div>
+  <h1>Real phones cannot be read, reset or safely undone.</h1>
+  <div class="sub">A JSON world solves all three problems.</div>
+  <div class="rule"></div>
+
+  <div class="wall card" style="left:72px;top:190px;height:390px">
+    <div class="no">01 / READ</div>
+    <div class="ic" style="background:#EEF4FF;margin-top:10px"><svg viewBox="0 0 48 48" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round"><path d="M4 24s8-12 20-12 20 12 20 12-8 12-20 12S4 24 4 24z"/><circle cx="24" cy="24" r="6"/><path d="M6 6l36 36"/></svg></div>
+    <div class="h2">Can't read it</div>
+    <div class="big blue">10.2%</div>
+    <div class="lbl">VLM judge error</div>
+    <div class="p">The screen shows pixels, not balances, orders or chat history.</div>
+    <div class="fix"><b>MobileGym:</b> the judge reads the JSON state directly.</div>
+  </div>
+
+  <div class="wall card" style="left:570px;top:190px;height:390px">
+    <div class="no">02 / RESET</div>
+    <div class="ic" style="background:#EAF7EF;margin-top:10px"><svg viewBox="0 0 48 48" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M38 24a14 14 0 11-4-10"/><path d="M38 8v10H28"/></svg></div>
+    <div class="h2">Can't reset it</div>
+    <div class="big green">1 → N</div>
+    <div class="lbl">identical rollouts</div>
+    <div class="p">State sits in encrypted databases, memory caches and cloud services.</div>
+    <div class="fix"><b>MobileGym:</b> snapshot the state and fork it in milliseconds.</div>
+  </div>
+
+  <div class="wall card" style="left:1068px;top:190px;height:390px">
+    <div class="no">03 / UNDO</div>
+    <div class="ic" style="background:#FFF3E8;margin-top:10px"><svg viewBox="0 0 48 48" fill="none" stroke="#C2410C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l17 8v11c0 10-7 17-17 22C14 41 7 34 7 24V13z"/><path d="M24 16v10M24 32h.01"/></svg></div>
+    <div class="h2">Can't undo it</div>
+    <div class="big orange">$0</div>
+    <div class="lbl">real money at risk</div>
+    <div class="p">A transfer moves money; deleting an account is permanent.</div>
+    <div class="fix"><b>MobileGym:</b> every action is sandboxed and reversible.</div>
+  </div>
+
+  <div style="position:absolute;left:72px;top:620px;width:1456px;font-size:24px;line-height:1.4;color:#0B1B3A"><b>All three need the same thing:</b> the state must be readable and writable.</div>
+  <div class="foot">Sources: MobileGym paper §1 and §3; README “Why MobileGym?”</div>
+</section>
+
+<!-- ===== 07 ===== -->
+<section class="slide" id="s07">
+  <div class="kicker">Apps and tasks</div>
+  <h1>The benchmark has 28 apps and 416 task templates.</h1>
+  <div class="sub">256 templates are for testing and 160 for training. Every task has a programmatic judge.</div>
+  <div class="rule"></div>
+
+  <div class="stat3" style="left:72px"><div class="big">28</div><div class="lbl">apps · 12 daily + 16 system</div></div>
+  <div class="stat3" style="left:570px"><div class="big">416</div><div class="lbl">templates · 256 test + 160 train</div></div>
+  <div class="stat3" style="left:1068px"><div class="big">16</div><div class="lbl">actions · tap, type, swipe, back, home</div></div>
+
+  <div class="appbox card">
+    <div class="lbl">Daily apps in the simulator</div>
+    <div class="grid">
+      <div class="tile"><div class="sq" style="background:#16A34A">W</div><span>WeChat</span></div>
+      <div class="tile"><div class="sq" style="background:#2563EB">A</div><span>Alipay</span></div>
+      <div class="tile"><div class="sq" style="background:#EF4444">R</div><span>RedNote</span></div>
+      <div class="tile"><div class="sq" style="background:#F59E0B">B</div><span>Bilibili</span></div>
+      <div class="tile"><div class="sq" style="background:#0EA5E9">123</div><span>Railway 12306</span></div>
+      <div class="tile"><div class="sq" style="background:#22C55E">M</div><span>Maps</span></div>
+      <div class="tile"><div class="sq" style="background:#0B1B3A">X</div><span>X</span></div>
+      <div class="tile"><div class="sq" style="background:#FF4500">r</div><span>Reddit</span></div>
+      <div class="tile"><div class="sq" style="background:#1DB954">S</div><span>Spotify</span></div>
+      <div class="tile"><div class="sq" style="background:#7C3AED">读</div><span>WeRead</span></div>
+      <div class="tile"><div class="sq" style="background:#2563EB">T</div><span>Tencent Meeting</span></div>
+      <div class="tile"><div class="sq" style="background:#64748B">e</div><span>eBay</span></div>
+    </div>
+    <div style="position:absolute;left:22px;right:22px;bottom:18px;border-top:1px solid #E1E6EE;padding-top:12px;font-size:13px;line-height:1.5;color:#5B6577"><b style="color:#0B1B3A">System apps:</b> Launcher · Settings · Contacts · SMS · Calendar · Clock · Files · Gallery · Browser · Themes</div>
+  </div>
+
+  <div class="tpl">
+    <div class="lbl">One template becomes many tasks</div>
+    <div class="code">Buy a train ticket from {from}<br>to {to} for {passenger}.</div>
+    <div class="chips"><span class="chip">from <b>Beijing</b></span><span class="chip">to <b>Shanghai</b></span><span class="chip">passenger <b>Mom</b></span></div>
+    <div class="note">Bind the slots, inject the initial state, and run the same judge. <span class="ok">One template. Many task instances.</span></div>
+    <div style="position:absolute;left:24px;right:24px;bottom:20px;border-top:1px solid #2E4570;padding-top:12px;font-size:13px;line-height:1.5;color:#A9B4C8"><b style="color:#fff">Judge checks:</b> ticket created · route matches · passenger matches · no side effects</div>
+  </div>
+
+  <div class="foot">Source: MobileGym paper §4 and README app catalogue</div>
+</section>
+
+<!-- ===== 08 ===== -->
+<section class="slide" id="s08">
+  <div class="kicker">Parallelism and cost</div>
+  <h1>One server runs 256 phones; a full run takes six minutes.</h1>
+  <div class="sub">Each phone needs about 400 MB of memory and starts in about three seconds.</div>
+  <div class="rule" style="width:700px"></div>
+
+  <div class="kpi" style="left:72px;top:190px"><div class="big blue">256</div><div class="lbl">parallel instances</div></div>
+  <div class="kpi" style="left:392px;top:190px"><div class="big">400 MB</div><div class="lbl">RAM per instance</div></div>
+  <div class="kpi" style="left:72px;top:353px"><div class="big">50 MB</div><div class="lbl">disk per instance</div></div>
+  <div class="kpi" style="left:392px;top:353px"><div class="big green">3 s</div><div class="lbl">cold start</div></div>
+
+  <div style="position:absolute;left:72px;top:535px;width:700px;font-size:22px;line-height:1.4;color:#33415C"><b style="color:#0B1B3A">A full 256-task evaluation takes about six minutes.</b><br>One machine. No emulator farm.</div>
+
+  <div class="instances" id="instances"></div>
+
+  <div class="cmp">
+    <span class="t">Compared with a Docker AndroidWorld instance</span>
+    <span class="n">11×</span><span class="m">less memory</span>
+    <span class="n">26×</span><span class="m">faster cold start</span>
+    <span class="n">400×</span><span class="m">smaller disk</span>
+  </div>
+  <div class="foot">Source: MobileGym paper Appendix M; measured headless, one instance</div>
+</section>
+
+<!-- ===== 09 ===== -->
+<section class="slide" id="s09">
+  <div class="kicker">Leaderboard</div>
+  <h1>The best model solves 58.8% of tasks and 21.9% of the hardest.</h1>
+  <div class="sub">MobileGym-Bench, 256 test tasks. Overall success rate and the L4 frontier split.</div>
+  <div class="rule"></div>
+
+  <div class="rows">
+    <div class="row"><div class="nm">Gemini 3.1 Pro</div><div class="tr"><div class="fl" style="width:100%"></div></div><div class="sc">58.8</div></div>
+    <div class="row"><div class="nm">Doubao-Seed-2.0-Pro</div><div class="tr"><div class="fl" style="width:88.4%"></div></div><div class="sc">52.0</div></div>
+    <div class="row"><div class="nm">Qwen3.6-Plus</div><div class="tr"><div class="fl" style="width:77.7%"></div></div><div class="sc">45.7</div></div>
+    <div class="row"><div class="nm">AutoGLM-Phone-9B</div><div class="tr"><div class="fl" style="width:34.0%"></div></div><div class="sc">20.0</div></div>
+    <div class="row"><div class="nm">UI-Venus-1.5-8B</div><div class="tr"><div class="fl" style="width:26.2%"></div></div><div class="sc">15.4</div></div>
+    <div class="row"><div class="nm">GUI-Owl-1.5-8B</div><div class="tr"><div class="fl" style="width:25.7%"></div></div><div class="sc">15.1</div></div>
+    <div class="row"><div class="nm">Qwen3-VL-4B</div><div class="tr"><div class="fl" style="width:16.0%"></div></div><div class="sc">9.4</div></div>
+    <div class="row"><div class="nm" style="color:#16A34A">Qwen3-VL-4B + GRPO</div><div class="tr"><div class="fl" style="width:37.8%;background:#16A34A"></div></div><div class="sc" style="color:#16A34A">22.2</div></div>
+  </div>
+
+  <div class="callout">
+    <div class="lbl" style="color:#8FA0BD">L4 frontier · 80 tasks</div>
+    <div class="big">21.9%</div>
+    <div class="cap">Gemini 3.1 Pro is the best model, and it still fails about four in five L4 tasks.</div>
+  </div>
+
+  <div style="position:absolute;left:72px;top:690px;display:flex;gap:14px">
+    <div class="chip2">Best overall<b>58.8%</b></div>
+    <div class="chip2">Best on L4<b>21.9%</b></div>
+    <div class="chip2">4B + GRPO gain<b>+12.8 pt</b></div>
+  </div>
+
+  <div style="position:absolute;left:72px;top:790px;width:1000px;font-size:13.5px;color:#5B6577">SR = success rate. The full table also reports progress rate, false completion and unexpected side effects.</div>
+  <div class="foot">Source: MobileGym-Bench leaderboard, 256 test tasks, project-reported</div>
+</section>
+
+<!-- ===== 10 ===== -->
+<section class="slide" id="s10">
+  <div class="kicker">Sim to real</div>
+  <h1>Training in the browser kept 95.1% of its gain on a real phone.</h1>
+  <div class="sub">A GRPO run on Qwen3-VL-4B improved simulation and real-device scores on a 59-task subset.</div>
+  <div class="rule"></div>
+
+  <div class="panel2 card" style="left:72px">
+    <div class="lbl">In simulation</div>
+    <div class="big blue">76.7%</div>
+    <div class="from">from 33.9% base</div>
+    <div class="lbl" style="margin-top:12px">Base 33.9%</div><div class="bar"><i style="width:33.9%"></i></div>
+    <div class="lbl" style="margin-top:10px">Trained 76.7%</div><div class="bar"><i style="width:76.7%;background:#2563EB"></i></div>
+    <div style="margin-top:12px;font-size:15px;font-weight:700;color:#16A34A">+42.8 points</div>
+  </div>
+
+  <div class="panel2 card" style="left:572px">
+    <div class="lbl">On a Redmi Note 12 Turbo</div>
+    <div class="big green">72.9%</div>
+    <div class="from">from 32.2% base</div>
+    <div class="lbl" style="margin-top:12px">Base 32.2%</div><div class="bar"><i style="width:32.2%"></i></div>
+    <div class="lbl" style="margin-top:10px">Trained 72.9%</div><div class="bar"><i style="width:72.9%;background:#16A34A"></i></div>
+    <div style="margin-top:12px;font-size:15px;font-weight:700;color:#16A34A">+40.7 points</div>
+  </div>
+
+  <div class="ring"><div class="in"><div class="big green">95.1%</div><div class="lbl" style="margin-top:6px;text-align:center">of the gain<br>held on device</div></div></div>
+
+  <div class="callout2"><b>What the device did not have:</b> the real Reddit community required a flair tag. The base model looped on a greyed-out Post button; the trained model found the asterisk, chose a flair and posted. <b>The simulator never enforced that rule.</b></div>
+
+  <div style="position:absolute;left:72px;top:650px;display:flex;gap:12px">
+    <div class="chip2">59-task subset</div>
+    <div class="chip2">10 GRPO steps</div>
+    <div class="chip2">3× RTX Pro 6000</div>
+    <div class="chip2">96 browser instances</div>
+  </div>
+
+  <div style="position:absolute;left:72px;top:720px;width:1456px;font-size:15px;color:#5B6577">This is one subset and one device. It is evidence that the behaviour transfers, not a guarantee for every app.</div>
+  <div class="foot">Source: MobileGym paper Sim-to-Real case study</div>
+</section>
+
+<!-- ===== 11 ===== -->
+<section class="slide" id="s11">
+  <div class="kicker">The paper</div>
+  <h1>The paper reports the method, the results and the limits.</h1>
+  <div class="sub">EMNLP 2026 Main Conference. arXiv 2605.26114, version 3, 23 September 2026.</div>
+  <div class="rule"></div>
+
+  <div class="paper">
+    <span class="venue">EMNLP 2026 · MAIN</span>
+    <h2>MobileGym: A Verifiable and Highly Parallel Simulation Platform for Mobile GUI Agent Research</h2>
+    <div class="auth">Dingbang Wu, Rui Hao, Haiyang Wang, Shuzhe Wu, Han Xiao, Zhenghong Li, Bojiang Zhou, Zheng Ju, Zichen Liu, Lue Fan, Zhaoxiang Zhang</div>
+    <div class="id">arXiv:2605.26114</div>
+    <div class="line"></div>
+    <div class="p">28 apps · 416 task templates · deterministic state judges · parallel browser rollouts · a Sim-to-Real study.</div>
+    <div style="margin-top:16px;font-size:14px;line-height:1.7;color:#33415C"><b style="color:#0B1B3A">What it covers:</b><br>· the browser-hosted platform and app model<br>· the JSON state model and judge design<br>· benchmark calibration and the GRPO result</div>
+    <div class="limits"><b>Stated limits:</b> one 59-task subset and one Redmi device for the transfer result; the apps are research surrogates, not the real services.</div>
+  </div>
+
+  <div class="proof" style="top:190px">
+    <div class="big blue">0</div>
+    <div><div class="h2">false accept or reject</div><div class="p">Across the released 416-template validation suite. A VLM judge on the same real-device trajectories misjudged 10.2%.</div></div>
+  </div>
+  <div class="proof" style="top:350px">
+    <div class="big purple">+12.8</div>
+    <div><div class="h2">points in simulation</div><div class="p">Qwen3-VL-4B with GRPO moved from 9.4% to 22.2% overall success on the 256-task test set.</div></div>
+  </div>
+  <div class="proof" style="top:510px">
+    <div class="big green">95.1%</div>
+    <div><div class="h2">of the gain held on a phone</div><div class="p">+42.8 points in simulation became +40.7 points on a real Redmi Note 12 Turbo.</div></div>
+  </div>
+
+  <div class="links"><b>Paper:</b> arxiv.org/abs/2605.26114 &nbsp;·&nbsp; <b>Code:</b> github.com/Purewhiter/mobilegym &nbsp;·&nbsp; <b>Data:</b> CC BY-NC 4.0</div>
+  <div class="foot">Source: arXiv abstract, paper v3 and MobileGym project page</div>
+</section>
+
+<!-- ===== 12 ===== -->
+<section class="slide" id="s12">
+  <div class="kicker">Supported agents</div>
+  <h1>Eight model adapters ship with the benchmark.</h1>
+  <div class="sub">Any model that can choose an action can be added with about 100 lines of code.</div>
+  <div class="rule"></div>
+
+  <div class="ad card" style="left:72px;top:190px"><div class="badge" style="background:#16A34A">A</div><div class="lbl">Adapter 01</div><div class="nm">AutoGLM</div><div class="st">Open-AutoGLM style, Chinese</div></div>
+  <div class="ad card" style="left:432px;top:190px"><div class="badge" style="background:#2563EB">T</div><div class="lbl">Adapter 02</div><div class="nm">UI-TARS</div><div class="st">UI-TARS-1.5</div></div>
+  <div class="ad card" style="left:792px;top:190px"><div class="badge" style="background:#7C3AED">V</div><div class="lbl">Adapter 03</div><div class="nm">UI-Venus</div><div class="st">UI-Venus-1.5</div></div>
+  <div class="ad card" style="left:1152px;top:190px"><div class="badge" style="background:#C2410C">O</div><div class="lbl">Adapter 04</div><div class="nm">GUI-Owl</div><div class="st">GUI-Owl-1.5 Think</div></div>
+
+  <div class="ad card" style="left:72px;top:340px"><div class="badge" style="background:#0EA5E9">G</div><div class="lbl">Adapter 05</div><div class="nm">Gelab-Zero</div><div class="st">Gelab-Zero</div></div>
+  <div class="ad card" style="left:432px;top:340px"><div class="badge" style="background:#475569">{ }</div><div class="lbl">Adapter 06</div><div class="nm">Generic JSON</div><div class="st">Any model, one schema</div></div>
+  <div class="ad card" style="left:792px;top:340px"><div class="badge" style="background:#DB2777">&lt;/&gt;</div><div class="lbl">Adapter 07</div><div class="nm">Think + Answer</div><div class="st">Trained checkpoints</div></div>
+  <div class="ad card" style="left:1152px;top:340px"><div class="badge" style="background:#0B1B3A">M</div><div class="lbl">Adapter 08</div><div class="nm">MAI-UI</div><div class="st">MAI-UI style</div></div>
+
+  <div class="human">
+    <div class="h2">Human</div>
+    <div class="p">Manual control for debugging a task or a judge.</div>
+    <div style="margin-left:auto;font-size:22px;font-weight:700;color:#15803D">8 adapters + human</div>
+  </div>
+
+  <div class="proc">
+    <div class="bx">1 · Screenshot in</div><div class="ar">→</div>
+    <div class="bx">2 · Model picks one action</div><div class="ar">→</div>
+    <div class="bx">3 · State updates and is judged</div>
+  </div>
+
+  <div style="position:absolute;left:72px;top:750px;font-size:17px;color:#33415C"><b style="color:#0B1B3A">Model-agnostic:</b> a new adapter is one small file, not a new harness.</div>
+  <div class="foot">Source: MobileGym README “Supported Agents” and bench_env/agent</div>
+</section>
+
+<!-- ===== 13 ===== -->
+<section class="slide" id="s13">
+  <div class="kicker">Release and activity</div>
+  <h1>Code, benchmark and RL pipeline shipped by October 2026.</h1>
+  <div class="sub">Version 0.1.0 was the stable release; the last commit was on 9 October 2026.</div>
+  <div class="rule"></div>
+
+  <div class="tl"></div>
+  <div class="node" style="left:72px"><div class="dot"></div><div class="dt">MAY 2026</div><div class="tx">Code and benchmark released</div></div>
+  <div class="node" style="left:440px"><div class="dot"></div><div class="dt">27 JUN 2026</div><div class="tx">v0.1.0 stable; RL code added</div></div>
+  <div class="node" style="left:808px"><div class="dot" style="background:#16A34A"></div><div class="dt" style="color:#15803D">21 AUG 2026</div><div class="tx">Accepted to EMNLP 2026 Main</div></div>
+  <div class="node" style="left:1176px"><div class="dot" style="background:#C2410C"></div><div class="dt" style="color:#C2410C">9 OCT 2026</div><div class="tx">Last commit on main</div></div>
+
+  <div style="position:absolute;left:72px;top:380px;display:flex;gap:12px"><div class="chip2">77 commits</div><div class="chip2">877 stars</div><div class="chip2">146 forks</div></div>
+
+  <div class="big0">
+    <div class="lbl" style="color:#8FA0BD">Stable release</div>
+    <div class="big">v0.1.0</div>
+    <div class="p">Published on 27 June 2026. The code, the benchmark and the RL pipeline are public.</div>
+  </div>
+
+  <div class="lic">
+    <div class="lbl">Licences</div>
+    <div style="margin-top:12px;font-size:18px;line-height:1.6;color:#33415C"><b style="color:#0B1B3A">Code:</b> Apache-2.0<br><b style="color:#0B1B3A">Data:</b> CC BY-NC 4.0 — non-commercial use</div>
+    <div style="margin-top:14px;font-size:14px;line-height:1.45;color:#5B6577">The dataset is about 1.9 GB. Node 22+, Python 3.11+ and Playwright Chromium are required.</div>
+  </div>
+
+  <div style="position:absolute;left:72px;top:715px;font-size:16px;color:#33415C"><b style="color:#0B1B3A">Milestones:</b> from the repository releases, changelog and paper record.</div>
+  <div class="foot">Source: MobileGym CHANGELOG, releases and GitHub history</div>
+</section>
+<!-- ===== 14 ===== -->
+<section class="slide" id="s14">
+  <div class="kicker">Next work</div>
+  <h1>The published roadmap is complete and no new work is promised.</h1>
+  <div class="sub">The simulator, the benchmark and the RL code all shipped; no open milestone was found.</div>
+  <div class="rule"></div>
+
+  <div class="ship card" style="left:72px">
+    <div class="chk"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4 4 8-9"/></svg></div>
+    <div class="lbl">Roadmap 01</div>
+    <div class="big">Simulator</div>
+    <div class="p">Browser-hosted phone with 28 apps and JSON state.</div>
+  </div>
+  <div class="ship card" style="left:392px">
+    <div class="chk"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4 4 8-9"/></svg></div>
+    <div class="lbl">Roadmap 02</div>
+    <div class="big">Bench</div>
+    <div class="p">416 task templates, deterministic judges and a leaderboard.</div>
+  </div>
+  <div class="ship card" style="left:712px">
+    <div class="chk"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4 4 8-9"/></svg></div>
+    <div class="lbl">Roadmap 03</div>
+    <div class="big">RL code</div>
+    <div class="p">Online GRPO pipeline with parallel browser rollouts.</div>
+  </div>
+
+  <div class="leftcard">
+    <div class="lbl" style="color:#8FA0BD">Open milestones</div>
+    <div class="big">0</div>
+    <div class="p">No future roadmap and no open milestone were found in the repository.</div>
+    <div class="row"><span class="dot"></span><span><b style="color:#fff">What is left:</b> maintenance of apps, tasks and judges.</span></div>
+    <div class="row"><span class="dot"></span><span><b style="color:#fff">Unreleased changelog:</b> current fixes, not a new roadmap.</span></div>
+  </div>
+
+  <div style="position:absolute;left:72px;top:470px;width:880px;height:150px;background:#FFF3E8;border:1px solid #F5D0B0;border-radius:14px;padding:22px 24px"><div class="lbl" style="color:#C2410C">Not promised</div><div style="font-size:22px;font-weight:700;margin-top:8px">No new apps, no new benchmark split, no dated release.</div><div style="font-size:14px;color:#5B6577;margin-top:6px">The changelog lists fixes, not a roadmap.</div></div>
+  <div style="position:absolute;left:72px;top:680px;width:880px;font-size:18px;line-height:1.45;color:#33415C"><b style="color:#0B1B3A">The risk is maintenance:</b> 28 apps, 416 judges and a public leaderboard need upkeep after the paper.</div>
+  <div class="foot">Source: MobileGym README roadmap, CHANGELOG and GitHub milestones</div>
+</section>
+
+<script>
+const box = document.getElementById('instances');
+for (let i = 0; i < 256; i++) {
+  const d = document.createElement('div');
+  d.className = 'inst';
+  box.appendChild(d);
+}
+</script>
+</body></html>
