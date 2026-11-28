@@ -1,0 +1,99 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1600px;height:900px;background:#F7F7F2;font-family:'Segoe UI',Arial,sans-serif;color:#0B1B3A;overflow:hidden}
+.slide{width:1600px;height:900px;padding:50px 72px 0;position:relative}
+.kicker{font-size:15px;font-weight:700;letter-spacing:.14em;color:#2563EB;text-transform:uppercase}
+h1{font-size:50px;line-height:1.03;letter-spacing:-.03em;margin:10px 0 0;font-weight:700}
+.sub{font-size:20px;color:#5B6577;margin-top:12px}
+.rule{height:2px;background:#0B1B3A;opacity:.82;margin:18px 0 20px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tile{height:168px;border-radius:14px;padding:16px 20px;background:#fff;border:1px solid #E1E6EE;position:relative;overflow:hidden}
+.tile .icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.tile .icon svg{width:24px;height:24px}
+.tile .num{font-size:50px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.tile .num small{font-size:23px;letter-spacing:-.02em}
+.tile .lbl{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5B6577;margin-top:6px}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.panel{height:320px;border-radius:14px;padding:20px 24px;position:relative}
+.panel.green{background:#EAF7EF;border:1px solid #C9EBD4}
+.panel.blue{background:#EEF4FF;border:1px solid #CBD9F8}
+.ph{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px}
+.panel.green .ph{color:#15803D}
+.panel.blue .ph{color:#1D4ED8}
+.item{display:flex;align-items:center;gap:12px;font-size:18.5px;line-height:1.25;color:#1F2C46;margin-bottom:15px}
+.item b{font-weight:700}
+.mark{width:26px;height:26px;flex:0 0 26px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.panel.green .mark{background:#16A34A}
+.panel.blue .mark{background:#2563EB}
+.mark svg{width:15px;height:15px}
+.note{position:absolute;left:24px;right:24px;bottom:16px;font-size:13px;color:#5B6577}
+.note b{color:#0B1B3A}
+.band{position:absolute;left:72px;right:72px;bottom:78px;height:64px;border-radius:12px;background:#0B1B3A;display:flex;align-items:center;padding:0 26px;color:#fff}
+.band .lbl{font-size:11px;font-weight:700;letter-spacing:.14em;color:#8FA0BD;margin-right:24px}
+.band .name{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.band .dot{color:#4B5C7A;margin:0 14px;font-size:16px}
+.band .last{color:#4ADE80}
+.foot{position:absolute;left:72px;bottom:24px;font-size:12.5px;color:#8A92A0}
+</style></head><body>
+<div class="slide">
+  <div class="kicker">Landscape / where MobileGym sits</div>
+  <h1>One browser tab. Hundreds of phones. One exact judge.</h1>
+  <div class="sub">The edge is the combination, not any single number.</div>
+  <div class="rule"></div>
+
+  <div class="tiles">
+    <div class="tile" style="border-top:5px solid #2563EB">
+      <div class="icon" style="background:#EEF4FF"><svg viewBox="0 0 48 48" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round"><rect x="14" y="14" width="20" height="20" rx="4"/><path d="M14 20H8M14 28H8M34 20h6M34 28h6M20 14V8M28 14V8M20 34v6M28 34v6"/></svg></div>
+      <div class="num">400<small> MB</small></div>
+      <div class="lbl">per instance</div>
+    </div>
+    <div class="tile" style="border-top:5px solid #16A34A">
+      <div class="icon" style="background:#EAF7EF"><svg viewBox="0 0 48 48" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M27 4L12 27h11l-3 17 16-24H25z"/></svg></div>
+      <div class="num">3<small> s</small></div>
+      <div class="lbl">cold start</div>
+    </div>
+    <div class="tile" style="border-top:5px solid #7C3AED">
+      <div class="icon" style="background:#F2ECFF"><svg viewBox="0 0 48 48" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l18 9-18 9L6 15z"/><path d="M6 24l18 9 18-9"/><path d="M6 33l18 9 18-9"/></svg></div>
+      <div class="num">256</div>
+      <div class="lbl">parallel per server</div>
+    </div>
+    <div class="tile" style="border-top:5px solid #C2410C">
+      <div class="icon" style="background:#FFF3E8"><svg viewBox="0 0 48 48" fill="none" stroke="#C2410C" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="2" fill="#C2410C"/></svg></div>
+      <div class="num">95.1<small>%</small></div>
+      <div class="lbl">sim-to-real retention</div>
+    </div>
+  </div>
+
+  <div class="panels">
+    <div class="panel green">
+      <div class="ph">Only MobileGym combines</div>
+      <div class="item"><span class="mark"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4 4 8-9"/></svg></span><span><b>Browser-hosted</b> — no emulator or KVM</span></div>
+      <div class="item"><span class="mark"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4 4 8-9"/></svg></span><span><b>One persistent 28-app phone</b> with system UI</span></div>
+      <div class="item"><span class="mark"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4 4 8-9"/></svg></span><span><b>Forkable JSON</b> + state-diff judge</span></div>
+      <div class="item"><span class="mark"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4 4 8-9"/></svg></span><span><b>Side-effect detection</b> on every run</span></div>
+      <div class="item"><span class="mark"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4 4 8-9"/></svg></span><span><b>Sim-to-real training evidence</b></span></div>
+      <div class="note"><b>No single competitor combines all of these.</b></div>
+    </div>
+
+    <div class="panel blue">
+      <div class="ph">The others do more of</div>
+      <div class="item"><span class="mark"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5l5 5-5 5"/></svg></span><span><b>PhoneWorld</b> — real-trace reconstruction</span></div>
+      <div class="item"><span class="mark"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5l5 5-5 5"/></svg></span><span><b>MobileGym++</b> — 35 apps, 300+ tools</span></div>
+      <div class="item"><span class="mark"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5l5 5-5 5"/></svg></span><span><b>MAI-Gym</b> — 20,000 environments</span></div>
+      <div class="item"><span class="mark"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5l5 5-5 5"/></svg></span><span><b>CUA-Gym</b> — 32,122 verified tuples</span></div>
+      <div class="item"><span class="mark"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5l5 5-5 5"/></svg></span><span><b>MobileWorld</b> — harder realistic tasks</span></div>
+      <div class="note"><b>Each one is stronger on a single axis.</b></div>
+    </div>
+  </div>
+
+  <div class="band">
+    <span class="lbl">WATCH</span>
+    <span class="name">PhoneWorld</span><span class="dot">·</span>
+    <span class="name">MobileGym++ / OpenMobile-2</span><span class="dot">·</span>
+    <span class="name last">MAI-Gym</span>
+  </div>
+
+  <div class="foot">Sources: arXiv 2605.29486 · 2610.14157 · 2610.20939 · 2605.25624 · MobileGym paper 2605.26114</div>
+</div>
+</body></html>
