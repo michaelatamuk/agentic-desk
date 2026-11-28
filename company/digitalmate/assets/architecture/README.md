@@ -38,6 +38,8 @@ this folder with descriptive names for the deck.
 | `04-session-continue.png` | s08 | Live, offloaded and archived recovery material |
 | `05-run-end.png` | s09 | Tool results, Stop and the terminal state link to the original Run |
 | `06-version-binding.png` | s06 | Version chosen at startup; binding saved at session admission |
+| `07-session-execution-er.png` | feature-design | Chinese source: session, input, run and result. **Redrawn in English** for the deck. |
+| `08-memory-er.png` | feature-design | Chinese source: local and global memory. **Redrawn in English** for the deck. |
 
 `diagram-index.png` is a contact sheet of all 16 slides.
 
