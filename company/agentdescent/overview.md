@@ -1,215 +1,149 @@
-# AgentDescent, explained simply
+﻿# AgentDescent, explained simply
 
-**One-page summary:** [`agentdescent-onepages.svg`](agentdescent-onepages.svg).
+**One-page summary:** [`agentdescent-onepages.svg`](agentdescent-onepages.svg). **Deck:** [`agentdescent-product-deck.pptx`](agentdescent-product-deck.pptx).
 
-*As of 28 November 2026. Sources: the repository at `main@a52a2470`, version 0.11.0, its README, architecture, concepts, evolution, MCP, plugin, algorithm and results documentation. AgentDescent is built by another team in the company. This note is context, not our roadmap.*
+*As of 28 November 2026. Sources: the repository at `main@a52a247`, version 0.11.0, its README, architecture, concepts, data model, start, results, algorithms and release notes. AgentDescent is built by another team in the company. This note is context, not our roadmap.*
 
 ## The short version
 
-- **AgentDescent is a framework for improving the things around an agent** — prompts, skills, skill libraries, agent directories, agent code and host plugins — from examples.
-- It does **not train model weights**. It runs tasks, scores the results, asks workers to propose edits, merges the edits that survive a held-out test, and keeps the result in a git-backed ledger.
-- The core bet is **throughput**: instead of one improvement per serial loop, N workers propose in parallel and one aggregator merges their diffs.
-- You can use it from **Python** (`evolve()`), the **CLI**, an **MCP server**, or inside **Claude Code, Codex, OpenCode, DeepSeek Harness or Grok Bot**.
-- It is a **research reference implementation, not a production system**. Version 0.11.0 was released on 20 November 2026; the repository is active daily. It is MIT-licensed, with one Apache-2.0 algorithm port.
-- It ships **23 algorithm ports** (8 benchmark-faithful, 15 mechanism microports) and a **zero-key offline demo** that runs in about ten seconds.
+- **AgentDescent improves an agent artifact against your own examples.** The artifact can be a prompt, a skill directory, a skill library, an agent directory, agent code or a host plugin.
+- It runs **N workers in parallel**. Each worker starts from a version of the artifact, runs tasks, and returns a **diff plus an evidence card**.
+- One **aggregator** filters stale diffs, resolves conflicts, fuses complementary ones, checks the audit gate, and accepts a change only through a statistical test.
+- Accepted changes go into a **git-backed ledger** with a `dev` branch for fast merges and a `stable` branch for confirmed changes.
+- It is used from **Python** with one `evolve()` call, from the **CLI** with a spec, or from **Claude Code, Codex, OpenCode, DeepSeek Harness and Grok Bot** through MCP.
+- It is a **research reference implementation**, MIT licensed, version 0.11.0. It edits artifacts, not model weights.
 
-## What it looks like
+## The problem it addresses
 
-![A round: workers propose changes, one aggregator merges them, and a held-out test decides](assets/agentdescent-loop.png)
+A serial self-improvement loop makes one change per round:
 
-*One round: several workers try a change, one aggregator merges them, and a test on unseen tasks decides what is kept.*
-
-## What it is
-
-The project’s one-line description is “gradient descent, but the parameters are agents.” That is an analogy, not literal training.
-
-In normal model training, a gradient tells you how to change the weights. Here, a worker runs some tasks against an artifact, sees what failed, and proposes a **diff** — a change to a prompt, a skill file, a directory or some agent code. The diff comes with an **evidence card**: what was run, what the reward was, and why the change should help.
-
-N workers do this in parallel. One **aggregator** decides what to keep: it discards stale diffs, resolves contradictory ones, fuses complementary ones, optionally sends the candidate to an audit, and commits only if the held-out reward improves with enough statistical confidence. The artifact lives in a **git-backed ledger**, so every accepted change has a version, a parent and a history.
-
-The important consequence: **diffs do not add**. You cannot average two prompt changes. The optimizer is a discrete process of conflict resolution, fusion, acceptance and commit — not a vector sum.
-
-## The three-function contract
-
-The smallest useful run needs three things from you:
-
-1. **A way to run a task.** Call your existing agent, or a model, with the current artifact.
-2. **A way to score the output.** A reward function returning a number between 0 and 1.
-3. **A way to propose on failure.** Look at a failed rollout and say what should change.
-
-In Python it looks like this:
-
-```python
-from agentdescent import Task, evolve
-
-tasks = [Task(id=f"t{i}", prompt=f"item {i}") for i in range(12)]
-
-def reward(task, output):
-    return 1.0 if "2026" in output else 0.0
-
-def run(rendered, task):
-    return "answer" + (" 2026" if "year" in rendered else "")
-
-def propose(rendered, task, output, reward):
-    return "always state the year"
-
-result = evolve(tasks, reward, run=run, propose=propose,
-                rounds=6, n_workers=3, max_concurrency=3)
+```text
+rollout -> propose -> evaluate -> merge -> repeat
 ```
 
-`result.rendered` is the evolved artifact, `result.final_reward` is the held-out score, and `result.error` says whether the run ended cleanly. `evolve()` also accepts an `agent=` object, a `Strategy`, a `Policies` bundle, budgets and an async runtime.
+For agent tasks, the rollout and evaluation are expensive. The improvement rate is capped at one diff per iteration. AgentDescent's bet is that the bottleneck is often **throughput**, not proposal quality, so it runs many workers at once and merges their diffs.
 
-The contract is deliberately small. The framework is not a new agent loop; it is a loop around your agent that improves the artifact it runs with.
+The premise is a **hypothesis**, not consensus. It pays off only when high-value diffs are being wasted in a serial queue and verifier reliability does not collapse first. The L0 governance layer and the audit gate exist to protect the second condition.
 
 ## The loop
 
-```mermaid
-flowchart TD
-  T["Tasks + reward + agent<br/>or run/propose"] --> W["N workers<br/>snapshot the ledger, run tasks, propose diffs"]
-  W --> E["Evidence buffer<br/>diff + evidence card + base version"]
-  E --> A["Aggregator<br/>staleness · conflict · fusion · audit · acceptance"]
-  A --> L["Git-backed ledger<br/>dev and stable branches"]
-  L --> W
-  A --> V["Held-out verifier<br/>rule · learned · oracle"]
-```
+1. A **TaskScheduler** leases tasks to workers.
+2. Each **worker** takes a ledger snapshot, runs the artifact on its tasks, and proposes a **Diff** with an **EvidenceCard**.
+3. The **EvidenceBuffer** groups diffs by artifact.
+4. The **Aggregator** runs the merge pipeline: staleness filter, conflict resolution, fusion, audit gate and Beta acceptance, then a CAS commit.
+5. The **Ledger** stores the winner in git and broadcasts the changed artifact to workers.
 
-The steps in plain words:
+The repository's own architecture diagram is in [`assets/agentdescent-architecture.png`](assets/agentdescent-architecture.png).
 
-1. **Workers take a snapshot.** Each worker reads the current artifact and runs a task or a small batch. It never writes the shared ledger directly.
-2. **A worker proposes a diff.** The diff is tied to the base version it was computed against. The evidence card records the score, the task and the failure.
-3. **The aggregator filters staleness.** If the head moved while the worker was running, the diff may be accepted, rebased onto the current head and re-checked, or discarded. The shipped policies are **Full** (accept anything), **Guarded** (rebase within a tolerance) and **Reflective** (always rebase and re-verify).
-4. **It resolves conflicts and fuses.** Two workers may edit the same key in different ways; one may be dropped, or a model may merge them. Complementary edits can be fused.
-5. **An audit can veto.** Before acceptance, a candidate can be sent to an oracle with a budget. The governance layer marks the change by blast radius: L0 is frozen, L1 is fast-moving, L2 is broader. The audit is a gate, not a spot-check.
-6. **Acceptance is statistical.** The candidate is kept only if the held-out reward is likely to have improved. The default is a Beta posterior test. A candidate that merely looks better on the tasks the workers already saw does not commit.
-7. **Commit.** The accepted artifact is written to the ledger with a compare-and-swap, and the change is broadcast to the workers. The `dev` branch moves quickly; `stable` is confirmed over clean rounds.
+## A diff is not a gradient
 
-The **held-out split** is the main defence against overfitting. You give the framework tasks; it keeps some back for the gate. The worker proposes against the training side; the gate decides on the unseen side.
+A diff is proposed against a **version**, and the artifact may have moved by the time it is merged. So a diff carries:
 
-## What can evolve
+- **ops**: a key to new value map, the space the optimizer reasons over.
+- **contract_breaking**: whether the change breaks the artifact contract.
+- **author**: which worker produced it.
+- **base version**: supplied through the evidence and version vector.
 
-The artifact is not the model. It is whatever the `Strategy` says it is:
+Two diffs with disjoint keys are **fused**. Two diffs with the same key and different values **contradict** and are resolved on held-out score. A stale diff is accepted, rebased and re-verified, or discarded.
+
+## The aggregator
+
+The merge pipeline is the optimizer:
+
+| Step | What it does |
+|---|---|
+| **Staleness filter** | compares the diff's base version with the current head |
+| **Conflict resolution** | drops contradictions, keeps one value per key |
+| **Fusion** | merges complementary diffs into one candidate |
+| **Audit gate** | an oracle may veto a merge that trips the governance rule |
+| **Beta acceptance** | accepts when the posterior probability of a gain is high enough |
+| **Commit** | writes one artifact per merge with compare-and-swap |
+
+The **verifier** has three layers: rule (cheap subset), learned (noisy with uncertainty), and oracle (ground truth, budgeted). The cheap subset is fixed for the run, so candidates are always compared on the same tasks.
+
+## What can be evolved
 
 | Artifact | What changes |
 |---|---|
-| **Text prompt** | A system prompt or instruction block, often a single slot. |
-| **Skill directory** | A folder with `SKILL.md` and supporting files. |
-| **Skill library** | A multi-file library of related skills. |
-| **Agent directory** | An agent workspace: instructions, configuration, tools and assets. |
-| **Agent code** | Program code that implements an agent, gated by tests. |
-| **Host plugin** | A plugin or integration for a host such as Claude Code or DeepSeek Harness. |
+| **Text / prompt** | a system instruction or one text slot |
+| **Skill directory** | a `SKILL.md` and its reference files |
+| **Skill library** | several skills edited together |
+| **Agent directory** | a workspace of files |
+| **Agent code** | the agent's own implementation |
+| **Host plugin** | a Claude Code, Codex or DSH integration |
 
-The shipped strategies include `SingleSlot`, `AppendRules`, `KeyedRules` and `FileTree`. The key space is what the aggregator merges over; a single-slot prompt has no room for parallel merging, which is why the CLI warns that extra workers buy best-of-N selection rather than a merge.
+The same loop works on all six because the artifact only has to implement `diff`, `apply` and `evidence_eval`.
 
-## The product surfaces
+## Using it
 
-**Python.** `pip install agentdescent`, define `tasks`, `reward`, `run` and `propose`, and call `evolve()`. The package is small in dependencies — `numpy` is the only runtime dependency — and the test suite is offline and deterministic.
+**Python.** Three callbacks are the contract: `run`, `reward`, and `propose`. `evolve()` takes tasks, the callbacks, rounds, worker count and concurrency.
 
-**CLI — Path A.** The default loop is:
+**CLI.** The default path is:
 
-```text
-demo → doctor → init/plan → evolve/start → status → show → apply
+```bash
+agentdescent init ./my-skill --data cases.jsonl --out spec.json --model <model>
+agentdescent plan spec.json --probe
+agentdescent evolve spec.json --max-calls N
+agentdescent show <run_id>
+agentdescent apply <run_id> --dry-run
 ```
 
-- `agentdescent demo` runs a complete evolution offline, with no API key. It builds a skill whose rules name the wrong CSV column, runs twelve cases against a local program, and ends with held-out reward `0.000 → 1.000`; the learned rule is `rules.md -> 'COLUMN: amount'`.
-- `doctor` reports which agent CLIs and provider keys the machine has.
-- `plan` validates a spec and estimates cost; `plan --probe` sends one minimal call per model so a dead key or endpoint is refused before the run is created.
-- `evolve` runs the loop with optional `--max-calls` and `--max-usd` caps.
-- `status`, `show`, `apply` inspect and write the result. **`apply` is destructive**; it backs up first, and nothing is written back before you ask.
+`plan` validates and prices the run; `--probe` makes one minimal model call per model before a run exists. `apply` writes back only after a backup.
 
-**MCP — Path A.** The MCP server exposes the same loop to a host agent: `demo`, `doctor`, `list_algorithms`, `describe_algorithm`, `algorithm_spec`, `plan`, `start`, `status`, `show`, `apply`, `cancel`, `resume`, `diagnose`. The default MCP discovery set is deliberately small; advanced tools are opt-in with `agentdescent mcp --advanced`.
+**Agent hosts.** The MCP server exposes the same path as `doctor -> plan -> start -> apply`. It works from Claude Code, Codex, OpenCode, DeepSeek Harness and Grok Bot. Advanced tools stay hidden unless the server starts with `--advanced`.
 
-**Host plugins.** `agentdescent install dsh|claude-code|codex|opencode|grok-bot` writes a shared skill and the host’s MCP configuration. `doctor` reports whether an install is current, stale or partial; `uninstall` removes only what the installer wrote. Grok Bot has no one-click local plugin API, so its scaffold is a skill plus a documented HTTP MCP route.
+## Algorithms
 
-## Safety and governance
+The repository ports **23 published algorithms** onto the same loop, including GEPA, ACE, EvoSkill, SkillOpt, ADAS, DGM, OpenEvolve, Reflexion, TextGrad, Voyager, PromptBreeder, AFlow, Self-Refine, SICA, Godel Agent, SkillWeaver, Absolute Zero, R-Zero, Agent0, gskill, Dynamic Cheatsheet, Genesis and ERA.
 
-The project takes self-modification seriously, within the limits of a research framework:
+A named algorithm is a **mechanism slice**: it swaps the strategy, selection or acceptance policy, not the whole engine. A same-name example under `examples/` is a separate research port.
 
-- **A held-out gate** decides what is kept; the training reward alone is not enough.
-- **An audit gate** can veto a candidate before acceptance; it is not a post-commit spot-check.
-- **L0/L1/L2 governance** separates frozen, fast-moving and broader changes by blast radius.
-- **Budgets** cap calls, dollars, seconds and rollouts; a budget stop ends the run cleanly instead of overshooting.
-- **Operation identity and receipts** make retries safe: the same ID and input return the original result; different input is refused.
-- **Apply backs up first**, and credentials come from environment variables at call time, never from code or a spec.
-- **The tests are offline and deterministic**; real-model checks are opt-in and reported as not run when skipped.
+## Measured results
 
-Two limits are worth stating plainly:
-
-- **A wrong reward is optimized correctly.** If the score does not measure what you want, the framework will improve the score, not the product.
-- **It is a research reference implementation.** The README says the novelty is a narrow engineering synthesis and the throughput premise is a testable hypothesis, not community consensus. It is not a production system.
-
-## Algorithms and evidence
-
-The repository ships **23 algorithm ports**. Eight are benchmark-faithful: ACE, GEPA, EvoSkill, SkillOpt, ADAS, DGM, OpenEvolve and ERA. Fifteen are mechanism microports or analogues, including PromptBreeder, AFlow, Self-Refine, Reflexion, SICA, Gödel Agent, Voyager, SkillWeaver, Absolute Zero, R-Zero, Agent0, gskill, TextGrad, Dynamic Cheatsheet and Genesis.
-
-The measured results are on the project’s own datasets, with `deepseek-v4-flash`:
-
-- 40 HotpotQA items, 12 held out: held-out exact match **0.167 → 0.583** in four rounds (338 calls, ~25 minutes).
-- A two-step word-problem agent scored in integer cents: **0.250 → 1.000** in one round when the reflector can see the expected answer in `meta`; the learned rule generalised rather than memorised.
-- Thread parallelism with 8 threads on real API calls: **5.8×**; a whole `evolve()` run: **1.8×** on 8 workers; barrier-free dispatch: **2.65×**.
-- Gate concurrency 1 → 8: **3.6 s → 1.2 s**.
-
-These are project-reported results, not an independent audit. The results page also records the runs where there was nothing left to learn, and the cases where a difficulty knob calibrated on one model did not transfer to another.
-
-## What is product, and what is advanced
-
-The package has more modules than the default product path uses. The project’s own map is:
-
-- **Path A — evolve one artifact.** The `evolve()` / `async_evolve()` loop, strategies, policies, verifier, ledger and run store. This is what the CLI and MCP `plan/evolve/status/show/apply` use.
-- **Path B — governed release.** Trust evidence, promotion, signed release records, admission.
-- **Path C — continuous platform.** Durable loop, five-layer platform, multi-cycle campaigns.
-- **Advanced layers.** Capability growth, tenancy, operations, meta-learning and governed harness.
-
-These are control, evidence and memory layers around the same engine, not 23 different optimizers. The default path is much smaller than the repository suggests.
+- **HotpotQA**: 40 items, 12 held out. A one-call `evolve()` run took held-out exact match from **0.167 (2/12) to 0.583 (7/12)**.
+- **Offline demo**: a skill with the wrong CSV column goes from **0.000 to 1.000** held-out reward and learns `COLUMN: amount`.
+- The results page records the setting, the caveats and the runs where there was nothing left to learn.
 
 ## Status and limits
 
-- **Version:** 0.11.0, released 20 November 2026; `main` at 28 November.
-- **Licence:** MIT, with the RRSI port under Apache-2.0.
-- **Python:** 3.9+ for the library and CLI; 3.10+ for the MCP extra.
-- **Dependencies:** `numpy` for the prediction-powered estimator; the rest is standard library.
-- **Maturity:** research reference, not production; active daily; a single maintainer and an agent-heavy PR process.
-- **Not included:** a hosted service, a general workflow platform, a training system for model weights, or a guarantee that a reward/verifier is correct.
-- **Operational limits:** real runs cost model calls; `apply` changes files; host installs write configuration; self-modification needs governance, not just a good prompt.
+- **Version 0.11.0**, MIT, Python 3.9+; the MCP extra needs Python 3.10+.
+- **Research reference implementation**, not a production system.
+- The throughput premise is a **testable hypothesis**; the measured results cover selected tasks, not a leaderboard.
+- It edits artifacts, not model weights; you supply the model, the tasks and the verifier.
+- Three PPO/GRPO decision rules are implemented but **not validated** and are off by default.
+- Some scheduling components are not on the default path: the audit priority queue has no consumer, the resume queue resumes nothing, and `commit_atomic` is unused by the engines.
+- A real run calls a paid model provider; the offline demo replaces only the model.
+- `apply` writes to the target directory. It backs up first, and `--dry-run` previews the write.
 
-## How it relates to OpenDirector and our products
+## November 2026
 
-| Product | Relationship |
-|---|---|
-| **OpenDirector** | Same public repository owner (ThinkFlowLab), adjacent layer. OpenDirector is a video creation app; AgentDescent is a tool for improving the prompts, skills and agent artifacts behind such an app. In principle it could evolve OpenDirector’s built-in skills or host plugin from examples, but there is no shipped integration in either repository. |
-| **openJiuwen / JiuwenSwarm** | AgentDescent is runtime-agnostic: it can wrap a JiuwenSwarm agent in `run`/`propose` and evolve the prompt, skill or directory around it. There is no JiuwenSwarm host plugin today, and it is not built on JiuwenSwarm. |
-| **DigitalMate** | A consumer assistant app; AgentDescent is not an app. It could be used offline to improve DigitalMate’s skills or prompts, but that would be a separate integration. |
-| **PPMA** | A memory-first manager; AgentDescent could evolve its decision prompts or skill artifacts, but the two do not share a runtime today. |
-| **Orbit** | A desktop agent workspace; AgentDescent could improve the prompts and skills used inside it, but it is not part of Orbit’s runtime. |
+Three releases and 336 commits:
 
-The closest description is: **AgentDescent is a capability foundry for agents.** It sits below the app layer and above the model: it improves the artifacts an agent uses, then returns them to the host.
+- **0.9.0 (6 November)**: platform cycle (`RSIPlatform`), capability archive and scout, budgeted search, `algorithms run`, release/ops/tenancy.
+- **0.10.0 (13 November)**: skill libraries, GitHub publish and review, skill bank, HGM planner, harness manifest.
+- **0.11.0 (20 November)**: portable snapshots, run call cap, `plan --probe`, pilot and telemetry, `ArtifactSearch`.
 
-## Why it matters to us
+## What is next
 
-- **It is a concrete implementation of self-improvement with an evaluation gate.** The interesting part is not “agents edit prompts”; it is the merge, staleness, acceptance and audit machinery around that idea.
-- **It treats evaluation as the bottleneck.** Held-out gates, audit vetoes, budgets and evidence cards are the product, not extras.
-- **It is host-portable.** The same engine is exposed to Claude Code, Codex, OpenCode, DeepSeek Harness and Grok Bot, and to any Python caller.
-- **It is a useful test case for JiuwenSwarm.** If we want JiuwenSwarm skills to improve from examples, the questions AgentDescent forces are the right ones: what is the artifact, what is the reward, what is held out, what is allowed to change, and what is the evidence?
-- **It is early.** The throughput hypothesis is not settled, the 23 ports are research code, and the project says it is not production. Treat it as a reference design, not a dependency to adopt without a pilot.
+No dated roadmap was found. The open issues and unreleased changelog fragments point to:
 
-## Open questions
+- **Pilot evidence**: one evidence-bound decision surface, a claim audit, cross-model transfer (#937, #942, #948).
+- **Host-worker guard**: nested-run refusal, write-dir confinement, per-ticket budget (#963, #1082).
+- **DSH long-run handoff**: detached run and a waiting report (#964, #965).
+- **Postgres run store** (#921).
+- **PPO/GRPO decision rules** (#76) and **multi-lineage** starting points (#150).
+- **First-run safety**: call caps, probes and clearer `next` steps (unreleased fragments).
 
-- **Does merge-of-N beat best-of-N at equal budget?** The project has a baseline module for this, but the evidence is early and project-reported. Independent replication would matter.
-- **How good is the verifier?** The whole loop inherits the reward’s blind spots. A weak or gameable scorer will produce a confident, wrong artifact.
-- **Will hosts adopt it as a plugin, or will it stay a CLI/research tool?** The host integrations are thoughtful but configuration-heavy.
-- **Does the 23-port fidelity survive?** The project distinguishes benchmark-faithful ports from mechanism microports; that honesty is useful, but it also means most ports are not the full published method.
-- **Will it connect to JiuwenSwarm or OpenDirector?** Both would be natural pilot hosts, but neither is wired today.
-- **What is the production path?** v0.11 is pre-1.0; release, tenancy, governed harness and platform layers exist but are advanced, not the default.
+An issue is a proposal, not a commitment.
 
 ## Sources
 
 - README: <https://github.com/ThinkFlowLab/agentdescent>
 - Architecture: `docs/architecture.md`
 - Concepts: `docs/concepts.md`
-- `evolve()`: `docs/evolution.md`
-- MCP / CLI Path A: `docs/mcp-path-a.md`
-- Host plugins: `docs/plugins.md`
-- Algorithms: `docs/algorithms.md`
-- Self-evolution ports: `docs/self-evolution-examples.md`
-- Results: `docs/results.md`
-- Main path vs advanced modules: `docs/main-path.md`
-- Package metadata: `pyproject.toml`, `agentdescent/__init__.py`
+- Data model: `docs/data-model.md`
+- Start and CLI: `docs/start.md`, `docs/mcp-path-a.md`
+- Results: `docs/results.md`, `docs/self-evolution-examples.md`
+- Releases: `CHANGELOG.md`, `changelog.d/`
+
+
