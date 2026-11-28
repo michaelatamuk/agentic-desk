@@ -40,6 +40,18 @@ a month of changes.
 | 10 | The switch goes from the public contract to the real entry point | Not used; migration method |
 | 11–16 | AI development rules | Not used; they are about how the team works, not the product |
 
+### Diagram files in this folder
+
+![Index of the 16 English architecture slides](assets/architecture/diagram-index.png)
+
+The pages the deck uses are stored beside this brief:
+
+- [01-target-architecture.png](assets/architecture/01-target-architecture.png)
+- [02-migration-map.png](assets/architecture/02-migration-map.png)
+- [03-message-flow.png](assets/architecture/03-message-flow.png)
+- [04-session-continue.png](assets/architecture/04-session-continue.png)
+- [05-run-end.png](assets/architecture/05-run-end.png)
+
 ### Detail deck (Chinese)
 
 `docs/assets/v31-server-migration/2026-11-19-digitalmate-architecture-ci-refactor.pptx` — 22 slides.
