@@ -44,13 +44,15 @@ a month of changes.
 
 ![Index of the 16 English architecture slides](assets/architecture/diagram-index.png)
 
-The pages the deck uses are stored beside this brief:
+The source deck has 16 slides: six product diagrams and ten status, method and AI-rules pages. All 16
+are in `assets/architecture/source/` as `s01.png` … `s16.png`. The six the deck uses are:
 
 - [01-target-architecture.png](assets/architecture/01-target-architecture.png)
 - [02-migration-map.png](assets/architecture/02-migration-map.png)
 - [03-message-flow.png](assets/architecture/03-message-flow.png)
 - [04-session-continue.png](assets/architecture/04-session-continue.png)
 - [05-run-end.png](assets/architecture/05-run-end.png)
+- [06-version-binding.png](assets/architecture/06-version-binding.png)
 
 ### Detail deck (Chinese)
 
