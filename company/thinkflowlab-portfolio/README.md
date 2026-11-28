@@ -12,6 +12,6 @@ A merged deck of seven product notes, in this order:
 6. **Nullius** — a local workbench that opens every agent score into evidence.
 7. **OpenDirector** — a local workspace for making a film with AI.
 
-The order is a scope ladder: **person -> chat -> room -> platform -> improve -> prove -> create**. The deck adds a portfolio cover, a three-layer map, a divider before each product, and a closing page that shows how the pieces fit.
+The order is a scope ladder: **person -> chat -> room -> platform -> improve -> prove -> create**. The deck adds a picture-led cover, a three-layer visual index, a divider before each product, and a closing page that shows how the pieces fit. Every product has its own screenshot in the cover mosaic and the index.
 
 The product sections are the existing decks, unchanged. Their page numbers remain section-local.
