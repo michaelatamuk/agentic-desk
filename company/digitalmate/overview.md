@@ -1,6 +1,6 @@
 # DigitalMate, explained simply
 
-**One-page summary:** [`digitalmate-onepages.svg`](digitalmate-onepages.svg).
+**One-page summary:** [`digitalmate-onepages.svg`](digitalmate-onepages.svg). **November note:** [`whats-new/whats-new-2026-11.md`](whats-new/whats-new-2026-11.md). **Deck:** [`digitalmate-november-2026.pptx`](digitalmate-november-2026.pptx).
 
 *As of 15 November 2026. Sources: the repository at `main@62278b8f`, its documentation, and the
 local `orbit` checkout. This replaces the 29 October note, which was written from the public board
