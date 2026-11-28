@@ -15,6 +15,7 @@ The stills from `qa/` and `docs/qa/proofs/` are real UI captures from the reposi
 | `orbit-agent-choice.png` | Cropped from `docs/qa/proofs/pdf-handoff-review-gallery.png` | A PDF task; Orbit asks whether to bring in Claude Code or Codex before anything runs. |
 | `orbit-decision.png` | `qa/holistic/calibration/decision-card-before.png` | A decision card that asks before submitting an expense claim. |
 | `orbit-todos.png` | `qa/proof/todo-reminder-completion/after.png` | The todo surface and a reminder started by a trigger. |
+| `orbit-send-draft.png` | `docs/images/cross-app/send-draft.png` | Slack to Telegram: the draft, its source, and Approve and send. |
 | `orbit-pick-agent.gif` | `docs/images/readme/onboarding-pick.gif` | Sample animation: choosing an agent for the task. |
 | `orbit-memory.gif` | `docs/images/readme/onboarding-reads.gif` | Sample animation: a new conversation recalls a saved budget. |
 | `orbit-proactive.gif` | `docs/images/readme/onboarding-proactive.gif` | Sample animation: a scheduled check brings back an update. |

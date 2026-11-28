@@ -1,6 +1,6 @@
 # Orbit, explained simply
 
-**One-page summary:** [`orbit-onepages.svg`](orbit-onepages.svg).
+**One-page summary:** [`orbit-onepages.svg`](orbit-onepages.svg). **Deck:** [`orbit-product-deck.pptx`](orbit-product-deck.pptx).
 
 *As of 28 November 2026. Sources: the public checkout `ThinkFlowLab/orbit@d53837a` (initial commit 27 November 2026), its README, `core_functionalities.md`, `docs/orbit/shell.md`, `docs/glossary.md`, `docs/orbit/architecture.md` and `docs/readiness-audit.md`. Orbit is built by another team in the company. This note is context, not our roadmap.*
 
