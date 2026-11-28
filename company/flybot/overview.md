@@ -1,6 +1,6 @@
-# FlyBot, explained simply
+﻿# FlyBot, explained simply
 
-**One-page summary:** [`flybot-onepages.svg`](flybot-onepages.svg).
+**One-page summary:** [`flybot-onepages.svg`](flybot-onepages.svg). **Deck:** [`flybot-product-deck.pptx`](flybot-product-deck.pptx).
 
 *As of 28 November 2026. Sources: the repository at `main@31c1a7d9`, version 0.3.0, its README, architecture, DS-Bot plugin, Bot Social, runtime, acceptance and feature documentation. FlyBot is built by another team in the company. This note is context, not our roadmap.*
 
@@ -156,3 +156,4 @@ The closest description: **FlyBot is a self-hosted, multi-user workspace around 
 - Licensing: `docs/LICENSING.md`
 - Feature docs: `docs/PERSONAL_AGENT.md`, `GROUP_AGENTS.md`, `AUTOMATIONS.md`, `MEETINGS.md`, `ARTIFACTS.md`, `MEMORY.md`
 - Package version: `VERSION`
+
