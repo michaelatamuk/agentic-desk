@@ -1,6 +1,6 @@
-# MobileGym, explained simply
+﻿# MobileGym, explained simply
 
-**One-page summary:** [`mobilegym-onepages.svg`](mobilegym-onepages.svg).
+**One-page summary:** [`mobilegym-onepages.svg`](mobilegym-onepages.svg). **Deck:** [`mobilegym-product-deck.pptx`](mobilegym-product-deck.pptx).
 
 *As of 28 November 2026. Sources: the repository `Purewhiter/mobilegym` at `main@5fbd3f3`, version 0.1.0, its README, AGENTS, changelog and platform documentation. MobileGym is another team's research project. This note is context, not our roadmap.*
 
@@ -165,3 +165,4 @@ The closest description: **MobileGym is a test track for mobile GUI agents**, no
 - Task authoring: `bench_env/docs/task/TASK_AUTHORING_GUIDE.md`
 - Changelog and versioning: `CHANGELOG.md`, `docs/VERSIONING.md`
 - Package metadata: `package.json`
+
