@@ -7,7 +7,7 @@ Memory page, a reverse-engineering workbench, system-level plugins, floating app
 stricter enterprise configuration chain. About 2,200 commits landed across the two repositories in
 four weeks.
 
-*Last updated: 2026-11-28.*
+*Last updated: 2026-11-29.*
 
 ## What JiuwenSwarm is
 
@@ -33,12 +33,12 @@ Products sit on top of both and call them through the gateway or the Python API.
 A **harness** is the code that runs one agent: its prompt, its model calls and its tool loop. The
 built-in harness is the one JiuwenSwarm ships; Claude Code and Codex are external harnesses.
 
-**Coverage** — read from the newest `origin/develop` in both repositories on 28 November:
+**Coverage** — read from the newest `origin/develop` in both repositories on 29 November:
 
 | Repository | Commit | Merged | What it is |
 |---|---|---|---|
-| `agent-core` | `e60add22a` | 2026-11-28 15:38 +08:00 | MCP `call_tool` timeout forwarding |
-| `jiuwenswarm` | `1586ff3e7` | 2026-11-28 15:38 +08:00 | thinking language follows the match rule |
+| `agent-core` | `530fb6ff2` | 2026-11-28 20:22 +08:00 | latest on `develop` |
+| `jiuwenswarm` | `6689f85049` | 2026-11-29 11:29 +08:00 | latest on `develop` |
 
 Not read this edition: the enterprise deployment environments and the cloud images.
 
