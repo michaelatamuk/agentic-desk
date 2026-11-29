@@ -10,7 +10,7 @@ About **6,200 commits** and **2,300 pull-request merges** landed in the reposito
 them are tests, contracts and documentation for the split. The product-facing changes are smaller and
 more specific, and they are what this note focuses on.
 
-*As of 28 November 2026, `main@2a357f051`. Sources: the repository, its release notes for v0.1.13 and
+*As of 29 November 2026, `main@a109fd499`. Sources: the repository, its release notes for v0.1.13 and
 v0.1.14, the migration status page, and the issue tracker. DigitalMate is built by another team in the
 company; this note is context, not our roadmap.*
 
