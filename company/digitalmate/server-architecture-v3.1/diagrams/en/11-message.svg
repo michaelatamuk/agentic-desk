@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1336" height="995.5" viewBox="12 -4 1336 995.5"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#233951"/></marker></defs><rect x="12" y="-4" width="1336" height="995.5" fill="#ffffff"/><rect x="39" y="112" width="194" height="51" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="136,163 136,839" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="256.6" y="112" width="194" height="51" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="353.6,163 353.6,839" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="474.20000000000005" y="112" width="194" height="51" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="571.2,163 571.2,839" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="691.8" y="112" width="194" height="51" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="788.8,163 788.8,839" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="909.4" y="112" width="194" height="51" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="1006.4,163 1006.4,839" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="1127" y="112" width="194" height="51" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="1224,163 1224,839" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="194.03" y="177" width="101.54" height="22" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="136,204 353.6,204" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="378.24000000000007" y="217" width="168.31999999999996" height="22" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="353.6,244 571.2,244" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="599.34" y="246.92000000000002" width="161.32" height="42.16" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="571.2,284 788.8,284" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="36" y="297" width="1288" height="34" rx="0" fill="#dff3e8" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="798.39" y="339" width="198.41999999999993" height="22" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="788.8,366 1006.4,366" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="813.2299999999999" y="368.92" width="168.73999999999998" height="42.16" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="1006.4,406 788.8,406" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="903.48" y="419" width="205.83999999999992" height="22" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="788.8,446 1224,446" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="931.41" y="459" width="149.98000000000002" height="22" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="1224,486 788.8,486" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="800.14" y="488.92" width="194.91999999999993" height="42.16" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="788.8,526 1006.4,526" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="830.0299999999999" y="539" width="135.14000000000001" height="22" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="1006.4,566 788.8,566" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="36" y="579" width="1288" height="34" rx="0" fill="#dff3e8" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="608.72" y="621" width="142.56" height="22" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="788.8,648 571.2,648" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="381.74" y="650.92" width="161.32" height="42.16" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="571.2,688 353.6,688" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="153.01000000000005" y="701" width="183.57999999999996" height="22" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="353.6,728 136,728" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="36" y="855" width="1288" height="70" rx="0" fill="#f5f8fb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="36" y="51" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" fill="#233951" text-anchor="start" opacity="1"><tspan x="36" dy="0">11 / Component calls of one message</tspan></text>
+<text x="36" y="86" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="36" dy="0">The six main axes are peers. Adjacent components call through their own proxies; arrow direction separates request from return.</tspan></text>
+<text x="106.399" y="142" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#233951" text-anchor="start" opacity="1"><tspan x="106.399" dy="0">Mobile</tspan></text>
+<text x="282.82500000000005" y="142" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#233951" text-anchor="start" opacity="1"><tspan x="282.82500000000005" dy="0">Mobile Gateway</tspan></text>
+<text x="542.84" y="142" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#233951" text-anchor="start" opacity="1"><tspan x="542.84" dy="0">Router</tspan></text>
+<text x="729.823" y="142" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#233951" text-anchor="start" opacity="1"><tspan x="729.823" dy="0">Agent Service</tspan></text>
+<text x="937.2995" y="142" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#233951" text-anchor="start" opacity="1"><tspan x="937.2995" dy="0">Model Gateway</tspan></text>
+<text x="1156.8205" y="142" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#233951" text-anchor="start" opacity="1"><tspan x="1156.8205" dy="0">Plugin Gateway</tspan></text>
+<text x="211.3" y="190.5" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#233951" text-anchor="start" opacity="1"><tspan x="211.3" dy="0">User message</tspan></text>
+<text x="412.90000000000003" y="229.5" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#233951" text-anchor="start" opacity="1"><tspan x="412.90000000000003" dy="0">Authenticated message</tspan></text>
+<text x="680" y="264.92" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#233951" text-anchor="middle" opacity="1"><tspan x="680" dy="0">New / Continue(S) and</tspan><tspan x="680" dy="17.08">execution path</tspan></text>
+<text x="51" y="319" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#233951" text-anchor="start" opacity="1"><tspan x="51" dy="0">Agent Service accepts this turn. The example below is AgentCall querying a calendar; internal calls are on page 12.</tspan></text>
+<text x="848.0999999999999" y="350.5" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#233951" text-anchor="start" opacity="1"><tspan x="848.0999999999999" dy="0">Request one reasoning step</tspan></text>
+<text x="897.5999999999999" y="386.92" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#233951" text-anchor="middle" opacity="1"><tspan x="897.5999999999999" dy="0">Return a calendar tool</tspan><tspan x="897.5999999999999" dy="17.08">call</tspan></text>
+<text x="956.9" y="430.5" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#233951" text-anchor="start" opacity="1"><tspan x="956.9" dy="0">Dispatch the calendar query</tspan></text>
+<text x="948.9" y="473" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#233951" text-anchor="start" opacity="1"><tspan x="948.9" dy="0">Return the openings</tspan></text>
+<text x="897.5999999999999" y="506.92" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#233951" text-anchor="middle" opacity="1"><tspan x="897.5999999999999" dy="0">Reason again with the tool</tspan><tspan x="897.5999999999999" dy="17.08">result</tspan></text>
+<text x="864.0999999999999" y="551" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11" fill="#233951" text-anchor="start" opacity="1"><tspan x="864.0999999999999" dy="0">Return the answer</tspan></text>
+<text x="51" y="601" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#233951" text-anchor="start" opacity="1"><tspan x="51" dy="0">Agent Service publishes success only after committing the final answer and turn result.</tspan></text>
+<text x="646.5" y="632.5" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="10.5" fill="#233951" text-anchor="start" opacity="1"><tspan x="646.5" dy="0">This turn's result</tspan></text>
+<text x="462.4" y="668.92" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#233951" text-anchor="middle" opacity="1"><tspan x="462.4" dy="0">Return along the call</tspan><tspan x="462.4" dy="17.08">chain</tspan></text>
+<text x="195.3" y="713" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11" fill="#233951" text-anchor="start" opacity="1"><tspan x="195.3" dy="0">Deliver the final answer</tspan></text>
+<text x="51" y="878" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="51" dy="0">ModelCall fast path: Agent Service reasons once through the Model Gateway, then commits and returns.</tspan></text>
+<text x="51" y="903" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="51" dy="0">Here the tool returns immediately; the split admission/asynchronous case is on page 08.</tspan></text>
+<text x="36" y="964" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="36" dy="0">DigitalMate / Server target architecture v3.1 / 2026-11-05</tspan></text>
+<text x="1244" y="964" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="1244" dy="0">11 / 12</tspan></text></svg>

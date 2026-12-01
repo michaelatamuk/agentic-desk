@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1336" height="995.5" viewBox="12 -4 1336 995.5"><defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#233951"/>
+  </marker>
+</defs><rect x="12" y="-4" width="1336" height="995.5" fill="#ffffff"/><text x="36" y="51" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" fill="#233951" text-anchor="start" opacity="1"><tspan x="36" dy="0">03  /  无第三方 · New 的两条路径</tspan></text>
+<text x="36" y="86" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="36" dy="0">一条 message 表示统一输入。Router 一次决定会话归属和执行方式。</tspan></text>
+<rect x="180" y="114" width="1000" height="88" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="194" y="146" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#233951" text-anchor="start" opacity="1"><tspan x="194" dy="0">Mobile → Mobile Gateway → Router → Agent Service</tspan></text>
+<text x="194" y="174" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="194" dy="0">New：backend 经 Session Manager 创建 S，持久化绑定、用户消息和 run_id。</tspan></text>
+<polyline points="610,202 610,221" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="610,221 349,221" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="349,221 349,240" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="48" y="240" width="600" height="48" rx="0" fill="#dff3e8" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="66" y="271" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#233951" text-anchor="start" opacity="1"><tspan x="66" dy="0">ModelCall  /  快速回答</tspan></text>
+<rect x="48" y="315" width="600" height="84" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="62" y="347" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#233951" text-anchor="start" opacity="1"><tspan x="62" dy="0">组装本轮输入</tspan></text>
+<text x="62" y="375" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="62" dy="0">backend 读取新会话的首条消息。</tspan></text>
+<polyline points="349,399 349,426" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="48" y="426" width="600" height="84" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="62" y="458" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#233951" text-anchor="start" opacity="1"><tspan x="62" dy="0">一次推理</tspan></text>
+<text x="62" y="486" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="62" dy="0">backend 经 Model Gateway 发出请求，接收输出。</tspan></text>
+<polyline points="349,510 349,537" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="48" y="537" width="600" height="84" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="62" y="569" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#233951" text-anchor="start" opacity="1"><tspan x="62" dy="0">得到回答</tspan></text>
+<text x="62" y="597" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="62" dy="0">输出片段关联到本轮 run_id。</tspan></text>
+<polyline points="349,621 349,650" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="349,650 540,650" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="540,650 540,683" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<polyline points="750,202 750,221" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="750,221 1014,221" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="1014,221 1014,240" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="713" y="240" width="600" height="48" rx="0" fill="#fff0d8" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="731" y="271" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#233951" text-anchor="start" opacity="1"><tspan x="731" dy="0">AgentCall  /  默认 Harness</tspan></text>
+<rect x="713" y="315" width="600" height="84" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="727" y="347" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#233951" text-anchor="start" opacity="1"><tspan x="727" dy="0">首次打开执行态</tspan></text>
+<text x="727" y="375" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="727" dy="0">backend 调 Harness.run，交付 S 和 HostAPI。</tspan></text>
+<polyline points="1014,399 1014,426" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="713" y="426" width="600" height="84" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="727" y="458" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#233951" text-anchor="start" opacity="1"><tspan x="727" dy="0">准备并发起推理</tspan></text>
+<text x="727" y="486" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="727" dy="0">Harness 通过 context.read 取输入，再调 models.call。</tspan></text>
+<polyline points="1014,510 1014,537" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="713" y="537" width="600" height="84" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="727" y="569" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#233951" text-anchor="start" opacity="1"><tspan x="727" dy="0">完成本轮</tspan></text>
+<text x="727" y="597" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="727" dy="0">Harness 按需 context.commit，返回本轮结果。</tspan></text>
+<polyline points="1014,621 1014,650" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="1014,650 820,650" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="820,650 820,683" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="180" y="683" width="1000" height="106" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="194" y="715" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#233951" text-anchor="start" opacity="1"><tspan x="194" dy="0">Session Manager 提交回答，宿主回传结果</tspan></text>
+<text x="194" y="743" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="194" dy="0">输出片段经 Router、Mobile Gateway 回到 Mobile；最终记录提交后发布 run 终态。</tspan></text>
+<rect x="36" y="838" width="1288" height="98" rx="0" fill="#f5f8fb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="52" y="866" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#233951" text-anchor="start" opacity="1"><tspan x="52" dy="0">边界与结果</tspan></text>
+<text x="52" y="895" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="52" dy="0">同一个 session 可在后续消息中切换快慢路径。安装包与能力集合由会话绑定确定。</tspan></text>
+<text x="52" y="918" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="52" dy="0">无第三方场景使用发行版组件；Memory、邮件和日历均未启用。</tspan></text>
+<text x="36" y="964" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="36" dy="0">DigitalMate   /   Server 目标架构 v3.1   /   2026-11-05</tspan></text>
+<text x="1244" y="964" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="1244" dy="0">03 / 12</tspan></text></svg>

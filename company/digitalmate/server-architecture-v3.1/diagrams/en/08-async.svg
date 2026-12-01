@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1337" height="995.5" viewBox="11 -4 1337 995.5"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#233951"/></marker></defs><rect x="11" y="-4" width="1337" height="995.5" fill="#ffffff"/><rect x="35" y="118" width="280" height="49" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="175,167 175,806" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="371" y="118" width="280" height="49" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="511,167 511,806" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="707" y="118" width="280" height="49" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="847,167 847,806" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="1043" y="118" width="280" height="49" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="1183,167 1183,806" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="230.70000000000005" y="190" width="224.59999999999988" height="26" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="175,224 511,224" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="589.1700000000001" y="244" width="179.65999999999994" height="26" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="511,278 847,278" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="547.94" y="298" width="262.1199999999998" height="26" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="847,332 511,332" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="200.60000000000008" y="352" width="284.79999999999984" height="26" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="175,386 511,386" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="689.97" y="406" width="314.0599999999999" height="26" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="511,440 1183,440" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="650.6999999999999" y="460" width="392.6000000000001" height="26" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="1183,494 511,494" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="40" y="512" width="1280" height="35" rx="0" fill="#dff3e8" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="721.6100000000001" y="562" width="250.77999999999983" height="26" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="1183,596 511,596" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="738.4100000000001" y="616" width="217.1799999999999" height="26" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="1183,650 511,650" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="217.61000000000007" y="670" width="250.77999999999983" height="26" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="511,704 175,704" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="189.68000000000006" y="724" width="306.6399999999999" height="26" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="175,758 511,758" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="36" y="838" width="1288" height="98" rx="0" fill="#f5f8fb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="52" y="864.2" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.2" fill="#233951" text-anchor="start" opacity="1"><tspan x="52" dy="0">Execution notes</tspan></text>
+<text x="52" y="893.4" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.399999999999999" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="52" dy="0">One run may have several background actions; until both results arrive only independent work proceeds. If a tool returns directly, the ordinary tool-result path applies.</tspan></text>
+<text x="52" y="916.4" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.399999999999999" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="52" dy="0">The host associates and de-duplicates by S / run_id / action_id. Safe delivery and restart recovery must be verified per Harness.</tspan></text>
+<text x="36" y="51" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" fill="#233951" text-anchor="start" opacity="1"><tspan x="36" dy="0">08 / Mail and calendar · dual-tool asynchronous queries</tspan></text>
+<text x="36" y="86" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="36" dy="0">The user asks: &quot;find topics in customer email and list tomorrow's openings.&quot; The two reads are independent; the final combined answer needs both.</tspan></text>
+<text x="140.173" y="149" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#233951" text-anchor="start" opacity="1"><tspan x="140.173" dy="0">Harness</tspan></text>
+<text x="428.329" y="149" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#233951" text-anchor="start" opacity="1"><tspan x="428.329" dy="0">backend / HostAPI</tspan></text>
+<text x="773.923" y="149" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#233951" text-anchor="start" opacity="1"><tspan x="773.923" dy="0">Model Gateway</tspan></text>
+<text x="1111.9569999999999" y="149" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#233951" text-anchor="start" opacity="1"><tspan x="1111.9569999999999" dy="0">Plugin Gateway</tspan></text>
+<text x="224.46800000000002" y="207" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#233951" text-anchor="start" opacity="1"><tspan x="224.46800000000002" dy="0">models.call (task + two tools)</tspan></text>
+<text x="629.5" y="257" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11" fill="#233951" text-anchor="start" opacity="1"><tspan x="629.5" dy="0">One tool-selection step</tspan></text>
+<text x="557.244" y="313.5" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13.5" fill="#233951" text-anchor="start" opacity="1"><tspan x="557.244" dy="0">Return two tool calls to the Harness</tspan></text>
+<text x="232.772" y="366.5" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#233951" text-anchor="start" opacity="1"><tspan x="232.772" dy="0">tools.call × 2; the host assigns A and B</tspan></text>
+<text x="741.492" y="420" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12" fill="#233951" text-anchor="start" opacity="1"><tspan x="741.492" dy="0">Submit A (mail) / B (calendar) concurrently</tspan></text>
+<text x="721.364" y="473.5" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11.5" fill="#233951" text-anchor="start" opacity="1"><tspan x="721.364" dy="0">Accept A and B separately; hand receipts to the Harness</tspan></text>
+<text x="54" y="535" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#233951" text-anchor="start" opacity="1"><tspan x="54" dy="0">The two Connectors run independently. Accepted only means admitted; tool calls close by agreement, and completion events map by action_id.</tspan></text>
+<text x="774.908" y="575" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11" fill="#233951" text-anchor="start" opacity="1"><tspan x="774.908" dy="0">B finishes first: list of openings</tspan></text>
+<text x="773.58" y="630" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12" fill="#233951" text-anchor="start" opacity="1"><tspan x="773.58" dy="0">A finishes later: mail topics</tspan></text>
+<text x="254.988" y="684" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12" fill="#233951" text-anchor="start" opacity="1"><tspan x="254.988" dy="0">Safely deliver A's and B's results</tspan></text>
+<text x="223.316" y="738.5" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#233951" text-anchor="start" opacity="1"><tspan x="223.316" dy="0">models.call to summarise → commit → return</tspan></text>
+<text x="36" y="964" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="36" dy="0">DigitalMate / Server target architecture v3.1 / 2026-11-05</tspan></text>
+<text x="1244" y="964" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="1244" dy="0">08 / 12</tspan></text></svg>

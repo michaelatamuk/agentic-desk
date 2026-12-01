@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1336" height="995.5" viewBox="12 -4 1336 995.5"><defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#233951"/>
+  </marker>
+</defs><rect x="12" y="-4" width="1336" height="995.5" fill="#ffffff"/><text x="36" y="51" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" fill="#233951" text-anchor="start" opacity="1"><tspan x="36" dy="0">10  /  Server Runtime 启动装配</tspan></text>
+<text x="36" y="86" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="36" dy="0">按箭头从上到下读。会话身份和本轮 HostAPI 在请求到来后建立。</tspan></text>
+<rect x="138" y="117" width="1084" height="101" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="152" y="145" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#233951" text-anchor="start" opacity="1"><tspan x="152" dy="0">部署平台启动 Server Runtime</tspan></text>
+<text x="152" y="170" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="152" dy="0">同一进程承载 Router、Agent Service 与 Gateway。</tspan></text>
+<polyline points="680,219 680,253" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="138" y="260" width="1084" height="101" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="152" y="288" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#233951" text-anchor="start" opacity="1"><tspan x="152" dy="0">Server Runtime 创建组件并连接 proxy</tspan></text>
+<text x="152" y="313" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="152" dy="0">Mobile Gateway → Router → Agent Service；Agent Service 可以访问两个 Gateway。</tspan></text>
+<polyline points="680,362 680,396" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="138" y="403" width="1084" height="101" rx="0" fill="#dff3e8" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="152" y="431" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#233951" text-anchor="start" opacity="1"><tspan x="152" dy="0">Agent Service 打开 Store，解析 profile</tspan></text>
+<text x="152" y="456" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="152" dy="0">Registry 给出可选版本；宿主解析并检查选中的工作流、Harness 和插件组合。</tspan></text>
+<polyline points="680,505 680,539" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="138" y="546" width="1084" height="101" rx="0" fill="#dff3e8" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="152" y="574" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#233951" text-anchor="start" opacity="1"><tspan x="152" dy="0">Agent Service 装配选中的实现</tspan></text>
+<text x="152" y="599" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="152" dy="0">装载 Harness，准备工具与 hook 绑定。任何必需项准备失败，报告组件及原因。</tspan></text>
+<polyline points="680,648 680,682" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="138" y="689" width="1084" height="101" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="152" y="717" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#233951" text-anchor="start" opacity="1"><tspan x="152" dy="0">就绪后开放消息入口</tspan></text>
+<text x="152" y="742" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="152" dy="0">创建新 S 时记录实际生效的绑定；进入 AgentCall 时才提供 run-scoped HostAPI。</tspan></text>
+<rect x="36" y="850" width="1288" height="34" rx="0" fill="#dff3e8" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="51" y="872" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#233951" text-anchor="start" opacity="1"><tspan x="51" dy="0">注册、装配和会话绑定是三个时点。既有会话继续按其记录的版本解析。</tspan></text>
+<text x="36" y="964" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="36" dy="0">DigitalMate   /   Server 目标架构 v3.1   /   2026-11-05</tspan></text>
+<text x="1244" y="964" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="1244" dy="0">10 / 12</tspan></text></svg>

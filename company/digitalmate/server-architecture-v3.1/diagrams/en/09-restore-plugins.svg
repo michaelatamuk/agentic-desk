@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1336" height="995.5" viewBox="12 -4 1336 995.5"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#233951"/></marker></defs><rect x="12" y="-4" width="1336" height="995.5" fill="#ffffff"/><rect x="180" y="114" width="1000" height="88" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="610,202 610,221" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="610,221 349,221" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="349,221 349,240" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="48" y="240" width="600" height="48" rx="0" fill="#dff3e8" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="48" y="315" width="600" height="84" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="349,399 349,426" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="48" y="426" width="600" height="84" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="349,510 349,537" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="48" y="537" width="600" height="84" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="349,621 349,650" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="349,650 540,650" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="540,650 540,683" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<polyline points="750,202 750,221" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="750,221 1014,221" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="1014,221 1014,240" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="713" y="240" width="600" height="48" rx="0" fill="#fff0d8" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="713" y="315" width="600" height="84" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="1014,399 1014,426" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="713" y="426" width="600" height="84" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="1014,510 1014,537" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="713" y="537" width="600" height="84" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="1014,621 1014,650" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="1014,650 820,650" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<polyline points="820,650 820,683" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="180" y="683" width="1000" height="106" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="36" y="838" width="1288" height="98" rx="0" fill="#f5f8fb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="194" y="145" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#233951" text-anchor="start" opacity="1"><tspan x="194" dy="0">The Router selects Continue(S) + AgentCall</tspan></text>
+<text x="194" y="173.2" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15.2" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="194" dy="0">Session Manager reads S's original profile and capability versions and decides whether the full context or the archive summary is</tspan><tspan x="194" dy="18.544">available.</tspan></text>
+<text x="62" y="347" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#233951" text-anchor="start" opacity="1"><tspan x="62" dy="0">Recovery material</tspan></text>
+<text x="62" y="375" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="62" dy="0">Read the full context and completed tool results through HostAPI.</tspan></text>
+<text x="62" y="458" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#233951" text-anchor="start" opacity="1"><tspan x="62" dy="0">Create a new runtime</tspan></text>
+<text x="62" y="486" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="62" dy="0">Reuse the historical topic; do not replay the old mail query.</tspan></text>
+<text x="62" y="568" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#233951" text-anchor="start" opacity="1"><tspan x="62" dy="0">Query the latest openings for this turn</tspan></text>
+<text x="62" y="596.2" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15.2" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="62" dy="0">The model may select calendar.free_busy directly and query mail as needed.</tspan></text>
+<text x="727" y="347" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#233951" text-anchor="start" opacity="1"><tspan x="727" dy="0">Recovery material</tspan></text>
+<text x="727" y="375" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="727" dy="0">Read the summary and the increments after its coverage range.</tspan></text>
+<text x="727" y="455" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.999999999999996" fill="#233951" text-anchor="start" opacity="1"><tspan x="727" dy="0">Run the recovery policy</tspan></text>
+<text x="727" y="483.6" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13.599999999999998" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="727" dy="0">The backend calls the bound recovery hooks; skip them when both plugins only provide</tspan><tspan x="727" dy="16.592">tools.</tspan></text>
+<text x="727" y="567" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#233951" text-anchor="start" opacity="1"><tspan x="727" dy="0">Choose tools by missing information</tspan></text>
+<text x="727" y="595.4" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.399999999999999" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="727" dy="0">If the summary lacks the topic, query mail and the latest calendar concurrently.</tspan></text>
+<text x="194" y="715" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#233951" text-anchor="start" opacity="1"><tspan x="194" dy="0">Both paths complete tool calls, reasoning and commit through HostAPI</tspan></text>
+<text x="194" y="743" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="194" dy="0">Plugin Gateway returns tool results; when dependencies are ready it produces the answer, and Session Manager records it and</tspan><tspan x="194" dy="19.52">returns it.</tspan></text>
+<text x="52" y="864.2" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.2" fill="#233951" text-anchor="start" opacity="1"><tspan x="52" dy="0">Boundaries and outcome</tspan></text>
+<text x="52" y="893.4" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.399999999999999" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="52" dy="0">Archiving itself never queries mailbox or calendar. If Memory is enabled separately, its archive_restored contributions enter the first reasoning step of the Archived path.</tspan></text>
+<text x="52" y="916.4" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.399999999999999" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="52" dy="0">Existing results may serve as historical evidence; on &quot;latest&quot; read again. See 08 for background concurrency and result association.</tspan></text>
+<text x="36" y="51" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" fill="#233951" text-anchor="start" opacity="1"><tspan x="36" dy="0">09 / Mail and calendar · two kinds of recall</tspan></text>
+<text x="36" y="86" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="36" dy="0">The same user opens S again and asks: &quot;what was the topic last time? check the latest openings.&quot; Mail and calendar are bound to S.</tspan></text>
+<text x="66" y="271" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#233951" text-anchor="start" opacity="1"><tspan x="66" dy="0">Offloaded  /  full context</tspan></text>
+<text x="731" y="271" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#233951" text-anchor="start" opacity="1"><tspan x="731" dy="0">Archived  /  summary</tspan></text>
+<text x="36" y="964" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="36" dy="0">DigitalMate / Server target architecture v3.1 / 2026-11-05</tspan></text>
+<text x="1244" y="964" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="1244" dy="0">09 / 12</tspan></text></svg>

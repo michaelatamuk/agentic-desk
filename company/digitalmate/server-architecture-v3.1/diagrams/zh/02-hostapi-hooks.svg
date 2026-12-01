@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1336" height="995.5" viewBox="12 -4 1336 995.5"><defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#233951"/>
+  </marker>
+</defs><rect x="12" y="-4" width="1336" height="995.5" fill="#ffffff"/><text x="36" y="51" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" fill="#233951" text-anchor="start" opacity="1"><tspan x="36" dy="0">02  /  HostAPI 在哪里触发 Memory hook</tspan></text>
+<text x="36" y="86" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="36" dy="0">Harness 决定下一步做什么。backend 执行 HostAPI 操作时，按会话绑定触发相应 hook。下列 Memory 策略按需启用。</tspan></text>
+<rect x="40" y="119" width="280" height="48" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="53" y="149" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#233951" text-anchor="start" opacity="1"><tspan x="53" dy="0">操作入口</tspan></text>
+<rect x="320" y="119" width="577" height="48" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="333" y="149" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#233951" text-anchor="start" opacity="1"><tspan x="333" dy="0">backend 内的时点与处理</tspan></text>
+<rect x="897" y="119" width="423" height="48" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="910" y="149" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#233951" text-anchor="start" opacity="1"><tspan x="910" dy="0">本次操作的可观察结果</tspan></text>
+<rect x="40" y="178" width="280" height="116" rx="0" fill="#f5f8fb" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="320" y="178" width="577" height="116" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="897" y="178" width="423" height="116" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="54" y="218" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#233951" text-anchor="start" opacity="1"><tspan x="54" dy="0">context.read</tspan></text>
+<text x="334" y="207" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#233951" text-anchor="start" opacity="1"><tspan x="334" dy="0">读取前确定 S 与目标修订</tspan></text>
+<text x="334" y="238" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="334" dy="0">Session Manager 读取 Store 或返回 live 引用。</tspan></text>
+<text x="334" y="266" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="334" dy="0"></tspan></text>
+<text x="911" y="218" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#233951" text-anchor="start" opacity="1"><tspan x="911" dy="0">Harness 得到指定修订的输入。</tspan></text>
+<text x="911" y="254" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="911" dy="0">普通读取无需召回 Memory。</tspan></text>
+<rect x="40" y="304" width="280" height="116" rx="0" fill="#f5f8fb" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="320" y="304" width="577" height="116" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="897" y="304" width="423" height="116" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="54" y="344" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#233951" text-anchor="start" opacity="1"><tspan x="54" dy="0">context.commit</tspan></text>
+<text x="334" y="333" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#233951" text-anchor="start" opacity="1"><tspan x="334" dy="0">提交前判断变更语义</tspan></text>
+<text x="334" y="364" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="334" dy="0">若 kind=compact，先交付将移出的范围；</tspan></text>
+<text x="334" y="392" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="334" dy="0">再决定是否接受该次提交。</tspan></text>
+<text x="911" y="344" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#233951" text-anchor="start" opacity="1"><tspan x="911" dy="0">Session Manager 按修订提交。</tspan></text>
+<text x="911" y="380" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="911" dy="0">普通写入可跳过压缩前 hook。</tspan></text>
+<rect x="40" y="430" width="280" height="116" rx="0" fill="#f5f8fb" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="320" y="430" width="577" height="116" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="897" y="430" width="423" height="116" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="54" y="470" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#233951" text-anchor="start" opacity="1"><tspan x="54" dy="0">models.call</tspan></text>
+<text x="334" y="459" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#233951" text-anchor="start" opacity="1"><tspan x="334" dy="0">发往 Model Gateway 之前</tspan></text>
+<text x="334" y="490" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="334" dy="0">按首次推理、工具结果等策略召回；将合规片段</tspan></text>
+<text x="334" y="518" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="334" dy="0">按预算放入当前模型请求。</tspan></text>
+<text x="911" y="470" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#233951" text-anchor="start" opacity="1"><tspan x="911" dy="0">本次模型输入可包含召回结果。</tspan></text>
+<text x="911" y="506" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="911" dy="0">Gateway 返回文本或 tool call。</tspan></text>
+<rect x="40" y="556" width="280" height="116" rx="0" fill="#f5f8fb" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="320" y="556" width="577" height="116" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="897" y="556" width="423" height="116" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="54" y="596" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#233951" text-anchor="start" opacity="1"><tspan x="54" dy="0">tools.call</tspan></text>
+<text x="334" y="585" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#233951" text-anchor="start" opacity="1"><tspan x="334" dy="0">工具分派前、结果配对后</tspan></text>
+<text x="334" y="616" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="334" dy="0">校验能力与权限，经 Plugin Gateway 分派；</tspan></text>
+<text x="334" y="644" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="334" dy="0">结果 hook 可为下次推理标记待召回主题。</tspan></text>
+<text x="911" y="596" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#233951" text-anchor="start" opacity="1"><tspan x="911" dy="0">结果带原 tool_call_id。</tspan></text>
+<text x="911" y="632" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="911" dy="0">后续推理可按需触发定向召回。</tspan></text>
+<rect x="40" y="682" width="280" height="116" rx="0" fill="#f5f8fb" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="320" y="682" width="577" height="116" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="897" y="682" width="423" height="116" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="54" y="722" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#233951" text-anchor="start" opacity="1"><tspan x="54" dy="0">归档恢复 / 轮次提交</tspan></text>
+<text x="334" y="711" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#233951" text-anchor="start" opacity="1"><tspan x="334" dy="0">生命周期由 backend 触发</tspan></text>
+<text x="334" y="742" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="334" dy="0">按 Manager 的 archive_restored 计划补贡献；</tspan></text>
+<text x="334" y="770" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="334" dy="0">最终轮次提交后投递 turn_committed。</tspan></text>
+<text x="911" y="722" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#233951" text-anchor="start" opacity="1"><tspan x="911" dy="0">恢复贡献先进入首次推理。</tspan></text>
+<text x="911" y="758" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="911" dy="0">提交后的学习可异步完成。</tspan></text>
+<rect x="36" y="838" width="1288" height="98" rx="0" fill="#f5f8fb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="52" y="866" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#233951" text-anchor="start" opacity="1"><tspan x="52" dy="0">触发与调度</tspan></text>
+<text x="52" y="895" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="52" dy="0">Memory hook 经 AgentService.proxy → PluginGateway.proxy 调用；Registry 提供声明。模型主动选择 memory.search 时走 tools.call。</tspan></text>
+<text x="52" y="918" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="52" dy="0">关闭 Memory 时操作直接继续。外接 Harness 必须经 HostAPI 执行相应步骤，才能提供相同的 hook 语义。</tspan></text>
+<text x="36" y="964" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="36" dy="0">DigitalMate   /   Server 目标架构 v3.1   /   2026-11-05</tspan></text>
+<text x="1244" y="964" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="1244" dy="0">02 / 12</tspan></text></svg>

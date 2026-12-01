@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1336" height="995.5" viewBox="12 -4 1336 995.5"><defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#233951"/>
+  </marker>
+</defs><rect x="12" y="-4" width="1336" height="995.5" fill="#ffffff"/><text x="36" y="51" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" fill="#233951" text-anchor="start" opacity="1"><tspan x="36" dy="0">01  /  DigitalMate Server 架构</tspan></text>
+<text x="36" y="86" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="36" dy="0">方框表示归属。跨组件调用经双方 proxy；Agent Service 内部使用模块接口。</tspan></text>
+<rect x="36" y="105" width="1288" height="48" rx="0" fill="#dff3e8" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="52" y="136" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#233951" text-anchor="start" opacity="1"><tspan x="52" dy="0">Mobile</tspan></text>
+<text x="160" y="133" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="160" dy="0">提交消息、回答问题、查看运行进展与产物</tspan></text>
+<rect x="36" y="169" width="1288" height="586" rx="0" fill="#f5f8fb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="51" y="204" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" fill="#233951" text-anchor="start" opacity="1"><tspan x="51" dy="0">Server Runtime</tspan></text>
+<text x="275" y="201" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="275" dy="0">Server 启动入口 · 同进程装配各组件，就绪后开放消息入口</tspan></text>
+<rect x="52" y="226" width="620" height="66" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="66" y="254" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#233951" text-anchor="start" opacity="1"><tspan x="66" dy="0">Mobile Gateway</tspan></text>
+<text x="66" y="279" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="66" dy="0">连接、鉴权、事件交付</tspan></text>
+<rect x="687" y="226" width="620" height="66" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="701" y="254" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#233951" text-anchor="start" opacity="1"><tspan x="701" dy="0">Router</tspan></text>
+<text x="701" y="279" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="701" dy="0">消息路由 · 选择会话目标和 ModelCall / AgentCall</tspan></text>
+<rect x="52" y="306" width="1255" height="338" rx="0" fill="#dff3e8" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="67" y="338" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#233951" text-anchor="start" opacity="1"><tspan x="67" dy="0">Agent Service</tspan></text>
+<text x="238" y="336" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="238" dy="0">按 profile 选择具体实现；创建会话时保存实际版本绑定</tspan></text>
+<rect x="67" y="359" width="774" height="175" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="80" y="387" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#233951" text-anchor="start" opacity="1"><tspan x="80" dy="0">Agent Service 内部 backend · 装载 Harness，协调每一轮执行</tspan></text>
+<rect x="80" y="406" width="240" height="110" rx="0" fill="#f5f8fb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="94" y="434" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#233951" text-anchor="start" opacity="1"><tspan x="94" dy="0">HostAPI</tspan></text>
+<text x="94" y="459" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="94" dy="0">context.read / commit</tspan></text>
+<text x="94" y="481" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="94" dy="0">models.call / tools.call</tspan></text>
+<rect x="330" y="406" width="237" height="110" rx="0" fill="#f5f8fb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="344" y="434" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#233951" text-anchor="start" opacity="1"><tspan x="344" dy="0">Session Manager</tspan></text>
+<text x="344" y="459" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="344" dy="0">判断 Live / 唤回材料</tspan></text>
+<text x="344" y="481" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="344" dy="0">通过 Store 提交修订</tspan></text>
+<rect x="577" y="406" width="250" height="110" rx="0" fill="#f5f8fb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="591" y="434" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#233951" text-anchor="start" opacity="1"><tspan x="591" dy="0">运行与交互管理</tspan></text>
+<text x="591" y="459" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="591" dy="0">补充、答复、run 级取消</tspan></text>
+<text x="591" y="481" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="591" dy="0">结果持久化后发布终态</tspan></text>
+<rect x="855" y="359" width="435" height="77" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="869" y="387" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#233951" text-anchor="start" opacity="1"><tspan x="869" dy="0">Registry</tspan></text>
+<text x="869" y="412" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="869" dy="0">实现、能力声明、版本兼容信息</tspan></text>
+<rect x="855" y="450" width="435" height="84" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="869" y="478" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#233951" text-anchor="start" opacity="1"><tspan x="869" dy="0">Harness · 可替换的业务逻辑</tspan></text>
+<text x="869" y="503" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="869" dy="0">Context Engine、agent loop 与 RAM 执行态</tspan></text>
+<rect x="67" y="550" width="774" height="76" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="81" y="578" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#233951" text-anchor="start" opacity="1"><tspan x="81" dy="0">Session Store</tspan></text>
+<text x="81" y="603" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="81" dy="0">SQLite · 会话、消息、修订、绑定和恢复材料</tspan></text>
+<rect x="855" y="550" width="435" height="76" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="869" y="578" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#233951" text-anchor="start" opacity="1"><tspan x="869" dy="0">Artifact 管理</tspan></text>
+<text x="869" y="603" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="869" dy="0">登记产物、关联任务、受控读取</tspan></text>
+<rect x="52" y="663" width="620" height="74" rx="0" fill="#fff0d8" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="66" y="691" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#233951" text-anchor="start" opacity="1"><tspan x="66" dy="0">Model Gateway</tspan></text>
+<text x="66" y="716" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="66" dy="0">单次模型调用、供应商适配与模型输出流</tspan></text>
+<rect x="687" y="663" width="620" height="74" rx="0" fill="#fff0d8" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="701" y="691" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#233951" text-anchor="start" opacity="1"><tspan x="701" dy="0">Plugin Gateway</tspan></text>
+<text x="701" y="716" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="701" dy="0">将已绑定的外部调用交给相应提供方</tspan></text>
+<rect x="36" y="776" width="1288" height="58" rx="0" fill="#ece8f8" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="52" y="807" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#233951" text-anchor="start" opacity="1"><tspan x="52" dy="0">外部提供方</tspan></text>
+<text x="220" y="807" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="220" dy="0">Model Gateway 连接模型；Plugin Gateway 连接 Memory、邮件、日历或 MCP 提供方。</tspan></text>
+<rect x="36" y="853" width="1288" height="34" rx="0" fill="#dff3e8" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="51" y="875" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#233951" text-anchor="start" opacity="1"><tspan x="51" dy="0">阅读顺序</tspan></text>
+<text x="51" y="917" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#233951" text-anchor="start" opacity="1"><tspan x="51" dy="0">02–09  读写、推理、工具与恢复场景                   10  启动装配                   11  组件调用                   12  Agent Service 内部</tspan></text>
+<text x="36" y="964" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="36" dy="0">DigitalMate   /   Server 目标架构 v3.1   /   2026-11-05</tspan></text>
+<text x="1244" y="964" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="1244" dy="0">01 / 12</tspan></text></svg>

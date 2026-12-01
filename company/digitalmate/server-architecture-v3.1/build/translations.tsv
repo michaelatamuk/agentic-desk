@@ -1,0 +1,251 @@
+0	01  /  DigitalMate Server architecture
+1	Boxes show ownership. Cross-component calls go through both proxies; inside Agent Service, module interfaces are used.
+2	Mobile
+3	Submit messages, answer questions, view run progress and artifacts
+4	Server Runtime
+5	Server startup entry · assembles components in one process; opens the message entry when ready
+6	Mobile Gateway
+7	Connection, authentication, event delivery
+8	Router
+9	Message routing · choose the session target and ModelCall / AgentCall
+10	Agent Service
+11	Selects the implementation by profile; saves the actual version binding when a session is created
+12	backend inside Agent Service · loads the Harness, coordinates each turn
+13	HostAPI
+14	context.read / commit
+15	models.call / tools.call
+16	Session Manager
+17	Decides Live / recalls material
+18	Commits revisions through the Store
+19	Run and interaction management
+20	Supplement, answer, run-level cancel
+21	Publishes terminal state after persistence
+22	Registry
+23	Implementations, capability declarations, version compatibility
+24	Harness · replaceable business logic
+25	Context Engine, agent loop and RAM execution state
+26	Session Store
+27	SQLite · sessions, messages, revisions, bindings and recovery material
+28	Artifact management
+29	Registers artifacts, associates tasks, controlled reads
+30	Model Gateway
+31	Single model call, provider adaptation and output stream
+32	Plugin Gateway
+33	Hands bound external calls to the matching provider
+34	External providers
+35	Model Gateway connects models; Plugin Gateway connects Memory, mail, calendar or MCP providers.
+36	Reading order
+37	02–09  read/write, reasoning, tools and recovery     10  startup assembly     11  component calls     12  inside Agent Service
+38	DigitalMate   /   Server target architecture v3.1   /   2026-11-05
+39	01 / 12
+40	02  /  Where HostAPI triggers the Memory hook
+41	The Harness decides the next step. When the backend executes a HostAPI operation it triggers the matching hook by session binding. The Memory policies below are enabled as needed.
+42	Operation entry
+43	Time and handling inside the backend
+44	Observable result of this operation
+45	context.read
+46	Determine S and the target revision before reading
+47	Session Manager reads the Store or returns a live reference.
+48	The Harness receives input at the specified revision.
+49	Ordinary reads need no Memory recall.
+50	context.commit
+51	Decide the meaning of the change before committing
+52	If kind=compact, first deliver the range to be removed;
+53	then decide whether to accept the commit.
+54	Session Manager commits by revision.
+55	Ordinary writes may skip the pre-compaction hook.
+56	models.call
+57	Before sending to the Model Gateway
+58	Recall by policy (first reasoning, tool results); place compliant fragments
+59	into the current request within budget.
+60	This model input may include recalled results.
+61	The Gateway returns text or a tool call.
+62	tools.call
+63	Before tool dispatch, after result pairing
+64	Validate capability and permission; dispatch through the Plugin Gateway;
+65	the result hook may mark topics to recall next time.
+66	The result carries the original tool_call_id.
+67	Later reasoning may trigger targeted recall as needed.
+68	Archive restore / turn commit
+69	Lifecycle is triggered by the backend
+70	Add contributions per the Manager's archive_restored plan;
+71	after the final turn commit, deliver turn_committed.
+72	Restore contributions enter the first reasoning step.
+73	Post-commit learning may complete asynchronously.
+74	Triggering and scheduling
+75	Memory hooks are invoked via AgentService.proxy → PluginGateway.proxy; the Registry supplies the declaration. When the model chooses memory.search it goes through tools.call.
+76	With Memory off, operations continue directly. An external Harness must execute these steps through HostAPI to provide the same hook semantics.
+77	02 / 12
+78	03  /  No third parties · the two paths of New
+79	One message is the unified input. The Router decides session ownership and execution mode once.
+80	Mobile → Mobile Gateway → Router → Agent Service
+81	New: the backend creates S through the Session Manager and persists the binding, the user message and run_id.
+82	ModelCall  /  quick answer
+83	Assemble this turn's input
+84	The backend reads the new session's first message.
+85	One reasoning step
+86	The backend sends the request through the Model Gateway and receives the output.
+87	Get the answer
+88	Output fragments are associated with this turn's run_id.
+89	AgentCall  /  default Harness
+90	Open the execution state for the first time
+91	The backend calls Harness.run, delivering S and the HostAPI.
+92	Prepare and issue the reasoning
+93	The Harness takes input via context.read, then calls models.call.
+94	Complete this turn
+95	The Harness runs context.commit as needed and returns this turn's result.
+96	Session Manager commits the answer; the host returns the result
+97	Output returns through Router and Mobile Gateway to Mobile; after the final record is committed the run's terminal state is published.
+98	Boundaries and outcome
+99	The same session can switch fast/slow paths on later messages. The package and capability set are fixed by the session binding.
+100	The no-third-party scenario uses distribution components; Memory, mail and calendar are not enabled.
+101	03 / 12
+102	04  /  No third parties · Continue(S) hits Live
+103	The user asks: "condense the earlier plan into three points." Mobile enters the Router through the Mobile Gateway; the Router selects AgentCall + Continue(S).
+104	backend / HostAPI
+105	Harness
+106	Continue S; record the message and run_id
+107	Live: return a valid runtime_handle
+108	Enter the run (this turn's HostAPI)
+109	context.read(S, revision)
+110	The backend resolves the current context through the Manager; the Harness reuses the original RAM state and updates the model input with this turn's message.
+111	models.call (this turn's input)
+112	A single reasoning step
+113	Model output → Harness
+114	context.commit (this turn's changes)
+115	Commit the changes and the final answer
+116	Execution notes
+117	On completion, return through Router → Mobile Gateway → Mobile. If the Router chooses ModelCall the backend reads the needed history and calls the model directly.
+118	If the original handle was unloaded, resolve S's state again; keep the same run's admission record.
+119	04 / 12
+120	05  /  No third parties · recall from Offloaded
+121	Same entry: the Router returns AgentCall + Continue(S). S keeps its product session identity; the Harness gets a new runtime handle.
+122	Resolve S and the original binding
+123	Read state and revision
+124	Full context reference, revision number
+125	Offloaded recovery plan
+126	Offloaded: the context was saved in full; skip the default Memory recall and keep the recorded tool results.
+127	Enter the run; deliver this turn's HostAPI
+128	context.read (target revision)
+129	Return the full context via Manager / Store
+130	models.call → Model Gateway
+131	context.commit after obtaining the answer
+132	The backend commits this turn's result via the Manager and returns through Router and Mobile Gateway. The new handle is reattached to product session S.
+133	Persist recoverable content before unloading, then release RAM. Recovery of in-flight actions needs an explicit state contract.
+134	05 / 12
+135	06  /  No third parties · recall from Archived
+136	Summary, coverage range, subsequent increments
+137	Archived recovery plan
+138	Archived: the backend checks the archive_restored declaration; there is no subscriber here, so it continues directly.
+139	Return the summary and increments via Manager / Store
+140	The archive summary is lossy; the model uses only the summary, later increments and the current input.
+141	06 / 12
+142	07  /  Mail and calendar · from registration to availability
+143	Static installation packages allow integration without recompilation. This version takes effect at the next start, by profile and new-session binding rules.
+144	Install / configuration entry
+145	host / profile
+146	Register mail and calendar packages, versions, capability declarations
+147	Validate the result and optional versions
+148	The profile selects both packages and the Connector
+149	Next start: the host resolves the selected profile and checks execution location, tool contracts, adapters and account access.
+150	Resolve compatible capabilities and component versions
+151	Tool descriptions, hook declarations, execution targets
+152	Prepare mail and calendar execution bindings
+153	Binding ready / explicit failure
+154	New session: write the profile revision and selected versions into the Store. Existing sessions keep their binding.
+155	Obtain visible tools per S's binding
+156	mail.search / calendar.free_busy
+157	Once tools enter the session menu, execution is still validated against the user's authorised account scope. Pure Skills can be assembled in the host.
+158	Registration or preparation failures report the cause; a combination that is not ready is not used as a new session's effective configuration.
+159	07 / 12
+160	08  /  Mail and calendar · dual-tool asynchronous queries
+161	The user asks: "find topics in customer email and list tomorrow's openings." The two reads are independent; the final combined answer needs both.
+162	models.call (task + two tools)
+163	One tool-selection step
+164	Return two tool calls to the Harness
+165	tools.call × 2; the host assigns A and B
+166	Submit A (mail) / B (calendar) concurrently
+167	Accept A and B separately; hand receipts to the Harness
+168	The two Connectors run independently. Accepted only means admitted; tool calls close by agreement, and completion events map by action_id.
+169	B finishes first: list of openings
+170	A finishes later: mail topics
+171	Safely deliver A's and B's results
+172	models.call to summarise → commit → return
+173	One run may have several background actions; until both results arrive only independent work proceeds. If a tool returns directly, the ordinary tool-result path applies.
+174	The host associates and de-duplicates by S / run_id / action_id. Safe delivery and restart recovery must be verified per Harness.
+175	08 / 12
+176	09  /  Mail and calendar · two kinds of recall
+177	The same user opens S again and asks: "what was the topic last time? check the latest openings." Mail and calendar are bound to S.
+178	The Router selects Continue(S) + AgentCall
+179	Session Manager reads S's original profile and capability versions and decides whether the full context or the archive summary is available.
+180	Offloaded  /  full context
+181	Recovery material
+182	Read the full context and completed tool results through HostAPI.
+183	Create a new runtime
+184	Reuse the historical topic; do not replay the old mail query.
+185	Query the latest openings for this turn
+186	The model may select calendar.free_busy directly and query mail as needed.
+187	Archived  /  summary
+188	Read the summary and the increments after its coverage range.
+189	Run the recovery policy
+190	The backend calls the bound recovery hooks; skip them when both plugins only provide tools.
+191	Choose tools by missing information
+192	If the summary lacks the topic, query mail and the latest calendar concurrently.
+193	Both paths complete tool calls, reasoning and commit through HostAPI
+194	Plugin Gateway returns tool results; when dependencies are ready it produces the answer, and Session Manager records it and returns it.
+195	Archiving itself never queries mailbox or calendar. If Memory is enabled separately, its archive_restored contributions enter the first reasoning step of the Archived path.
+196	Existing results may serve as historical evidence; on "latest" read again. See 08 for background concurrency and result association.
+197	09 / 12
+198	10  /  Server Runtime startup assembly
+199	Read the arrows top to bottom. Session identity and this turn's HostAPI are created after the request arrives.
+200	The platform starts Server Runtime
+201	One process carries Router, Agent Service and Gateways.
+202	Server Runtime creates components and connects proxies
+203	Mobile Gateway → Router → Agent Service; Agent Service can access both Gateways.
+204	Agent Service opens the Store and resolves the profile
+205	The Registry offers versions; the host resolves and checks the selected workflow, Harness and plugin combination.
+206	Agent Service assembles the selected implementations
+207	Load the Harness, prepare tool and hook bindings. If any required item fails to prepare, report the component and cause.
+208	Open the message entry once ready
+209	Creating a new S records the effective binding; the run-scoped HostAPI appears only in AgentCall.
+210	Registration, assembly and session binding are three moments. Existing sessions keep resolving by their recorded versions.
+211	10 / 12
+212	11  /  Component calls of one message
+213	The six main axes are peers. Adjacent components call through their own proxies; arrow direction separates request from return.
+214	User message
+215	Authenticated message
+216	New / Continue(S) and execution path
+217	Agent Service accepts this turn. The example below is AgentCall querying a calendar; internal calls are on page 12.
+218	Request one reasoning step
+219	Return a calendar tool call
+220	Dispatch the calendar query
+221	Return the openings
+222	Reason again with the tool result
+223	Return the answer
+224	Agent Service publishes success only after committing the final answer and turn result.
+225	This turn's result
+226	Return along the call chain
+227	Deliver the final answer
+228	ModelCall fast path: Agent Service reasons once through the Model Gateway, then commits and returns.
+229	Here the tool returns immediately; the split admission/asynchronous case is on page 08.
+230	11 / 12
+231	12  /  Enlarging Agent Service from page 11
+232	All five axes are inside Agent Service. The backend axis runs the loaded business logic; the same proxy carries entry and exit.
+233	Agent Service.proxy
+234	backend (Harness loaded)
+235	Message and routing choice
+236	Accept this turn
+237	Save the user message and run association
+238	Persisted
+239	Accepted S / run
+240	Enter Harness.run: business logic decides the next step. The Manager's recovery plan is used inside the host.
+241	Resolve this turn's material
+242	Material at the specified revision
+243	Return this turn's input
+244	Apply binding policy and call the matching Gateway
+245	Results return to the Harness along the original chain. context.commit as needed, persisted via Manager / Store; the run returns the answer.
+246	Commit the final answer
+247	Write the answer and turn result
+248	Only after the final write succeeds do Store → Manager → backend and the host publish success; a failed write cannot publish success.
+249	Stop locks onto the message last sent at the click. The message belongs to the session; the host stops only the run that accepted it; concurrent runs and later messages continue.
+250	12 / 12

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1671.2" height="995.5" viewBox="12 -4 1671.2 995.5"><defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#233951"/>
+  </marker>
+</defs><rect x="12" y="-4" width="1671.2" height="995.5" fill="#ffffff"/><text x="36" y="51" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="31" fill="#233951" text-anchor="start" opacity="1"><tspan x="36" dy="0">11  /  一条 message 的组件调用</tspan></text>
+<text x="36" y="86" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="36" dy="0">六个主轴处于同一层级。相邻组件经各自的 proxy 调用；箭头方向区分请求与返回。</tspan></text>
+<rect x="39" y="112" width="194" height="51" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="106.399" y="142" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#233951" text-anchor="start" opacity="1"><tspan x="106.399" dy="0">Mobile</tspan></text>
+<polyline points="136,163 136,839" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="256.6" y="112" width="194" height="51" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="282.82500000000005" y="142" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#233951" text-anchor="start" opacity="1"><tspan x="282.82500000000005" dy="0">Mobile Gateway</tspan></text>
+<polyline points="353.6,163 353.6,839" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="474.20000000000005" y="112" width="194" height="51" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="542.84" y="142" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#233951" text-anchor="start" opacity="1"><tspan x="542.84" dy="0">Router</tspan></text>
+<polyline points="571.2,163 571.2,839" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="691.8" y="112" width="194" height="51" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="729.823" y="142" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#233951" text-anchor="start" opacity="1"><tspan x="729.823" dy="0">Agent Service</tspan></text>
+<polyline points="788.8,163 788.8,839" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="909.4" y="112" width="194" height="51" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="937.2995" y="142" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#233951" text-anchor="start" opacity="1"><tspan x="937.2995" dy="0">Model Gateway</tspan></text>
+<polyline points="1006.4,163 1006.4,839" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="1127" y="112" width="194" height="51" rx="0" fill="#e0eefb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="1156.8205" y="142" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#233951" text-anchor="start" opacity="1"><tspan x="1156.8205" dy="0">Plugin Gateway</tspan></text>
+<polyline points="1224,163 1224,839" fill="none" stroke="#233951" stroke-width="1" opacity="1"/>
+<rect x="205.8" y="177" width="78" height="22" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="211.3" y="194" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#233951" text-anchor="start" opacity="1"><tspan x="211.3" dy="0">用户消息</tspan></text>
+<polyline points="136,204 353.6,204" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="407.40000000000003" y="217" width="110" height="22" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="412.90000000000003" y="234" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#233951" text-anchor="start" opacity="1"><tspan x="412.90000000000003" dy="0">已鉴权的消息</tspan></text>
+<polyline points="353.6,244 571.2,244" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="559.968" y="257" width="240.064" height="22" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="565.468" y="274" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#233951" text-anchor="start" opacity="1"><tspan x="565.468" dy="0">New / Continue(S) 与执行路径</tspan></text>
+<polyline points="571.2,284 788.8,284" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="36" y="297" width="1288" height="34" rx="0" fill="#dff3e8" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="51" y="319" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#233951" text-anchor="start" opacity="1"><tspan x="51" dy="0">Agent Service 受理本轮。下面以 AgentCall 查日历为例；内部调用见第 12 页。</tspan></text>
+<rect x="842.5999999999999" y="339" width="110" height="22" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="848.0999999999999" y="356" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#233951" text-anchor="start" opacity="1"><tspan x="848.0999999999999" dy="0">请求一次推理</tspan></text>
+<polyline points="788.8,366 1006.4,366" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="825.9679999999998" y="379" width="143.264" height="22" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="831.4679999999998" y="396" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#233951" text-anchor="start" opacity="1"><tspan x="831.4679999999998" dy="0">返回日历 tool call</tspan></text>
+<polyline points="1006.4,406 788.8,406" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="951.4" y="419" width="110" height="22" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="956.9" y="436" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#233951" text-anchor="start" opacity="1"><tspan x="956.9" dy="0">分派日历查询</tspan></text>
+<polyline points="788.8,446 1224,446" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="943.4" y="459" width="126" height="22" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="948.9" y="476" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#233951" text-anchor="start" opacity="1"><tspan x="948.9" dy="0">返回对应的空档</tspan></text>
+<polyline points="1224,486 788.8,486" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="818.5999999999999" y="499" width="158" height="22" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="824.0999999999999" y="516" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#233951" text-anchor="start" opacity="1"><tspan x="824.0999999999999" dy="0">带工具结果再次推理</tspan></text>
+<polyline points="788.8,526 1006.4,526" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="858.5999999999999" y="539" width="78" height="22" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="864.0999999999999" y="556" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#233951" text-anchor="start" opacity="1"><tspan x="864.0999999999999" dy="0">返回回答</tspan></text>
+<polyline points="1006.4,566 788.8,566" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="36" y="579" width="1288" height="34" rx="0" fill="#dff3e8" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="51" y="601" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#233951" text-anchor="start" opacity="1"><tspan x="51" dy="0">Agent Service 提交最终回答和轮次结果后，才发布成功终态。</tspan></text>
+<rect x="641" y="621" width="78" height="22" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="646.5" y="638" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#233951" text-anchor="start" opacity="1"><tspan x="646.5" dy="0">本轮结果</tspan></text>
+<polyline points="788.8,648 571.2,648" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="407.40000000000003" y="661" width="110" height="22" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="412.90000000000003" y="678" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#233951" text-anchor="start" opacity="1"><tspan x="412.90000000000003" dy="0">沿调用链返回</tspan></text>
+<polyline points="571.2,688 353.6,688" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="189.8" y="701" width="110" height="22" rx="0" fill="white" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="195.3" y="718" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#233951" text-anchor="start" opacity="1"><tspan x="195.3" dy="0">交付最终回答</tspan></text>
+<polyline points="353.6,728 136,728" fill="none" stroke="#233951" stroke-width="1" opacity="1" marker-end="url(#arrow)"/>
+<rect x="36" y="855" width="1288" height="70" rx="0" fill="#f5f8fb" stroke="#233951" stroke-width="1" opacity="1"/>
+<text x="51" y="878" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="51" dy="0">ModelCall 快速路径：Agent Service 直接经 Model Gateway 推理一次，再提交、回传。</tspan></text>
+<text x="51" y="903" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="51" dy="0">本例工具立即返回结果；受理与异步完成分开的情形见第 08 页。</tspan></text>
+<text x="36" y="964" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="36" dy="0">DigitalMate   /   Server 目标架构 v3.1   /   2026-11-05</tspan></text>
+<text x="1244" y="964" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#536a7e" text-anchor="start" opacity="1"><tspan x="1244" dy="0">11 / 12</tspan></text></svg>
