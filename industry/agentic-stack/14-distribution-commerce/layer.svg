@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+<rect width="1200" height="700" fill="#f7f9fc"/>
+<rect x="0" y="0" width="1200" height="5" fill="#db2777"/>
+<text x="40" y="42" font-family="Consolas,monospace" font-size="14" fill="#db2777" letter-spacing="2">LAYER 14 / 14</text>
+<text x="40" y="82" font-family="Segoe UI,Arial" font-size="32" font-weight="700" fill="#111827">Distribution &amp; Commerce</text>
+<text x="40" y="110" font-family="Segoe UI,Arial" font-size="15" fill="#5b6b82">How agent products reach users, get priced and get paid.</text>
+<rect x="40" y="170" width="220" height="390" rx="12" fill="#ffffff" stroke="#d9e2ef"/>
+<rect x="300" y="140" width="600" height="450" rx="12" fill="#ffffff" stroke="#d9e2ef"/>
+<rect x="940" y="170" width="220" height="390" rx="12" fill="#ffffff" stroke="#d9e2ef"/>
+<text x="60" y="198" font-family="Consolas,monospace" font-size="11" fill="#7a8aa3" letter-spacing="1.5">INPUT</text>
+<text x="320" y="170" font-family="Consolas,monospace" font-size="11" fill="#7a8aa3" letter-spacing="1.5">GROUPS IN THIS LAYER</text>
+<text x="960" y="198" font-family="Consolas,monospace" font-size="11" fill="#7a8aa3" letter-spacing="1.5">OUTPUT</text>
+<text x="60" y="235" font-size="17" fill="#111827" font-weight="600">Agent products</text>
+<text x="960" y="235" font-size="17" fill="#111827" font-weight="600">Reach and revenue</text>
+<line x1="260" y1="365" x2="292" y2="365" stroke="#94a3b8" stroke-width="2"/><path d="M292,359 L302,365 L292,371 Z" fill="#94a3b8"/>
+<line x1="900" y1="365" x2="932" y2="365" stroke="#94a3b8" stroke-width="2"/><path d="M932,359 L942,365 L932,371 Z" fill="#94a3b8"/>
+<rect x="322" y="190" width="270" height="74" rx="8" fill="#f1f5fb" stroke="#e2e8f0"/>
+<text x="334" y="218" font-size="13.5" fill="#111827" font-weight="600">Marketplaces</text>
+<rect x="610" y="190" width="270" height="74" rx="8" fill="#f1f5fb" stroke="#e2e8f0"/>
+<text x="622" y="218" font-size="13.5" fill="#111827" font-weight="600">Channels</text>
+<rect x="322" y="282" width="270" height="74" rx="8" fill="#f1f5fb" stroke="#e2e8f0"/>
+<text x="334" y="310" font-size="13.5" fill="#111827" font-weight="600">App stores</text>
+<rect x="610" y="282" width="270" height="74" rx="8" fill="#f1f5fb" stroke="#e2e8f0"/>
+<text x="622" y="310" font-size="13.5" fill="#111827" font-weight="600">Pricing</text>
+<rect x="322" y="374" width="270" height="74" rx="8" fill="#f1f5fb" stroke="#e2e8f0"/>
+<text x="334" y="402" font-size="13.5" fill="#111827" font-weight="600">Payments</text>
+<rect x="610" y="374" width="270" height="74" rx="8" fill="#f1f5fb" stroke="#e2e8f0"/>
+<text x="622" y="402" font-size="13.5" fill="#111827" font-weight="600">SIs / certifications</text>
+<text x="40" y="615" font-family="Consolas,monospace" font-size="11" fill="#7a8aa3" letter-spacing="1.5">DEPENDS ON</text>
+<text x="40" y="638" font-size="13.5" fill="#334155" font-weight="400">Layer 13 — agent products.</text>
+<text x="40" y="680" font-family="Segoe UI,Arial" font-size="10.5" fill="#94a3b8">Representative groups; full category list on this page.</text>
+<rect x="40" y="690" width="1120" height="2" fill="#db2777" opacity="0.35"/>
+</svg>

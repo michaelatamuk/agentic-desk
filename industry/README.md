@@ -1,13 +1,14 @@
 # Industry
 
-Three things: the monthly briefing on the agentic AI industry, studies of what other companies and
-projects have built, and a catalog of relevant repositories.
+Four things: the monthly briefing on the agentic AI industry, studies of what other companies and
+projects have built, a catalog of relevant repositories, and a bottom-up map of the industry stack.
 
 | Folder | Contents |
 |---|---|
 | `briefings/` | One briefing per month, plus the process and format documents |
 | `studies/` | Snapshots of what other companies and projects have built |
 | `repos/` | Catalogs of relevant public repositories |
+| `agentic-stack/` | A 14-layer, bottom-up map of the agentic industry; each layer has a short page and one visual |
 
 ## Studies
 
@@ -23,6 +24,10 @@ projects have built, and a catalog of relevant repositories.
 
 - `repos/repo-catalog.md` — 75 public repositories from the Birfy snapshot, grouped by function
 - `repos/digitalmate-forks.md` — DigitalMate fork owners, adjacent ecosystem repositories and other GitHub sources
+
+## Agentic stack
+
+- `agentic-stack/README.md` — 14 layers, bottom-up, with one short page and one visual per layer
 
 Products built by other teams in our company are in `../company/`, not here. This folder is external
 evidence: other companies, competitors and public projects.
