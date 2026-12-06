@@ -19,6 +19,7 @@ Use it in three ways:
 Build the product around **missions**, not screens.
 
 - The **agent owns the loop**: it plans, chooses tools, reads observations, asks for missing information, recovers from tool errors, and explains what it did.
+- The **runtime is openjiuwen** (`ReActAgent`, rails, interrupt/resume). Pin it, prove the import in the project venv, and never replace it with a hand-rolled loop because of a version or module-path problem.
 - A **deterministic kernel owns correctness**: scoring, parsing, state machines, validation, permissions, approvals, hashes, audit, IDs, calculations, persistence.
 - A **human owns irreversible decisions**: sending, submitting, publishing, deleting, paying, legal/medical/financial judgement.
 - Every factual statement that reaches the user or an artifact must be **evidence-linked** or marked unverified.
@@ -55,6 +56,7 @@ Fill this before planning, coding, or choosing a framework. Keep it in the repos
 Write these down and do not revisit them mid-build without a recorded reason:
 
 - **Runtime and Python version.** Pin the runtime. Do not support two runtimes in v0.
+- **Agent runtime is openjiuwen.** Pin `openjiuwen>=0.1.21,<0.2` and Python 3.12/3.13. Before planning, prove the import in the project venv (`from openjiuwen.core.single_agent import ReActAgent`) and record the resolved module path. Do not replace openjiuwen with a hand-rolled ReAct loop because the installed version is old or the module path moved: fix the environment, or record a human-approved exception in the decision log.
 - **Model provider and tool-calling model.** Prove tool calling before building UI.
 - **Local vs hosted trust boundary.** This changes auth, storage, logging and approvals.
 - **Human approval points.** Decide before the first outbound tool exists.
@@ -66,6 +68,7 @@ Write these down and do not revisit them mid-build without a recorded reason:
 Define them before the demo, for example:
 
 - tool correctness below a threshold on a small eval set;
+- the project silently replaces the pinned openjiuwen runtime with a hand-rolled loop;
 - a prompt injection reaches an outbound tool;
 - an approval can be reused for a changed payload;
 - the agent cannot recover from a tool error without corrupting state;
@@ -294,14 +297,23 @@ web/                        # if a web UI is in scope
 
 ## 5. Runtime setup
 
-This section uses openjiuwen as the current implementation. The principles apply to any runtime.
+openjiuwen is the runtime, not an example. The contracts below assume its
+`ReActAgent`, rails and interrupt/resume model. Do not substitute a hand-rolled
+agent loop; if the environment cannot run openjiuwen, stop and record a
+human-approved exception before writing product code.
 
 ### 5.1 Environment
 
 - Python **3.12 or 3.13**. Check the runtime's upper bound; openjiuwen requires `<3.14`.
-- Pin the runtime version in `pyproject.toml`. Do not float.
+- Pin `openjiuwen>=0.1.21,<0.2` in `pyproject.toml`. Do not float. The installed
+  global interpreter may hold an older release that lacks `ReActAgent`; the project
+  venv is the only runtime that counts.
+- Prove the import before planning, not after:
+  `python -c "import openjiuwen; from openjiuwen.core.single_agent import ReActAgent; print(openjiuwen.__file__)"`.
+  If this fails, fix the pin or the venv. Do not rewrite the runtime around the
+  failure.
 - Clear a global `PYTHONPATH` before running. A second checkout can shadow the pinned version.
-- Add a `doctor` command that prints Python, runtime version and path, schema version, build presence, model provider, and whether the model key is configured.
+- Add a `doctor` command that prints Python, the openjiuwen version and module path, schema version, build presence, model provider, and whether the model key is configured.
 - Use a virtual environment; never install the app into the global interpreter.
 
 ### 5.2 Model configuration
@@ -883,16 +895,17 @@ This order prevents the two expensive rewrites: building screens before the loop
 
 ### Step 1 — Runtime spike (one day)
 
-- Create the venv and pin the runtime.
+- Create the venv and pin `openjiuwen>=0.1.21,<0.2`.
+- Prove the import and record the resolved module path before writing anything else.
 - Build a one-tool `ReActAgent`.
 - Prove tool calling with the chosen model.
 - Prove one question interrupt and one approval interrupt.
 - Prove resume on a persistent loop.
 - Prove a native skill or a custom skills tool.
-- Write a `doctor` command.
+- Write a `doctor` command that prints the openjiuwen version and module path.
 - Record the exact versions and paths.
 
-Exit: a scripted and a live smoke run work, and the constraints are documented.
+Exit: a scripted and a live smoke run work on openjiuwen, and the constraints are documented. A spike that ends in a custom agent loop is a failed spike, not a variant.
 
 ### Step 2 — Domain kernel (two to three days)
 
@@ -1022,7 +1035,9 @@ If a commit is not on this spine, ask why.
 - [ ] Decision sheet filled.
 - [ ] Journey map with default owners.
 - [ ] v0 definition of done and kill criteria.
+- [ ] `openjiuwen>=0.1.21,<0.2` pinned in the project venv, and the `ReActAgent` import proven with the resolved module path recorded.
 - [ ] Runtime/model proven in a spike.
+- [ ] `doctor` prints the openjiuwen version and module path.
 - [ ] Human approval points named.
 - [ ] Data sensitivity classified.
 - [ ] Local vs hosted decided.
@@ -1097,6 +1112,7 @@ These are the failures that cost time in the first build. Keep this table in the
 | Symptom | Cause | Fix |
 |---|---|---|
 | Old runtime version imported | A global `PYTHONPATH` points at another checkout | Clear `PYTHONPATH`; `doctor` prints the runtime path |
+| Agent loop hand-rolled because `ReActAgent` was missing | The global interpreter had an older openjiuwen; the project venv was never pinned and probed | Pin `openjiuwen>=0.1.21,<0.2`; prove the import in the venv before planning; do not substitute a custom loop |
 | Native skill rail crashes | Missing sys-operation/workspace configuration | Spike it; use a custom `skills` tool or configure the runtime properly |
 | “Event loop is closed” on resume | A loop per request, closed after the first turn | One persistent loop owned by the runtime |
 | Resume returns blank | Answer keys do not match the exact question text, or payload shape assumed flat | Inspect the real payload; map by exact question text; recursive finder |
@@ -1308,6 +1324,10 @@ The first build was a local-first career agent. It proved the architecture and e
 - **Implement model composition early** where the plan says the LLM writes. An unused `use_model` flag is a credibility gap.
 - **Write the eval harness earlier.** Tool tests are not task evals.
 - **Test the operating system.** UTF-8 console, BOM, path and port issues are real.
+- **Do not swap the runtime silently.** A second build found an older openjiuwen in the global
+  interpreter, could not import `ReActAgent`, and hand-rolled a loop instead of fixing the pin.
+  The contracts survived, but the project stopped dogfooding the stack. Pin, probe, and if it
+  still cannot run, stop for a human decision; do not ship a substitute runtime.
 - **Run the server detached.** A background shell timeout should not take the product down.
 - **Keep the demo honest.** If the brief says “review the CV,” seed the CV.
 - **Do not present coverage as autonomy.** Publish the three metrics, not one.
@@ -1353,8 +1373,10 @@ We are starting a new agentic app in [domain] for [user]. Before writing code:
 2. Fill the project decision sheet and the journey map. For every journey, name the default owner:
    agent-owned, agent-triggered deterministic, UI-only, or not built.
 3. Write the v0 definition of done and kill criteria. Do not start with ten screens.
-4. Run the runtime spike first: one ReActAgent, one tool, one question interrupt, one approval
-   interrupt, resume on a persistent loop, and a doctor command. Record versions and paths.
+4. Run the runtime spike first on `openjiuwen>=0.1.21,<0.2`: prove the `ReActAgent` import in the
+   project venv (record the resolved module path), then one tool, one question interrupt, one
+   approval interrupt, resume on a persistent loop, and a doctor command. Record versions and paths.
+   Do not hand-roll a loop if the import fails; fix the environment or stop for a human decision.
 5. Build in this order: domain kernel and tests -> migrations/repositories -> application services ->
    tool layer and trace -> approval/evidence kernel -> agent runtime/prompts/skills -> API/CLI/worker ->
    thin UI -> demo/hardening -> release.
