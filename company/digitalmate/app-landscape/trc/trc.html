@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --paper:#f7f3ee; --ink:#211b17; --text:#493f38; --muted:#7a6e64;
+    --line:#e8ded4; --card:#fffdf8; --soft:#faf6ef;
+    --blue:#233951; --blue-soft:#e3e9ef;
+    --clay:#c0552a; --clay-soft:#fbe9dd;
+    --green:#2f7754; --green-soft:#e2efe7;
+    --amber:#a77816; --amber-soft:#f6ecdd;
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; width:1600px; height:1000px; }
+  body {
+    font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:
+      radial-gradient(620px 620px at 300px 120px, rgba(243,220,201,.9), rgba(247,243,238,0) 70%),
+      radial-gradient(640px 640px at 1420px 180px, rgba(246,226,211,.85), rgba(247,243,238,0) 70%),
+      radial-gradient(700px 700px at 900px 900px, rgba(229,240,232,.8), rgba(247,243,238,0) 70%),
+      var(--paper);
+    position:relative; overflow:hidden;
+  }
+  .kicker { position:absolute; left:80px; top:52px; font-size:11px; font-weight:600; letter-spacing:2.4px; color:var(--muted); }
+  h1 { position:absolute; left:80px; top:74px; margin:0; font-size:46px; font-weight:650; letter-spacing:-0.8px; }
+  .subtitle { position:absolute; left:80px; top:142px; width:1440px; font-size:16px; line-height:23px; color:var(--muted); }
+
+  .dm-card { position:absolute; left:60px; top:196px; width:440px; height:740px; background:var(--card); border:1px solid var(--line); border-radius:24px; box-shadow:0 12px 18px rgba(72,52,38,.08); }
+  .chip { position:absolute; left:22px; top:22px; height:26px; padding:0 13px; border-radius:13px; display:inline-flex; align-items:center; font-size:10px; font-weight:600; letter-spacing:1.6px; }
+  .phone { position:absolute; left:105px; top:54px; width:230px; height:500px; background:#141210; border-radius:20px; padding:5px; box-shadow:0 9px 20px rgba(50,35,25,.16); }
+  .phone img { width:100%; height:100%; object-fit:cover; object-position:top center; border-radius:15px; display:block; background:#141210; }
+  .name { position:absolute; left:36px; top:576px; font-size:30px; font-weight:650; letter-spacing:-.3px; }
+  .role { position:absolute; left:36px; top:615px; font-size:13px; color:var(--muted); }
+  .body { position:absolute; left:36px; top:641px; width:368px; font-size:13px; line-height:20px; color:var(--text); }
+  .tags { position:absolute; left:36px; top:706px; display:flex; gap:7px; flex-wrap:wrap; width:368px; }
+  .tags span { padding:6px 9px; border:1px solid #eee4d8; border-radius:8px; background:var(--soft); font-size:10px; color:var(--muted); }
+
+  .status { position:absolute; left:600px; top:198px; width:940px; font-size:10px; font-weight:700; letter-spacing:1.4px; color:#9a8e82; }
+
+  .row-card { position:absolute; left:600px; width:940px; height:355px; background:var(--card); border:1px solid var(--line); border-radius:22px; box-shadow:0 8px 16px rgba(72,52,38,.06); }
+  .top { top:230px; } .bottom { top:600px; }
+
+  /* six stages */
+  .stages { position:absolute; left:22px; top:64px; display:flex; align-items:center; gap:8px; }
+  .stage { width:118px; height:46px; border-radius:12px; display:flex; flex-direction:column; justify-content:center; padding:0 10px; }
+  .stage b { font-size:12px; font-weight:650; }
+  .stage span { font-size:8px; margin-top:2px; }
+  .s-look { background:#efeee9; color:#5b564d; }
+  .s-rank { background:var(--blue-soft); color:var(--blue); }
+  .s-rule { background:var(--clay-soft); color:var(--clay); }
+  .arrow { color:#b9ad9e; font-size:15px; }
+
+  /* two parts */
+  .parts { position:absolute; left:22px; top:130px; display:flex; gap:14px; }
+  .part { width:430px; background:var(--soft); border:1px solid #eee4d8; border-radius:12px; padding:12px 14px; }
+  .part .k { font-size:8px; font-weight:700; letter-spacing:1.4px; color:var(--muted); }
+  .part b { display:block; margin-top:3px; font-size:12.5px; }
+  .part p { margin:4px 0 0; font-size:9.5px; line-height:13.5px; color:var(--text); }
+  .foot { position:absolute; left:22px; bottom:16px; width:896px; font-size:9.5px; line-height:14px; color:var(--muted); }
+  .proof { position:absolute; left:22px; top:262px; width:896px; height:40px; display:flex; align-items:center; gap:12px; padding:0 14px; border-radius:12px; background:var(--green-soft); border:1px solid #d3e6da; }
+  .proof .pk { font-size:8px; font-weight:700; letter-spacing:1.2px; color:var(--green); }
+  .proof .pe { font-size:9.5px; color:var(--text); }
+  .proof b { margin-left:auto; font-size:10px; color:var(--green); }
+  .fixline { position:absolute; left:22px; top:292px; width:896px; font-size:9.5px; line-height:14px; color:var(--text); }
+  .fixline b { color:var(--clay); }
+
+  /* runs */
+  .run { position:absolute; top:64px; width:440px; background:var(--soft); border:1px solid #eee4d8; border-radius:14px; padding:14px 16px; }
+  .run.one { left:22px; } .run.two { left:478px; }
+  .run .tag { font-size:8px; font-weight:700; letter-spacing:1.4px; }
+  .run h3 { margin:4px 0 0; font-size:15px; font-weight:650; }
+  .run .big { margin:8px 0 0; font-size:26px; font-weight:650; letter-spacing:-.5px; }
+  .run ul { margin:6px 0 0; padding-left:14px; }
+  .run li { font-size:9.5px; line-height:14px; color:var(--text); margin-bottom:2px; }
+  .run.one h3, .run.one .big { color:#9a5a24; }
+  .run.two h3, .run.two .big { color:var(--green); }
+
+</style>
+</head>
+<body>
+  <div class="kicker">DIGITALMATE · APP OPERATING · TRC</div>
+  <h1>DigitalMate's TRC: the ranker and the rules</h1>
+  <div class="subtitle">Six stages at every step of the app-operating loop. Two live runs on AndroidWorld, one task: turn Wi-Fi off.</div>
+
+  <!-- DM ON THE LEFT -->
+  <div class="dm-card">
+    <div class="chip" style="background:var(--blue-soft);color:var(--blue)">PRODUCT · HARMONY</div>
+    <div class="phone"><img src="dm-home.png" alt="DigitalMate on HarmonyOS"></div>
+    <div class="name">DigitalMate</div>
+    <div class="role">The product · one assistant for the day</div>
+    <div class="body">The same assistant, now able to finish the job — and stop when it is done.</div>
+    <div class="tags"><span>TRC</span><span>ranker</span><span>rules</span></div>
+  </div>
+
+  <div class="status">HOPA ANDROID · TODAY &nbsp;·&nbsp; DIGITALMATE · NEXT, AFTER APPROVAL</div>
+
+  <!-- the loop -->
+  <div class="row-card top">
+    <div class="chip" style="background:var(--blue-soft);color:var(--blue)">TRC · ONE LOOP, SIX STAGES</div>
+
+    <div class="stages">
+      <div class="stage s-look"><b>1 · Look</b><span>screen → list</span></div>
+      <div class="arrow">→</div>
+      <div class="stage s-rank"><b>2 · Rank</b><span>the model orders taps</span></div>
+      <div class="arrow">→</div>
+      <div class="stage s-rule"><b>3 · Guard</b><span>never touch</span></div>
+      <div class="arrow">→</div>
+      <div class="stage s-rule"><b>4 · Steer</b><span>stay on the path</span></div>
+      <div class="arrow">→</div>
+      <div class="stage s-rule"><b>5 · Prove</b><span>two evidences</span></div>
+      <div class="arrow">→</div>
+      <div class="stage s-rule"><b>6 · Finish</b><span>stop when proved</span></div>
+    </div>
+
+    <div class="parts">
+      <div class="part">
+        <div class="k">THE RANKER · LEARNED</div>
+        <b>Reads the goal, the screen and the options.</b>
+        <p>Orders the next taps. Good at guessing the usual next tap — a guess, at its best a good one.</p>
+      </div>
+      <div class="part">
+        <div class="k">THE RULES · DETERMINISTIC</div>
+        <b>Plan, fixed checks, same input → same answer.</b>
+        <p>Guard, steer, prove and finish. Limited in what they cover, but they fail closed.</p>
+      </div>
+    </div>
+
+    <div class="proof">
+      <span class="pk">PROVE · TWO EVIDENCES MUST AGREE</span>
+      <span class="pe">Screen says Wi-Fi is OFF · phone says wifi_on = 0</span>
+      <b>the goal holds</b>
+    </div>
+
+    <div class="foot">Every step: look at the screen, rank the options, block what must never be tapped, keep to the path, prove the goal, finish.</div>
+  </div>
+
+  <!-- the two runs -->
+  <div class="row-card bottom">
+    <div class="chip" style="background:var(--clay-soft);color:var(--clay)">TWO LIVE RUNS · TURN WI-FI OFF</div>
+
+    <div class="run one">
+      <div class="tag" style="color:#9a5a24">RUN 1 · 1/1</div>
+      <h3>Success, but it would not stop</h3>
+      <div class="big">7 actions</div>
+      <ul>
+        <li>Goal held at step 4.</li>
+        <li>Then back, forward, back — a repeated action.</li>
+        <li>Finish was never promoted, so nothing made stopping the best move.</li>
+      </ul>
+    </div>
+
+    <div class="run two">
+      <div class="tag" style="color:var(--green)">RUN 2 · 1/1</div>
+      <h3>The clean finish</h3>
+      <div class="big">4 actions</div>
+      <ul>
+        <li>Goal held at step 4.</li>
+        <li>Finish at rank 1 right after the proof.</li>
+        <li>Stops immediately; no back, no loop.</li>
+      </ul>
+    </div>
+
+    <div class="fixline">→ <b>The fix:</b> promote Finish once the goal is proved. Run 2 stops in 4 actions instead of 7.</div>
+
+    <div class="foot">89/89 offline checks passed before run 2 · ~21.3 s per action cycle · 92.5 s per run · two episodes, one task.</div>
+  </div>
+</body>
+</html>

@@ -87,3 +87,11 @@ in the deck. See `watch/README.md`.
 history card with **Decisions taken (5)** open: answered by, proposed, decision layer, approval,
 ended - each with the chosen step, the why and what it passed over. The card is a real device capture. The feature is PR #289; PR #290
 only pins it with tests. Now slide 11 in the deck. See `decision-trail/README.md`.
+
+
+## TRC: the ranker and the rules
+
+`trc/trc.png` is the guarded phone controller from the 14:45 video: the six-stage loop
+(Look, Rank, Guard, Steer, Prove, Finish), the ranker vs the rules, and the two live runs - 7 actions
+that would not stop, then 4 actions after Finish was promoted. This is the TRC Tree-Based model.
+Not in the deck yet. See `trc/README.md`.
