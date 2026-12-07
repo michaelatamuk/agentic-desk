@@ -43,21 +43,23 @@
   .row-card { position:absolute; left:600px; width:940px; height:355px; background:var(--card); border:1px solid var(--line); border-radius:22px; box-shadow:0 8px 16px rgba(72,52,38,.06); }
   .top { top:230px; } .bottom { top:600px; }
   .shot { position:absolute; top:52px; width:140px; height:295px; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#fff; }
-  .shot img { width:100%; height:100%; object-fit:contain; display:block; }
+  .shot img { width:100%; height:100%; object-fit:cover; object-position:top center; display:block; }
   .shot.one { left:22px; } .shot.two { left:172px; }
   .shot.g { width:129px; }
-  .shot.g.one { left:27px; } .shot.g.two { left:177px; }
+  .shot.g img { object-fit:contain; }
+
+  .panel { position:absolute; left:22px; top:52px; width:300px; height:100px; border-radius:14px; background:var(--mint); border:1px solid #d5ecdf; display:flex; align-items:center; justify-content:center; }
+  .panel img { width:288px; display:block; }
+  .panel-cap { position:absolute; left:22px; top:164px; width:300px; font-size:9px; line-height:13px; color:#4c6b58; }
 
   .row-name { position:absolute; top:54px; font-size:19px; font-weight:650; letter-spacing:-.2px; }
   .row-role { position:absolute; top:84px; font-size:10.5px; color:var(--muted); }
   .steps { position:absolute; top:112px; }
-  .step { display:flex; gap:10px; margin-bottom:26px; align-items:flex-start; }
+  .step { display:flex; gap:10px; margin-bottom:24px; align-items:flex-start; }
   .num { flex:0 0 19px; width:19px; height:19px; border-radius:50%; display:grid; place-items:center; font-size:9.5px; font-weight:700; }
-  .step p { margin:1px 0 0; font-size:12px; line-height:16.5px; color:var(--text); }
+  .step p { margin:1px 0 0; font-size:11.8px; line-height:16px; color:var(--text); }
   .step p b { font-weight:650; color:var(--ink); }
-  .takeaway { position:absolute; bottom:16px; border-radius:12px; padding:10px 14px; font-size:10.5px; line-height:14.5px; display:flex; align-items:center; gap:13px; }
-  .takeaway img { height:40px; width:auto; border-radius:6px; display:block; }
-  .takeaway span { flex:1; }
+  .takeaway { position:absolute; bottom:16px; border-radius:12px; padding:10px 13px; font-size:9.8px; line-height:13.5px; }
 </style>
 </head>
 <body>
@@ -80,20 +82,22 @@
   <!-- GROK ON ANDROID -->
   <div class="row-card top">
     <div class="chip" style="background:var(--violet-soft);color:var(--violet)">REFERENCE · GROK BOT · ANDROID</div>
-    <div class="shot g one"><img src="grok-android-chat.png" alt="Grok Bot on Android chat with the microphone in the composer"></div>
-    <div class="shot g two"><img src="grok-android-finished.png" alt="Grok Bot on Android chat with the microphone in the composer"></div>
 
-    <div class="row-name" style="left:340px">Grok · Ask by voice</div>
-    <div class="row-role" style="left:340px">Android · default assistant, or the mic in the chat</div>
-    <div class="steps" style="left:340px;width:580px">
+    <div class="panel"><img src="grok-assistant-bar.png" alt="Grok's Android default-assistant panel"></div>
+    <div class="panel-cap">Out of any app: Grok's Android assistant panel, with the mic and the hang-up button.</div>
+
+    <div class="shot g one" style="left:344px"><img src="grok-android-chat.png" alt="Grok Bot chat with the microphone in the composer"></div>
+
+    <div class="row-name" style="left:504px">Grok · Ask by voice</div>
+    <div class="row-role" style="left:504px">Out of any app: the panel &nbsp;·&nbsp; in the chat: the mic</div>
+    <div class="steps" style="left:504px;width:412px">
       <div class="step"><span class="num" style="background:var(--violet-soft);color:var(--violet)">1</span><p>Set Grok Bot as the <b>default assistant</b> in Android settings.</p></div>
-      <div class="step"><span class="num" style="background:var(--violet-soft);color:var(--violet)">2</span><p>Press the assistant button and talk.</p></div>
+      <div class="step"><span class="num" style="background:var(--violet-soft);color:var(--violet)">2</span><p>Press the assistant button and talk; the panel stays on screen.</p></div>
       <div class="step"><span class="num" style="background:var(--violet-soft);color:var(--violet)">3</span><p>Or open a chat and tap the mic in the composer.</p></div>
     </div>
 
-    <div class="takeaway" style="left:340px;width:580px;background:#f4f0fb;border:1px solid #e6dff4;color:#5b4f79">
-      <img src="grok-assistant-bar.png" alt="Grok's Android default-assistant voice bar">
-      <span>The Android voice bar: press, talk, hang up.</span>
+    <div class="takeaway" style="left:504px;width:412px;background:#f4f0fb;border:1px solid #e6dff4;color:#5b4f79">
+      The panel is Android's own assistant surface, not a hardware button.
     </div>
   </div>
 
@@ -104,7 +108,7 @@
     <div class="shot two"><img src="chat-listening.png" alt="HOPA chat open with the microphone listening"></div>
 
     <div class="row-name" style="left:340px">HOPA · Ask by voice</div>
-    <div class="row-role" style="left:340px">Android · launcher shortcut</div>
+    <div class="row-role" style="left:340px">Out of any app: the launcher &nbsp;·&nbsp; in the chat: the mic</div>
     <div class="steps" style="left:340px;width:580px">
       <div class="step"><span class="num" style="background:var(--clay-soft);color:var(--clay)">1</span><p>Long-press the HOPA icon on the home screen.</p></div>
       <div class="step"><span class="num" style="background:var(--clay-soft);color:var(--clay)">2</span><p>Choose <b>Ask by voice</b>.</p></div>
@@ -112,7 +116,7 @@
     </div>
 
     <div class="takeaway" style="left:340px;width:580px;background:#fdf1e8;border:1px solid #f3ded0;color:#7a4630">
-      <span>One press on the launcher icon, and the chat is already listening.</span>
+      One press on the launcher icon, and the chat is already listening.
     </div>
   </div>
 </body>
