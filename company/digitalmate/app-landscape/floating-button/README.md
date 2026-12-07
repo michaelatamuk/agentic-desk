@@ -1,27 +1,27 @@
 # DigitalMate over any app
 
 One 1600x1000 slide (rendered at 2x), another “next surface” picture like HOPA Drive. DigitalMate is
-on the left; HOPA’s floating button is on the right, with a real usage example.
+on the left; the new floating-button surface is on the right, with a real usage example.
 
 ## What the picture shows
 
 - **Left — DigitalMate:** the current Home/chat with BeeBou. The body says the same assistant is
   designed to sit over any app; HOPA runs the floating button today, DigitalMate is next after
   approval.
-- **Right — HOPA’s floating button, real device:**
+- **Right — the floating-button surface, real device:**
   1. **Float over any app** — the HOPA mascot over GitHub, with the fan open: Ask, Guide me,
      Microphone, Hide.
   2. **Ask about this screen** — the in-place Ask card with “Explain what you see” and the keyboard.
   3. **Answer stays on top** — the result card describing the GitHub Home screen; the app stays
      behind it.
-- **Status:** “HOPA Android app today · next: DigitalMate after approval.”
+- **Status:** “Implemented in the HOPA Android app today · next: DigitalMate after approval.”
 
 The example is a real Ask run on the GitHub app: the person asks HOPA to explain the screen, and the
 answer appears as an overlay without leaving the app.
 
-## What the floating button does
+## What the feature does
 
-From Amir’s commits (`8cca2c76`, `44498d59`, `0d7b0f82`, `748caab0`, `9db34ec9`, `72f5450f`,
+The implementation is in HOPA today. From Amir’s commits (`8cca2c76`, `44498d59`, `0d7b0f82`, `748caab0`, `9db34ec9`, `72f5450f`,
 `a65c4ec9`, `fb305178`) and the overlay code:
 
 - **Mascot icon** floats over the app in front; draggable; hidden over HOPA itself.
