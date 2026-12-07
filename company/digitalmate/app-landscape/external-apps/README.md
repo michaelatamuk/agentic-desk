@@ -33,7 +33,7 @@ This is **not** a Meituan picture. It is the general loop for operating one or m
   when a recipe or an API defines them, and discovered step by step for a new task — until everything
   is done. The middle of the loop covers all three #384 mechanisms: intent, official API or app
   function, and the app’s own UI.
-- **Status:** “Algorithm in HOPA today · next: DigitalMate, after approval.” The slide does not claim
+- **Status:** “Algorithm in the HOPA Android app today · next: DigitalMate, after approval.” The slide does not claim
   DigitalMate ships it.
 
 ## Chinese line in the issue screen
@@ -79,3 +79,4 @@ illustrative.
 
 Render both `issue-384.html` and `solution-384.html` at 1600x1000 with `deviceScaleFactor: 2`. The
 phones are rendered from `dm-meituan-chat.html` and `dm-apps-plan.html` at 430x932, 2x.
+
