@@ -1,12 +1,12 @@
 # Three apps, three jobs
 
-One slide: the product on the left, the two servants stacked on the right, with a real screen for each.
+One slide: the product on the left, the two servants stacked on the right.
 
 | App | Role | Screenshot |
 |---|---|---|
-| **DigitalMate** | Product: the native HarmonyOS app and the source of truth for shipped behaviour | `harmony.png` — BeeBou screen from `docs/verification/records/` |
+| **DigitalMate** | Product: the native HarmonyOS app and the source of truth for shipped behaviour | `harmony.png` — Space screen from `demo_1208` |
 | **DigitalMate Web** | Parity clone for web + Android; tracks DigitalMate feature-for-feature | `web.png` — Home with BeeBou, local build |
-| **HOPA Android** | Sandbox: phone assistant with its own on-device agent loop and app control; tests risky ideas first | `hopa.png` — cropped from `company/hopa/assets/hopa-phone-and-laptop.png` |
+| **HOPA Android** | Sandbox: phone assistant with its own on-device agent loop and app control | `hopa.png` — fresh device capture (2026-12-07) |
 
 Arrows: **DigitalMate Web → DigitalMate** = feature parity; **HOPA Android → DigitalMate** = approved experiments.
 
@@ -16,4 +16,4 @@ Arrows: **DigitalMate Web → DigitalMate** = feature parity; **HOPA Android →
 - `three-apps.html` — source layout; render with a 1600×1000 viewport at deviceScaleFactor 2
 - `harmony.png`, `web.png`, `hopa.png` — screenshots used in the cards
 
-The native screenshot shows the BeeBou surface (activity, reminders, artifacts) rather than the plain chat list; swap it for a current Home capture if one is available.
+The native screenshot is the Space tab (no BeeBou). The current Home with BeeBou is not captured in the repo and no HarmonyOS device was connected; swap it in when a capture exists.
