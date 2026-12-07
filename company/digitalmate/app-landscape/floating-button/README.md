@@ -16,9 +16,8 @@ on the left as the target experience; the real HOPA implementation is on the rig
   3. **From this screen** — the result card stays over the app.
 - **Status:** “Implemented in the HOPA Android app today · next: DigitalMate after approval.”
 
-The example is a real Guide me run on the GitHub app: the person asks HOPA to guide them, and the
-result card stays over the app. In this particular run the card reports that it cannot make out the
-screen, so it is a real but unsuccessful result.
+The example is a real Guide me run on a coding-agent session dashboard: the person asks HOPA to
+guide them, and the result card describes the screen while staying over the app.
 
 ## What the feature does
 
@@ -44,17 +43,15 @@ The implementation is in HOPA today. From Amir’s commits (`8cca2c76`, `44498d5
 | `overlay-guide.jpg` | User’s device screenshot: Guide me card with “Explain what you…” |
 | `overlay-result.jpg` | User’s device screenshot: result card (“From this screen”) |
 
-The fourth screenshot is the result card. It reports that it cannot make out any content on the GitHub
-screen, so this is a real but unsuccessful run. It is used because that is the frame that was requested.
+The result card describes the dashboard: the sessions, the spend counter, the filter chips and the
+time groups. It is a successful run and stays over the app.
 
 ## Caveats
 
 - This is a HOPA Android feature. The slide does **not** claim DigitalMate ships it; the status line
   says HOPA today and DigitalMate after approval.
-- The example is a Guide me run, not an action that changes an app. The result card reports a blank
-  screen; a successful result would make a stronger example.
-- The result card is the real device state from that run. It reports a blank screen, which is why the
-  final frame reads as a failure rather than a success.
+- The example is a Guide me run, not an action that changes an app. The result card describes the
+  screen; a future frame could show a completed action or a Guide step.
 - The left phone is a target mock with a faded messaging app; the right three phones are real device
   screenshots of the HOPA implementation.
 
