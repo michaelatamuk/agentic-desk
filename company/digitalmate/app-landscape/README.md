@@ -62,3 +62,11 @@ DigitalMate next after approval. See `floating-button/README.md`.
 the real DigitalMate Web Family tab on the right. It is in DigitalMate Web today; DigitalMate
 Harmony is next. See `family/README.md`.
 
+
+## Voice shortcut
+
+`voice-shortcut/voice-shortcut.png` shows the HOPA 'Ask by voice' launcher shortcut: long-press
+the app, choose Ask by voice, and the chat opens with the microphone already listening. The
+Android/Harmony answer to Grok's Action Button. Not in the deck yet. See
+`voice-shortcut/README.md`.
+
