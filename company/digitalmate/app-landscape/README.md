@@ -85,5 +85,5 @@ in the deck. See `watch/README.md`.
 
 `decision-trail/decision-trail.png` shows the steps of the app-operating loop, kept under one Run
 history card with **Decisions taken (5)** open: answered by, proposed, decision layer, approval,
-ended - each with the chosen step, the why and what it passed over. The feature is PR #289; PR #290
+ended - each with the chosen step, the why and what it passed over. The card is a real device capture. The feature is PR #289; PR #290
 only pins it with tests. Now slide 11 in the deck. See `decision-trail/README.md`.

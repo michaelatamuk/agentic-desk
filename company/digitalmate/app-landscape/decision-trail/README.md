@@ -19,10 +19,10 @@ Adjusted, Safety rule, Approval and Ended.
 ## The picture
 
 - **Left - DigitalMate:** a normal DigitalMate chat, with the line "why did you do that?".
-- **Right - the card, expanded:** a recreation of one Run history card for a real app task - goal, meta
-  (`hidden screen · 3 steps · 4,210 tokens`), `Decisions taken (5)`, then five entries:
-  Answered by (command), Proposed (`ui.wait`), Safety rule (allow), Approval (allowed once),
-  Ended (answer).
+- **Right - the real card:** a device capture of Run history with one run open and
+  `Decisions taken (6)`: the goal, `your screen · 4 steps · 53310 tokens`, then the entries -
+  Answered by (model), Proposed (`ui.launch Google Maps`), Proposed (`ui.tap e29`), and the rest,
+  each with its "Passed over" alternatives.
 - **Beside it:** what each entry keeps, and the eight points as chips.
 - **Foot:** on the phone, capped at 5,000 entries, a failed write never fails the turn.
 
@@ -38,8 +38,8 @@ Adjusted, Safety rule, Approval and Ended.
 
 ## Caveats
 
-- The card is a recreation from the Compose code and the PR's device check, not a device capture.
-- The goal and the numbers are illustrative; the structure and copy follow the code.
+- The card is a real device capture (7 Dec 2026, 21:33). The goal text and the token count are the
+  user's own; the screenshot is used as taken.
 
 ## Rebuild
 

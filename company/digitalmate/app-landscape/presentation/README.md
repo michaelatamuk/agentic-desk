@@ -48,8 +48,8 @@ six are real surfaces, no placeholders.
 - The voice slide is native and reuses the mocks from `../voice-shortcut/`.
 - The watch slide is native and uses the real watch photos from `../watch/` plus Meta's press images.
 - The decision-trail slide follows the loop on purpose: it shows the steps the run took while
-  operating another app, from PR #289 (the trail) and #290 (its tests). The card is a recreation
-  from the Compose code; a real screenshot can replace it later.
+  operating another app, from PR #289 (the trail) and #290 (its tests). The card is a real device capture
+  (7 Dec 2026).
 - The safety and status pages were removed on review; their key points are in the surfaces slide,
   the TBD scenario and the synthesis.
 

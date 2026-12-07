@@ -8,10 +8,6 @@
     --line:#e8ded4; --card:#fffdf8;
     --blue:#233951; --blue-soft:#e3e9ef;
     --clay:#c0552a; --clay-soft:#fbe9dd;
-    --amber:#a77816; --amber-soft:#f6ecdd;
-    --hopa-bg:#f7f4ee; --hopa-surface:#ffffff; --hopa-alt:#f3efe7;
-    --hopa-ink:#1c1b18; --hopa-2:#6b665c; --hopa-hint:#9a9488;
-    --hopa-blue:#0a59f7; --hopa-divider:#e9e4da; --hopa-warning:#b26a00;
   }
   * { box-sizing:border-box; }
   html, body { margin:0; width:1600px; height:1000px; }
@@ -35,36 +31,26 @@
   .name { position:absolute; left:36px; top:576px; font-size:30px; font-weight:650; letter-spacing:-.3px; }
   .role { position:absolute; left:36px; top:615px; font-size:13px; color:var(--muted); }
   .body { position:absolute; left:36px; top:641px; width:368px; font-size:13px; line-height:20px; color:var(--text); }
-  .tags { position:absolute; left:36px; top:712px; display:flex; gap:7px; flex-wrap:wrap; width:368px; }
+  .tags { position:absolute; left:36px; top:706px; display:flex; gap:7px; flex-wrap:wrap; width:368px; }
   .tags span { padding:6px 9px; border:1px solid #eee4d8; border-radius:8px; background:#faf6ef; font-size:10px; color:var(--muted); }
 
   .status { position:absolute; left:600px; top:178px; width:940px; font-size:10px; font-weight:700; letter-spacing:1.4px; color:#9a8e82; }
 
   .big-card { position:absolute; left:600px; top:208px; width:940px; height:728px; background:var(--card); border:1px solid var(--line); border-radius:24px; box-shadow:0 10px 18px rgba(72,52,38,.06); }
 
-  /* the run card close-up */
-  .run-card { position:absolute; left:26px; top:92px; width:520px; height:504px; background:var(--hopa-surface); border:1px solid var(--hopa-divider); border-radius:18px; padding:18px 18px; box-shadow:0 6px 16px rgba(40,30,20,.06); }
-  .goal { font-size:16px; font-weight:600; color:var(--hopa-ink); }
-  .meta { margin-top:5px; font-size:11px; color:var(--hopa-2); }
-  .dec-head { margin-top:16px; display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:var(--hopa-blue); }
-  .dec-head .chev { font-size:11px; }
-  .divider { margin:9px 0 10px; height:1px; background:var(--hopa-divider); }
-  .entry { margin-bottom:12px; }
-  .e-where { font-size:10px; color:var(--hopa-hint); letter-spacing:.2px; }
-  .e-chosen { margin-top:2px; font-size:12.5px; font-weight:600; color:var(--hopa-ink); }
-  .e-chosen.warn { color:var(--hopa-warning); }
-  .e-why { margin-top:2px; font-size:11px; line-height:15px; color:var(--hopa-2); }
-  .e-alt { margin-top:2px; font-size:10px; color:var(--hopa-hint); }
+  /* the real screenshot in a phone frame */
+  .shot { position:absolute; left:22px; top:54px; width:300px; height:652px; background:#141210; border-radius:20px; padding:4px; box-shadow:0 10px 22px rgba(50,35,25,.18); }
+  .shot img { width:100%; height:100%; object-fit:cover; object-position:top center; border-radius:16px; display:block; background:#fff; }
 
-  /* right column */
-  .anatomy { position:absolute; left:580px; top:92px; width:334px; }
+  /* anatomy column */
+  .anatomy { position:absolute; left:360px; top:54px; width:540px; }
   .an-title { font-size:9px; font-weight:700; letter-spacing:1.6px; color:var(--muted); text-transform:uppercase; }
-  .an-item { margin-top:12px; }
-  .an-k { display:block; font-size:11.5px; font-weight:650; color:var(--ink); }
-  .an-p { margin:2px 0 0; font-size:10.5px; line-height:14.5px; color:var(--text); }
-  .points { margin-top:16px; display:flex; flex-wrap:wrap; gap:6px; }
-  .points span { padding:5px 8px; border:1px solid #eee4d8; border-radius:7px; background:#faf6ef; font-size:9px; color:var(--text); }
-  .foot { position:absolute; left:26px; bottom:22px; width:334px; font-size:9.5px; line-height:14px; color:var(--muted); }
+  .an-item { margin-top:19px; }
+  .an-k { display:block; font-size:12.5px; font-weight:650; color:var(--ink); }
+  .an-p { margin:3px 0 0; font-size:10.8px; line-height:15px; color:var(--text); }
+  .points { margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; }
+  .points span { padding:5px 8px; border:1px solid #eee4d8; border-radius:7px; background:#faf6ef; font-size:9.5px; color:var(--text); }
+  .foot { position:absolute; left:360px; top:564px; width:540px; font-size:9.5px; line-height:14px; color:var(--muted); }
 </style>
 </head>
 <body>
@@ -87,55 +73,17 @@
   <div class="big-card">
     <div class="chip" style="background:var(--clay-soft);color:var(--clay)">HOPA · RUN HISTORY · ONE CARD, EXPANDED</div>
 
-    <!-- the card close-up -->
-    <div class="run-card">
-      <div class="goal">Book a table for two, then add it to my calendar</div>
-      <div class="meta">7 Dec 19:12 · hidden screen · 3 steps · 4,210 tokens</div>
+    <div class="shot"><img src="trail-real.png" alt="Run history with Decisions taken open"></div>
 
-      <div class="dec-head">Decisions taken (5) <span class="chev">⌃</span></div>
-      <div class="divider"></div>
-
-      <div class="entry">
-        <div class="e-where">Turn · Answered by · router</div>
-        <div class="e-chosen">model</div>
-        <div class="e-why">No command matched, so the model planned the turn.</div>
-        <div class="e-alt">Passed over: command; recipe</div>
-      </div>
-
-      <div class="entry">
-        <div class="e-where">Step 1 · Proposed · model</div>
-        <div class="e-chosen">open the restaurant app</div>
-        <div class="e-why">The booking has to happen inside the app.</div>
-        <div class="e-alt">Passed over: web search; call</div>
-      </div>
-
-      <div class="entry">
-        <div class="e-where">Step 1 · Decision layer · layer</div>
-        <div class="e-chosen">screen</div>
-        <div class="e-why">No API, so the layer picked the screen.</div>
-        <div class="e-alt">Passed over: api; intent</div>
-      </div>
-
-      <div class="entry">
-        <div class="e-where">Step 2 · Approval · person</div>
-        <div class="e-chosen">allowed once</div>
-        <div class="e-why">The person approved the table and the time.</div>
-      </div>
-
-      <div class="entry">
-        <div class="e-where">Step 3 · Ended · runtime</div>
-        <div class="e-chosen">answer</div>
-        <div class="e-why">The booking and the calendar entry are done.</div>
-      </div>
-    </div>
-
-    <!-- the anatomy -->
     <div class="anatomy">
       <div class="an-title">What each entry keeps</div>
-      <div class="an-item"><span class="an-k">Step · point · who</span><p>Where it happened, which decision, and who made it.</p></div>
-      <div class="an-item"><span class="an-k">The chosen step</span><p>What the turn actually did.</p></div>
-      <div class="an-item"><span class="an-k">Why</span><p>One line from the router, the policy or the model.</p></div>
-      <div class="an-item"><span class="an-k">Passed over</span><p>The alternatives that lost, kept with the chosen one.</p></div>
+      <div class="an-item"><span class="an-k">Step · point · who</span><p class="an-p">Where it happened, which decision, and who made it.</p></div>
+      <div class="an-item"><span class="an-k">The chosen step</span><p class="an-p">What the loop actually did.</p></div>
+      <div class="an-item"><span class="an-k">Why</span><p class="an-p">One line from the router, the policy or the model.</p></div>
+      <div class="an-item"><span class="an-k">Passed over</span><p class="an-p">The alternatives that lost, kept with the chosen one.</p></div>
+
+      <div class="an-title" style="margin-top:20px">Where it lives</div>
+      <p class="an-p" style="margin-top:4px">Under its run in Run history. Tap the row to open it, tap again to close.</p>
 
       <div class="an-title" style="margin-top:16px">The points</div>
       <div class="points">
