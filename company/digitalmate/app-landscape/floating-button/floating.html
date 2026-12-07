@@ -1,0 +1,80 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --paper:#f7f3ee; --ink:#211b17; --text:#493f38; --muted:#7a6e64;
+    --line:#e8ded4; --card:#fffdf8;
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; width:1600px; height:1000px; }
+  body {
+    font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:
+      radial-gradient(620px 620px at 300px 120px, rgba(243,220,201,.9), rgba(247,243,238,0) 70%),
+      radial-gradient(640px 640px at 1420px 180px, rgba(246,226,211,.85), rgba(247,243,238,0) 70%),
+      radial-gradient(700px 700px at 900px 900px, rgba(229,240,232,.8), rgba(247,243,238,0) 70%),
+      var(--paper);
+    position:relative; overflow:hidden;
+  }
+  .kicker { position:absolute; left:80px; top:52px; font-size:11px; font-weight:600; letter-spacing:2.4px; color:var(--muted); }
+  h1 { position:absolute; left:80px; top:74px; margin:0; font-size:46px; font-weight:650; letter-spacing:-0.8px; }
+  .subtitle { position:absolute; left:80px; top:142px; width:1440px; font-size:16px; line-height:23px; color:var(--muted); }
+
+  .dm-card { position:absolute; left:60px; top:196px; width:440px; height:740px; background:var(--card); border:1px solid var(--line); border-radius:24px; box-shadow:0 12px 18px rgba(72,52,38,.08); }
+  .chip { position:absolute; left:22px; top:22px; height:26px; padding:0 13px; border-radius:13px; display:inline-flex; align-items:center; font-size:10px; font-weight:600; letter-spacing:1.6px; background:#e3e9ef; color:#233951; }
+
+  .phone { position:absolute; left:105px; top:54px; width:230px; height:500px; background:#141210; border-radius:20px; padding:5px; box-shadow:0 9px 20px rgba(50,35,25,.16); }
+  .phone img { width:100%; height:100%; object-fit:cover; object-position:top center; border-radius:15px; display:block; background:#141210; }
+
+  .name { position:absolute; left:36px; top:576px; font-size:30px; font-weight:650; letter-spacing:-.3px; }
+  .role { position:absolute; left:36px; top:615px; font-size:13px; color:var(--muted); }
+  .body { position:absolute; left:36px; top:641px; width:368px; font-size:13px; line-height:20px; color:var(--text); }
+  .tags { position:absolute; left:36px; top:710px; display:flex; gap:7px; flex-wrap:wrap; width:368px; }
+  .tags span { padding:6px 9px; border:1px solid #eee4d8; border-radius:8px; background:#faf6ef; font-size:10px; color:var(--muted); }
+
+  .right-kicker { position:absolute; left:610px; top:198px; font-size:10px; font-weight:700; letter-spacing:2px; color:var(--muted); }
+  .screen { position:absolute; top:240px; width:280px; height:607px; background:#141210; border-radius:22px; padding:5px; box-shadow:0 10px 22px rgba(50,35,25,.18); }
+  .screen img { width:100%; height:100%; object-fit:cover; object-position:top center; border-radius:17px; display:block; background:#141210; }
+  .s1 { left:610px; } .s2 { left:910px; } .s3 { left:1210px; }
+
+  .label { position:absolute; top:860px; width:280px; text-align:center; }
+  .label strong { display:block; font-size:10px; font-weight:700; letter-spacing:1.2px; color:#5f554c; }
+  .label span { display:block; margin-top:4px; font-size:10.5px; line-height:14px; color:var(--muted); }
+  .l1 { left:610px; } .l2 { left:910px; } .l3 { left:1210px; }
+
+  .status { position:absolute; left:610px; top:930px; font-size:10px; font-weight:700; letter-spacing:1.4px; color:#9a8e82; }
+</style>
+</head>
+<body>
+  <div class="kicker">DIGITALMATE · NEXT SURFACE · FLOATING BUTTON</div>
+  <h1>DigitalMate over any app</h1>
+  <div class="subtitle">HOPA's floating button puts the assistant over the app you are in — ask about the screen, guide the next step, or hand off. Proposed for DigitalMate.</div>
+
+  <!-- DM ON THE LEFT -->
+  <div class="dm-card">
+    <div class="chip">PRODUCT</div>
+    <div class="phone"><img src="dm-home.png" alt="DigitalMate Home with BeeBou"></div>
+
+    <div class="name">DigitalMate</div>
+    <div class="role">The product · one assistant for the day</div>
+    <div class="body">The same assistant, designed to sit over any app. HOPA runs the floating button today; DigitalMate is next after approval.</div>
+    <div class="tags"><span>over any app</span><span>Ask</span><span>Guide</span></div>
+  </div>
+
+  <!-- THE FLOATING BUTTON ON THE RIGHT -->
+  <div class="right-kicker">HOPA FLOATING BUTTON · REAL DEVICE</div>
+
+  <div class="screen s1"><img src="overlay-fan.jpg" alt="HOPA mascot floating over GitHub with the action fan open"></div>
+  <div class="screen s2"><img src="overlay-ask.jpg" alt="Ask card over GitHub: Explain what you see"></div>
+  <div class="screen s3"><img src="overlay-result.jpg" alt="Result card over GitHub describing the screen"></div>
+
+  <div class="label l1"><strong>01 · FLOAT OVER ANY APP</strong><span>Tap: Ask · Guide me · Mic · Hide</span></div>
+  <div class="label l2"><strong>02 · ASK ABOUT THIS SCREEN</strong><span>Type or speak</span></div>
+  <div class="label l3"><strong>03 · ANSWER STAYS ON TOP</strong><span>The app is still behind it</span></div>
+
+  <div class="status">HOPA ANDROID APP TODAY · NEXT: DIGITALMATE AFTER APPROVAL</div>
+</body>
+</html>
+

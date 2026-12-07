@@ -47,3 +47,10 @@ algo is in HOPA today; DigitalMate is the next step after approval. See
 
 
 
+
+## Floating button
+
+`floating-button/floating.png` is the next surface after the phone: DigitalMate on the left,
+HOPA's floating button over a real app on the right. It shows the fan, the in-place Ask card and
+the result card. HOPA today; DigitalMate after approval. See `floating-button/README.md`.
+
