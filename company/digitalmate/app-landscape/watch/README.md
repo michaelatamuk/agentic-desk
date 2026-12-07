@@ -5,8 +5,8 @@ reference/implementation pair on the right. **Not added to the PowerPoint yet.**
 
 ## The picture
 
-- **Left - DigitalMate:** the same target mock used on the floating-button and voice slides (BeeBou
-  and the fan over a messaging app).
+- **Left - DigitalMate:** a normal DigitalMate chat on HarmonyOS (the product screen, not the
+  floating-button mock - the fan has nothing to do with the watch).
 - **Top right - Muse · Watch (reference):** Meta's own press images of Muse on a round Wear OS watch
   and on an Apple Watch - the character with call, chat and mic buttons. Steps: type, dictate or
   start a voice call; a watch-face complication opens Muse; start a task, check progress, act on
@@ -15,7 +15,8 @@ reference/implementation pair on the right. **Not added to the PowerPoint yet.**
 - **Bottom right - HOPA · Watch (now):** two **real photos of the watch on the wrist** - the idle
   screen (`Ready when you are`, `Ask`) and the listening screen (a live waveform, `Listening...`,
   `Tap Cancel to stop`, `Cancel`). The photos were taken sideways; they are rotated 90 degrees and
-  cropped square so the UI reads upright and the whole case stays inside the tile.
+  cropped square with the whole case inside and a margin on every side, so no part of the watch is
+  cut by the tile.
 - **Status:** shipped in HOPA's Wear OS module today; next is DigitalMate after approval.
 
 ## The feature
