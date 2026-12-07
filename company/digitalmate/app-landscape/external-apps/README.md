@@ -31,7 +31,7 @@ This is **not** a Meituan picture. It is the general loop for operating one or m
 - **Right:** the turn loop. For every step in the request, it chooses which app, who decides, what to
   run and where. The middle of the loop covers all three #384 mechanisms: intent, official API or
   app function, and the app’s own UI.
-- **Status:** “Algo in HOPA today · next: DigitalMate, after approval.” The slide does not claim
+- **Status:** “Algorithm in HOPA today · next: DigitalMate, after approval.” The slide does not claim
   DigitalMate ships it.
 
 ## Chinese line in the issue screen
