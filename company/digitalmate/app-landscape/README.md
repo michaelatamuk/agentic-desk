@@ -36,11 +36,10 @@ Auto dashboard. See `drive/README.md` for the capabilities and sources.
 
 ## External apps
 
-`external-apps/external-apps.png` is issue #384: the Meituan prompt on the left, and the three
-stages the issue asks for on the right — intents/deep links, official APIs, and GUI automation —
-plus the capability list and fallback. `external-apps/external-apps-solution.png` is the companion:
-DigitalMate actually operates Meituan on the left, with the turn loop and its explanation on the
-right. See `external-apps/README.md` for sources and status.
+`external-apps/issue-384.png` is issue #384: the Meituan prompt on the left, the three stages the
+issue asks for on the right, and a cropped GitHub screenshot at the bottom. `external-apps/solution-384.png`
+is the companion: DigitalMate actually operates Meituan on the left, with the turn loop and its
+explanation on the right. See `external-apps/README.md` for sources and status.
 
 
 

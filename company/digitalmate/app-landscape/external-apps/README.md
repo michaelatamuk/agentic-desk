@@ -5,8 +5,8 @@ material on the right.**
 
 | File | What it is |
 |---|---|
-| `external-apps.png` | **The issue.** Left: DigitalMate + the #384 title/one-liner + the honest Meituan fallback. Right: the three stages #384 asks for, plus the capability list and fallback asks. |
-| `external-apps-solution.png` | **The solution.** Left: DigitalMate actually operates Meituan — cart ready, waiting for payment. Right: the turn loop with a short explanation of how this run worked. |
+| `issue-384.png` | **The issue.** Left: DigitalMate + the #384 title/one-liner + the honest Meituan fallback. Right: the three stages #384 asks for. Bottom: a small screenshot of the GitHub issue itself. |
+| `solution-384.png` | **The solution.** Left: DigitalMate actually operates Meituan — cart ready, waiting for payment. Right: the turn loop with a short explanation of how this run worked. |
 
 ## The issue picture
 
@@ -17,7 +17,9 @@ material on the right.**
   1. system intents & deep links;
   2. official service APIs;
   3. on-device GUI automation, with a separate compliance/stability review.
-- **Also in #384:** a visible capability list and a useful fallback.
+- **Bottom:** a cropped GitHub screenshot — the issue title, the **Open** badge and the author. The
+  browser bar shows `github.com/openJiuwen-ai/DigitalMate/issues/384`.
+- No “also in #384” or status band: this picture is the issue itself.
 
 ## The solution picture
 
@@ -61,6 +63,7 @@ Both screens also use 输入消息… (“Type a message…”), 对话 / 发现
 | Source | What was used |
 |---|---|
 | [DigitalMate issue #384](https://github.com/openJiuwen-ai/DigitalMate/issues/384) | Title, “AI takeout” request, three stages, capability list, fallback |
+| `github-issue-384-top.png` | Cropped screenshot of the GitHub issue header (title, Open, author) |
 | `hopa/docs/project/plan/android/cross-app-features.md` | Real channel status: accessibility, intents, app functions, OAuth API, web fallback |
 | `hopa/docs/media/digitalmate-turn-loop.svg` | The turn loop used in the solution picture (`turn-loop.svg`), unchanged except a transparent background |
 | `hopa/docs/media/hopa-task-lifecycle-map.png` | Recipe replay, adaptive loop, receipts and recipe candidates |
@@ -80,6 +83,5 @@ today.
 
 ## Rebuild
 
-Render both `external-apps.html` and `external-apps-solution.html` at 1600x1000 with
-`deviceScaleFactor: 2`. The phones are rendered from `dm-meituan-chat.html` and
-`dm-meituan-success.html` at 430x932, 2x.
+Render both `issue-384.html` and `solution-384.html` at 1600x1000 with `deviceScaleFactor: 2`. The
+phones are rendered from `dm-meituan-chat.html` and `dm-meituan-success.html` at 430x932, 2x.

@@ -58,16 +58,12 @@
   .c1 { left:884px; }
   .c2 { left:1214px; }
 
-  .also { position:absolute; left:580px; top:728px; width:960px; height:92px; background:#faf6ef; border:1px solid #efe4d7; border-radius:16px; display:flex; align-items:center; padding:0 20px; gap:26px; }
-  .also .label { width:92px; font-size:9.5px; font-weight:700; letter-spacing:1.5px; color:var(--muted); line-height:14px; }
-  .also .item { flex:1; display:flex; gap:10px; align-items:flex-start; }
-  .also .ico2 { width:34px; height:34px; border-radius:9px; background:#fffdf8; display:grid; place-items:center; flex:0 0 34px; }
-  .also strong { display:block; font-size:12px; font-weight:650; }
-  .also span { display:block; margin-top:2px; font-size:10.5px; line-height:14px; color:var(--muted); }
-  .also .sep { width:1px; height:42px; background:#e6d9ca; }
-
-  .status { position:absolute; left:580px; top:842px; width:960px; font-size:10.5px; line-height:15px; color:#9a8e82; }
-  .status b { color:#8a4a14; font-weight:700; letter-spacing:.4px; }
+  .gh { position:absolute; left:580px; top:720px; width:960px; height:225px; background:#fff; border:1px solid #dfe3e8; border-radius:14px; box-shadow:0 8px 16px rgba(72,52,38,.06); overflow:hidden; }
+  .gh .bar { height:30px; background:#f6f8fa; border-bottom:1px solid #e5e7eb; display:flex; align-items:center; gap:8px; padding:0 12px; }
+  .gh .dots { display:flex; gap:4px; }
+  .gh .dots i { width:7px; height:7px; border-radius:50%; background:#d0d7de; }
+  .gh .url { font-size:9.5px; color:#57606a; }
+  .gh img { width:100%; height:195px; object-fit:cover; object-position:top center; display:block; }
 </style>
 </head>
 <body>
@@ -126,24 +122,10 @@
   <div class="chev c1">›</div>
   <div class="chev c2">›</div>
 
-  <div class="also">
-    <div class="label">ALSO IN<br>#384</div>
-    <div class="item">
-      <div class="ico2">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7a6e64" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>
-      </div>
-      <div><strong>Capability list</strong><span>Show what actually works in Discover / Settings.</span></div>
-    </div>
-    <div class="sep"></div>
-    <div class="item">
-      <div class="ico2">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7a6e64" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h12"/><path d="m12 6 6 6-6 6"/></svg>
-      </div>
-      <div><strong>Useful fallback</strong><span>Offer the next best action, not just “not supported”.</span></div>
-    </div>
+  <div class="gh">
+    <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">github.com/openJiuwen-ai/DigitalMate/issues/384</span></div>
+    <img src="github-issue-384-top.png" alt="GitHub issue #384: missing ability to operate local apps">
   </div>
-
-  <div class="status"><b>PROVEN IN HOPA · PROPOSED FOR DIGITALMATE</b> — intents, OAuth APIs and accessibility shipped; app functions need app support.</div>
 </body>
 </html>
 
