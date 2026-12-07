@@ -1,4 +1,4 @@
-# DigitalMate presentation deck (13 slides)
+# DigitalMate presentation deck (14 slides)
 
 Native PowerPoint, 16:9 (13.333 x 8.333 in). All titles, body text, cards, callouts, chips and tags
 are editable text; only phone screenshots, watch photos and the diagrams are images.
@@ -16,9 +16,10 @@ are editable text; only phone screenshots, watch photos and the diagrams are ima
 7. DigitalMate in the car
 8. Issue #384: operate local apps
 9. Solution: the app-operating loop
-10. What each app exposes, and what we use
-11. External apps operating: strong example (right side reserved, TBD)
-12. One assistant, every surface - the sun
+10. **DigitalMate records every step of the loop** - the decision trail under a Run history card
+11. What each app exposes, and what we use
+12. External apps operating: strong example (right side reserved, TBD)
+13. One assistant, every surface - the sun
 
 The cover and the last page are deliberately light. The cover keeps a single orbit on the right,
 inside the margins, with the watch now on it. The closing page is a soft sun: DigitalMate at the
@@ -31,7 +32,7 @@ six are real surfaces, no placeholders.
 |---|---|
 | `digitalmate-presentation.pptx` | The editable deck |
 | `digitalmate-presentation.pdf` | Fixed-layout copy for sharing |
-| `previews/Slide1.PNG` ... `Slide13.PNG` | 1600x1000 previews of each slide |
+| `previews/Slide1.PNG` ... `Slide14.PNG` | 1600x1000 previews of each slide |
 
 ## Notes
 
@@ -40,14 +41,15 @@ six are real surfaces, no placeholders.
   data is real.
 - The floating-button target phone is a mock; the three device screenshots are real HOPA captures.
 - The issue and solution slides use the approved copy; the loop is an image because it is a diagram.
-- Slide 11 keeps the right side empty on purpose: it is reserved for one end-to-end scenario. Only a
+- Slide 12 keeps the right side empty on purpose: it is reserved for one end-to-end scenario. Only a
   large TBD marker sits there, so nothing is invented before the story is chosen.
 - Slide 2 carries the two badges that matter: **Feature parity** on DigitalMate Web and
-  **On-device agent loop** on HOPA Android. The HOPA body says the loop runs on the phone; the Web
-  body says it tracks the product feature-for-feature.
+  **On-device agent loop** on HOPA Android.
 - The voice slide is native and reuses the mocks from `../voice-shortcut/`.
 - The watch slide is native and uses the real watch photos from `../watch/` plus Meta's press images.
-- The watch slide sits after voice because both shipped today; the car is the next step.
+- The decision-trail slide follows the loop on purpose: it shows the steps the run took while
+  operating another app, from PR #289 (the trail) and #290 (its tests). The card is a recreation
+  from the Compose code; a real screenshot can replace it later.
 - The safety and status pages were removed on review; their key points are in the surfaces slide,
   the TBD scenario and the synthesis.
 

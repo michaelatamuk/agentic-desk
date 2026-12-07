@@ -68,9 +68,9 @@
 </style>
 </head>
 <body>
-  <div class="kicker">DIGITALMATE · DECISION TRAIL</div>
-  <h1>DigitalMate shows why it did that</h1>
-  <div class="subtitle">Every decision a turn takes is kept under its Run history card: the point, who made it, the step it chose, why, and what it passed over.</div>
+  <div class="kicker">DIGITALMATE · THE LOOP · ON THE RECORD</div>
+  <h1>DigitalMate records every step of the loop</h1>
+  <div class="subtitle">When the loop operates another app, every step is kept on the phone: which decision, who made it, the step it chose, why, and what it passed over.</div>
 
   <!-- DM ON THE LEFT -->
   <div class="dm-card">
@@ -78,7 +78,7 @@
     <div class="phone"><img src="dm-home.png" alt="DigitalMate on HarmonyOS"></div>
     <div class="name">DigitalMate</div>
     <div class="role">The product · one assistant for the day</div>
-    <div class="body">The same assistant, now able to answer the question users ask most: why did you do that?</div>
+    <div class="body">The same loop that operates other apps, with every step kept on the phone.</div>
     <div class="tags"><span>decision trail</span><span>run history</span><span>on-device</span></div>
   </div>
 
@@ -89,7 +89,7 @@
 
     <!-- the card close-up -->
     <div class="run-card">
-      <div class="goal">Book a table for two tonight</div>
+      <div class="goal">Book a table for two, then add it to my calendar</div>
       <div class="meta">7 Dec 19:12 · hidden screen · 3 steps · 4,210 tokens</div>
 
       <div class="dec-head">Decisions taken (5) <span class="chev">⌃</span></div>
@@ -97,34 +97,35 @@
 
       <div class="entry">
         <div class="e-where">Turn · Answered by · router</div>
-        <div class="e-chosen">command</div>
-        <div class="e-why">The command matched the goal, so the model was not asked.</div>
-        <div class="e-alt">Passed over: model; recipe</div>
+        <div class="e-chosen">model</div>
+        <div class="e-why">No command matched, so the model planned the turn.</div>
+        <div class="e-alt">Passed over: command; recipe</div>
       </div>
 
       <div class="entry">
         <div class="e-where">Step 1 · Proposed · model</div>
-        <div class="e-chosen">ui.wait</div>
-        <div class="e-why">Wait a second so the screen settles before the next step.</div>
-        <div class="e-alt">Passed over: answer; ui.open</div>
+        <div class="e-chosen">open the restaurant app</div>
+        <div class="e-why">The booking has to happen inside the app.</div>
+        <div class="e-alt">Passed over: web search; call</div>
       </div>
 
       <div class="entry">
-        <div class="e-where">Step 1 · Safety rule · guard</div>
-        <div class="e-chosen">allow</div>
-        <div class="e-why">No payment without approval, so the turn keeps going.</div>
+        <div class="e-where">Step 1 · Decision layer · layer</div>
+        <div class="e-chosen">screen</div>
+        <div class="e-why">No API, so the layer picked the screen.</div>
+        <div class="e-alt">Passed over: api; intent</div>
       </div>
 
       <div class="entry">
         <div class="e-where">Step 2 · Approval · person</div>
         <div class="e-chosen">allowed once</div>
-        <div class="e-why">The person approved the booking on the phone.</div>
+        <div class="e-why">The person approved the table and the time.</div>
       </div>
 
       <div class="entry">
         <div class="e-where">Step 3 · Ended · runtime</div>
         <div class="e-chosen">answer</div>
-        <div class="e-why">The turn finished with an answer.</div>
+        <div class="e-why">The booking and the calendar entry are done.</div>
       </div>
     </div>
 

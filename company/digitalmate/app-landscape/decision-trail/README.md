@@ -1,4 +1,4 @@
-# DigitalMate shows why it did that
+# DigitalMate records every step of the loop
 
 One 1600x1000 landscape (rendered at 2x). DigitalMate on the left; the Run history card with its
 decision trail open on the right. **Not added to the PowerPoint yet.**
@@ -19,7 +19,7 @@ Adjusted, Safety rule, Approval and Ended.
 ## The picture
 
 - **Left - DigitalMate:** a normal DigitalMate chat, with the line "why did you do that?".
-- **Right - the card, expanded:** a recreation of one Run history card - goal, meta
+- **Right - the card, expanded:** a recreation of one Run history card for a real app task - goal, meta
   (`hidden screen · 3 steps · 4,210 tokens`), `Decisions taken (5)`, then five entries:
   Answered by (command), Proposed (`ui.wait`), Safety rule (allow), Approval (allowed once),
   Ended (answer).
