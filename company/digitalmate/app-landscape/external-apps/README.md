@@ -1,27 +1,27 @@
 # How DigitalMate operates other apps
 
-One 1600x1000 slide (rendered at 2x) built around the original turn-loop circle from
-`hopa/docs/media/digitalmate-turn-loop.svg`, plus a worked Meituan example on the right.
+One 1600x1000 slide (rendered at 2x), following the series rule: **DigitalMate on the left, the new
+surface on the right.**
 
-## The picture
+- **Left — DigitalMate:** the actual prompt and result. The person asks “帮我用美团点一份常点的午餐”;
+  DigitalMate opens Meituan, builds the cart and stops at the payment gate. The phone shows the cart
+  card and the approval button.
+- **Right — the turn loop:** the whole algorithm from
+  `hopa/docs/media/digitalmate-turn-loop.svg`: which app, who decides, what to run, how to run, final
+  answer and the next turn. The **App UI** row is highlighted because Meituan is the example.
+- **Footer:** proven in HOPA, proposed for DigitalMate.
 
-- **Center: the turn loop.** A prompt enters; DigitalMate answers four questions in order:
-  1. **Which app?** — user-named app, this task before, similar tasks, model.
-  2. **Who decides?** — saved recipe, anchors/TRC, exact phrase, local or cloud model.
-  3. **What to run?** — Service API, App Function, Intent, App UI, app website, final answer.
-  4. **How to run?** — no screen (API/function), screen (intent/UI), browser, or answer.
-  Then the final answer returns and the next turn begins.
-- **Right: one worked example.** “Order my usual lunch from Meituan.” Meituan has no API or app
-  function here, so the loop falls back to **App UI / Accessibility**: open the app, tap the menu,
-  build the cart. The final answer stops before payment.
-- **Payment gate:** checkout always asks the person; the loop never crosses it.
-- **After the run:** a receipt records what happened; a saved recipe makes the next lunch run skip
-  the model.
-- **Footer:** HOPA has service APIs, intents and accessibility shipped; app functions need app
-  support. The slide is marked as proposed for DigitalMate.
-
-`four-paths.png` (and `four-paths.html`) is the companion linear view of the same four channels, for
+`four-paths.png` (and `four-paths.html`) is the companion linear view of the four channels for
 reviewers who want the table rather than the circle.
+
+## Why this layout
+
+The product stays in the same place across the series. New capabilities are added on the right:
+
+- three apps → DigitalMate left, web clone and HOPA right;
+- Spaces → DigitalMate Space left, Meta and HOPA Spaces right;
+- the car → DigitalMate left, HOPA Drive right;
+- external apps → DigitalMate prompt left, turn loop right.
 
 ## Sources
 
@@ -37,12 +37,13 @@ highlighted; the rest of the circle is unchanged.
 
 ## Status note
 
-The footer is deliberate: the four channels exist in HOPA’s code, but app functions are helper-only
-today. DigitalMate already has atomic-service control, deep links and Didi/Luckin API ordering
-according to the issue review; the real gaps are native food-delivery apps and a user-visible
-capability list. The Meituan flow is illustrative, not a shipping claim.
+The four channels exist in HOPA’s code; app functions are helper-only today. DigitalMate already has
+atomic-service control, deep links and Didi/Luckin API ordering according to the issue review; the
+real gaps are native food-delivery apps and a user-visible capability list. The Meituan flow is
+illustrative, not a shipping claim.
 
 ## Rebuild
 
 Render `external-apps.html` at 1600x1000 with `deviceScaleFactor: 2` using Playwright. The circle is
-loaded from `turn-loop.svg`; the worked example is HTML.
+loaded from `turn-loop.svg`; the phone screen is `dm-meituan-chat.png`, rendered from
+`dm-meituan-chat.html` at 430x932, 2x.
