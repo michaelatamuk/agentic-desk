@@ -9,11 +9,11 @@ surface on the right.**
   preview and a few soft rows, but not the full board; the explained version is on the right.
 - **Right - DigitalMate Web / Family tab / Homemind:** the actual Family board, with Mom's day.
 - **Callouts:**
-  1. **One board, each person's day** - every member sees their own view of the same board.
-  2. **"Who's taking this?"** - assign, confirm, escalate when no one answers.
-  3. **Shared lists, parents only** - one list per store; some items stay between parents.
-  4. **A day that changes** - one message replans the day; real actions wait for a parent's tap.
-- **Also:** school-group sign-ups are read and claimed within parent-set limits.
+  1. **One shared family board** - every member has their own view of the same board.
+  2. **Task assignment and escalation** - assign, confirm, and notify the other parent if no one answers.
+  3. **Shopping lists and parents-only items** - one list per store; some items stay between parents.
+  4. **Replanning the day** - one message replans the day; real actions wait for a parent's tap.
+- **School groups:** sign-ups are read and claimed within parent-set limits.
 - **Status:** **In DigitalMate Web today / next: DigitalMate Harmony.**
 
 ## What the feature does
