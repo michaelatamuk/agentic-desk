@@ -1,4 +1,4 @@
-# DigitalMate Space / generated apps - English review material
+﻿# DigitalMate Space / generated apps - English review material
 
 English versions of the `demo_1208` design material: the 14-slide review deck and an annotated
 device screenshot. Sources stay on the `demo_1208` branch of `openJiuwen-ai/DigitalMate`:
@@ -15,6 +15,8 @@ device screenshot. Sources stay on the `demo_1208` branch of `openJiuwen-ai/Digi
 |---|---|
 | `bim-matter-app-review-v1.en.pptx` | The 14-slide deck with slide and table text in English; layout, colours and paging unchanged |
 | `bim-matter-app-device-en.png` | The Pura screenshot with English labels added; app pixels are untouched |
+| `space-screen-en.png` | English re-creation of the Space list screen (same layout, English text) |
+| `space-screen-en.html` | Source of that re-creation (325x716, rendered with Playwright) |
 
 ## Notes
 
@@ -29,3 +31,6 @@ device screenshot. Sources stay on the `demo_1208` branch of `openJiuwen-ai/Digi
 
 The translation is applied by replacing paragraph and table-cell text in the original PPTX, so the
 source deck remains the layout authority. Canvas sizes, fonts and colours are inherited from it.
+
+- The `space-screen-en` image is a faithful re-creation in HTML, not a pixel edit of the original; the exact HarmonyOS font and icon set are approximated.
+

@@ -1,0 +1,112 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --bg: #f7f5ef;
+    --panel: #fffdf8;
+    --ink: #2f2a25;
+    --muted: #8b8379;
+    --line: rgba(47,42,37,.06);
+    --teal: #2f8f7a;
+    --accent: #3d3a35;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 325px; height: 716px; background: var(--bg); }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    overflow: hidden;
+  }
+  .status { height: 38px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 11px; font-weight: 600; }
+  .status .right { display: flex; align-items: center; gap: 7px; opacity: .85; }
+  .status svg { display: block; }
+  .header { height: 46px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; }
+  .round { width: 32px; height: 32px; border-radius: 50%; background: #fffdf8; display: grid; place-items: center; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+  .title { font-size: 17px; font-weight: 650; letter-spacing: .2px; }
+  .panel { margin: 8px 10px 0; background: var(--panel); border-radius: 14px; padding: 14px 12px 6px; box-shadow: 0 1px 2px rgba(0,0,0,.02); }
+  .panel h2 { margin: 0 0 10px 2px; font-size: 13px; font-weight: 650; }
+  .row { display: flex; align-items: center; gap: 9px; padding: 10px 2px; border-top: 1px solid var(--line); }
+  .row:first-of-type { border-top: 0; }
+  .icon { width: 36px; height: 36px; border-radius: 9px; background: #f2ede6; display: grid; place-items: center; flex: 0 0 36px; }
+  .copy { min-width: 0; flex: 1; }
+  .copy strong { display: block; font-size: 11.5px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .copy span { display: block; margin-top: 3px; font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .state { color: var(--teal); font-size: 9.5px; font-weight: 600; white-space: nowrap; display: flex; align-items: center; gap: 3px; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); }
+  .composer { position: absolute; left: 12px; right: 12px; bottom: 82px; height: 38px; border-radius: 19px; background: #fffdf9; display: flex; align-items: center; padding: 0 14px; color: #b7afa5; font-size: 12.5px; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+  .nav { position: absolute; left: 0; right: 0; bottom: 0; height: 74px; display: flex; align-items: flex-start; justify-content: space-around; padding: 10px 28px 0; background: linear-gradient(180deg, rgba(247,245,239,0), rgba(247,245,239,.97) 45%); }
+  .nav div { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 9px; color: #a79e93; }
+  .nav div.active { color: var(--accent); font-weight: 650; }
+  .home { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); width: 110px; height: 4px; border-radius: 3px; background: #1f1d1a; opacity: .85; }
+</style>
+</head>
+<body>
+  <div class="status">
+    <span>11:49</span>
+    <span class="right">
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="#2f2a25" stroke-width="1.3"><path d="M1 8.5h2M5 6.5h2M9 4.5h2M13 2.5h1"/></svg>
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="#2f2a25" stroke-width="1.3"><path d="M1.5 4.5a9 9 0 0 1 12 0M4 7a5.5 5.5 0 0 1 7 0M6.6 9.4a2 2 0 0 1 1.8 0"/></svg>
+      <svg width="22" height="11" viewBox="0 0 22 11"><rect x="1" y="1.5" width="17" height="8" rx="2" fill="none" stroke="#2f2a25" stroke-width="1.2"/><rect x="3" y="3.5" width="13" height="4" rx="1" fill="#2f2a25"/><rect x="19" y="4" width="1.6" height="3" rx=".8" fill="#2f2a25"/></svg>
+    </span>
+  </div>
+
+  <div class="header">
+    <div class="round">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3d3a35" stroke-width="1.6"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9 2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2 2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9 2 2 0 1 1 0 4 1.7 1.7 0 0 0-1.2 2.9z"/></svg>
+    </div>
+    <div class="title">Space</div>
+    <div class="round">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3d3a35" stroke-width="1.6"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 9h8M8 13h5"/></svg>
+    </div>
+  </div>
+
+  <section class="panel">
+    <h2>Your space</h2>
+    <div class="row">
+      <div class="icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c98f74" stroke-width="1.6"><path d="M3 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 3 2"/><path d="M3 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 3 2"/><circle cx="8" cy="6.5" r="2.2"/><path d="M8 8.7v3.8M5 11h6"/></svg>
+      </div>
+      <div class="copy"><strong>Swim tracker · 3 months</strong><span>Weekly swim log for 3 months</span></div>
+      <div class="state"><span class="dot"></span>In progress</div>
+    </div>
+    <div class="row">
+      <div class="icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c98f74" stroke-width="1.6"><path d="M3 13 21 5l-4 14-6-4-3 3-1-6"/></svg>
+      </div>
+      <div class="copy"><strong>Paper-plane test flights</strong><span>Four weeks, one flight per week</span></div>
+      <div class="state"><span class="dot"></span>In progress</div>
+    </div>
+    <div class="row">
+      <div class="icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7f9fc9" stroke-width="1.6"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M17 8h2v12h-2"/><path d="M8 8h6M8 12h6"/></svg>
+      </div>
+      <div class="copy"><strong>Weekly reading notes</strong><span>Created 3 min ago</span></div>
+      <div class="state"><span class="dot"></span>In progress</div>
+    </div>
+  </section>
+
+  <div class="composer">What do you want to follow in Space?</div>
+
+  <nav class="nav">
+    <div>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3d3a35" stroke-width="1.6"><path d="M21 12a8 8 0 0 1-8 8H8l-5 2 1.5-4.5A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg>
+      <span>Chat</span>
+    </div>
+    <div class="active">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f2a25" stroke-width="1.9"><rect x="4" y="6" width="16" height="13" rx="3"/><path d="M8 6V4.8h8V6"/><path d="M4 11h16"/><path d="M9.5 11v2h5v-2"/></svg>
+      <span>Space</span>
+    </div>
+    <div>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3d3a35" stroke-width="1.6"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>
+      <span>Discover</span>
+    </div>
+  </nav>
+  <div class="home"></div>
+</body>
+</html>
+
+
