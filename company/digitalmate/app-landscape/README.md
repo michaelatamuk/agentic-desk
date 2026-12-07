@@ -1,4 +1,4 @@
-﻿# Three apps, three jobs
+﻿# DigitalMate and 2 supporting apps
 
 One slide: the product on the left, the two servants stacked on the right.
 
@@ -23,5 +23,7 @@ The native image is a re-creation from the current Home/chat code and the app's 
 `spaces/spaces-landscape.png` is the companion slide for the `demo_1208` Space story: the Chinese
 DigitalMate Space list and generated app on the left, Meta Muse Spaces above HOPA Spaces on the
 right. See `spaces/README.md` for sources and caveats.
+
+
 
 
