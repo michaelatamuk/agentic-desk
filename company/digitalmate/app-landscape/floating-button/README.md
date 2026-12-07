@@ -13,11 +13,12 @@ on the left as the target experience; the real HOPA implementation is on the rig
      Microphone, Hide.
   2. **Guide the next step** — the in-place **Guide me** card with “Explain what you…” and the
      keyboard.
-  3. **Working on it** — HOPA is reading the screen; the app stays behind the card.
+  3. **From this screen** — the result card stays over the app.
 - **Status:** “Implemented in the HOPA Android app today · next: DigitalMate after approval.”
 
 The example is a real Guide me run on the GitHub app: the person asks HOPA to guide them, and the
-card stays over the app while HOPA reads the screen.
+result card stays over the app. In this particular run the card reports that it cannot make out the
+screen, so it is a real but unsuccessful result.
 
 ## What the feature does
 
@@ -40,20 +41,19 @@ The implementation is in HOPA today. From Amir’s commits (`8cca2c76`, `44498d5
 | `bee.webp` | BeeBou, the DigitalMate mascot |
 | `overlay-fan.jpg` | User’s device screenshot: fan over the GitHub app |
 | `overlay-guide.jpg` | User’s device screenshot: Guide me card with “Explain what you…” |
-| `overlay-working.jpg` | User’s device screenshot: Working on it / Reading the screen |
+| `overlay-result.jpg` | User’s device screenshot: result card (“From this screen”) |
 
-The fourth screenshot — the result card — was not used: it says it cannot make out any content on the
-GitHub screen, which would show the feature failing. Send a successful result and it can become the
-fourth frame.
+The fourth screenshot is the result card. It reports that it cannot make out any content on the GitHub
+screen, so this is a real but unsuccessful run. It is used because that is the frame that was requested.
 
 ## Caveats
 
 - This is a HOPA Android feature. The slide does **not** claim DigitalMate ships it; the status line
   says HOPA today and DigitalMate after approval.
-- The example is a Guide me run, not an action that changes an app. The sequence ends while HOPA is
-  reading the screen; a successful result is still needed for the final frame.
-- The working card is the real device state. The result screenshot that followed it reports a blank
-  screen, so it was left out.
+- The example is a Guide me run, not an action that changes an app. The result card reports a blank
+  screen; a successful result would make a stronger example.
+- The result card is the real device state from that run. It reports a blank screen, which is why the
+  final frame reads as a failure rather than a success.
 - The left phone is a target mock with a faded messaging app; the right three phones are real device
   screenshots of the HOPA implementation.
 

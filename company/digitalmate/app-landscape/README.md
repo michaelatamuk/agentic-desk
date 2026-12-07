@@ -52,6 +52,6 @@ algo is in HOPA today; DigitalMate is the next step after approval. See
 
 `floating-button/floating.png` is the next surface after the phone: the target DigitalMate surface
 on the left (faded app, BeeBou and the fan), and the real HOPA implementation on the right — the
-fan, the Guide me card and the working state. Implemented in the HOPA Android app today;
+fan, the Guide me card and the result card. Implemented in the HOPA Android app today;
 DigitalMate next after approval. See `floating-button/README.md`.
 
