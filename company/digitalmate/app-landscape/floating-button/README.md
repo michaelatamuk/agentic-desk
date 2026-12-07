@@ -11,13 +11,13 @@ on the left as the target experience; the real HOPA implementation is on the rig
 - **Right — the floating-button surface, real device:**
   1. **Float over any app** — the HOPA mascot over GitHub, with the fan open: Ask, Guide me,
      Microphone, Hide.
-  2. **Ask about this screen** — the in-place Ask card with “Explain what you see” and the keyboard.
-  3. **Answer stays on top** — the result card describing the GitHub Home screen; the app stays
-     behind it.
+  2. **Guide the next step** — the in-place **Guide me** card with “Explain what you…” and the
+     keyboard.
+  3. **Working on it** — HOPA is reading the screen; the app stays behind the card.
 - **Status:** “Implemented in the HOPA Android app today · next: DigitalMate after approval.”
 
-The example is a real Ask run on the GitHub app: the person asks HOPA to explain the screen, and the
-answer appears as an overlay without leaving the app.
+The example is a real Guide me run on the GitHub app: the person asks HOPA to guide them, and the
+card stays over the app while HOPA reads the screen.
 
 ## What the feature does
 
@@ -39,20 +39,21 @@ The implementation is in HOPA today. From Amir’s commits (`8cca2c76`, `44498d5
 | `app-mock.png` | Rendered messaging app used behind the DigitalMate mascot (target mock) |
 | `bee.webp` | BeeBou, the DigitalMate mascot |
 | `overlay-fan.jpg` | User’s device screenshot: fan over the GitHub app |
-| `overlay-ask.jpg` | User’s device screenshot: Ask card with “Explain what you see” |
-| `overlay-result.jpg` | User’s device screenshot: result card describing the GitHub Home screen |
+| `overlay-guide.jpg` | User’s device screenshot: Guide me card with “Explain what you…” |
+| `overlay-working.jpg` | User’s device screenshot: Working on it / Reading the screen |
 
-The “Thinking… / Stop” screenshot was not used; the three frames above tell the story without a fourth
-phone.
+The fourth screenshot — the result card — was not used: it says it cannot make out any content on the
+GitHub screen, which would show the feature failing. Send a successful result and it can become the
+fourth frame.
 
 ## Caveats
 
 - This is a HOPA Android feature. The slide does **not** claim DigitalMate ships it; the status line
   says HOPA today and DigitalMate after approval.
-- The result example is an “explain this screen” Ask, not an action that changes an app. A future
-  version could use a Guide step or an action result as the example.
-- The result text is the real answer from the device run, including its remark about the floating
-  card itself.
+- The example is a Guide me run, not an action that changes an app. The sequence ends while HOPA is
+  reading the screen; a successful result is still needed for the final frame.
+- The working card is the real device state. The result screenshot that followed it reports a blank
+  screen, so it was left out.
 - The left phone is a target mock with a faded messaging app; the right three phones are real device
   screenshots of the HOPA implementation.
 
