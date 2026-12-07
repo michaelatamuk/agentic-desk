@@ -18,8 +18,8 @@ are editable text; only phone screenshots, watch photos and the diagrams are ima
 9. Solution: the app-operating loop
 10. What each app exposes, and what we use
 11. **DigitalMate records every step of the loop** - the decision trail under a Run history card
-12. External apps operating: strong example (right side reserved, TBD)
-13. **DigitalMate: how it does a job in another app** - six steps, the guesser and the rules, two tries
+12. **TRC Anchor Based Model (Graph)** - right side left as TBD
+13. **TRC Tree-Based Model (Reranker)** - six steps, the guesser and the rules, two tries
 14. One assistant, every surface - the sun
 
 The cover and the last page are deliberately light. The cover keeps a single orbit on the right,
@@ -42,17 +42,17 @@ six are real surfaces, no placeholders.
   data is real.
 - The floating-button target phone is a mock; the three device screenshots are real HOPA captures.
 - The issue and solution slides use the approved copy; the loop is an image because it is a diagram.
-- The strong-example slide keeps its right side empty on purpose: it is reserved for one end-to-end
-  scenario. Only a large TBD marker sits there, so nothing is invented before the story is chosen.
+- The anchor-model slide keeps its right side empty on purpose: only a large TBD sits there, so
+  nothing is invented before the graph story is chosen.
 - Slide 2 carries the two badges that matter: **Feature parity** on DigitalMate Web and
   **On-device agent loop** on HOPA Android.
 - The voice slide is native and reuses the mocks from `../voice-shortcut/`.
 - The watch slide is native and uses the real watch photos from `../watch/` plus Meta's press images.
 - The decision-trail slide uses the real Run history capture; the steps are the loop's steps
   (PR #289, tests in #290).
-- The "how it does a job" slide is the plain-English version of the 14:45 guarded-controller video:
-  look, guess, block, follow, check, stop; two tries, 7 taps then 4. Source of the standalone picture:
-  `../trc/`.
+- The tree-model slide (Reranker) is the plain-English version of the 14:45 guarded-controller
+  video: look, guess, block, follow, check, stop; two tries, 7 taps then 4. Source of the standalone
+  picture: `../trc/`.
 - The safety and status pages were removed on review; their key points are in the surfaces slide,
   the TBD scenario and the synthesis.
 
