@@ -69,5 +69,5 @@ Harmony is next. See `family/README.md`.
 'Ask by voice' launcher shortcut (now, bottom). On Android Grok keeps voice inside the app - open a
 chat, tap the mic in the composer, or share into the app; HOPA opens the chat already listening after
 a long-press on the icon. The Android answer to a hardware button, not a copy of the iPhone Action
-Button. Not in the deck yet. See `voice-shortcut/README.md`.
+Button. Now slide 6 in the deck. See `voice-shortcut/README.md`.
 
