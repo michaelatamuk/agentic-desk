@@ -79,3 +79,11 @@ Button. Now slide 6 in the deck. See `voice-shortcut/README.md`.
 the ask by voice on the wrist, shows the run state in a halo around the mascot, and keeps the agent
 and the approvals on the phone. The HOPA tiles are real photos of the watch on the wrist. Now slide 7
 in the deck. See `watch/README.md`.
+
+
+## Decision trail
+
+`decision-trail/decision-trail.png` shows HOPA's Run history card with **Decisions taken (5)** open:
+answered by, proposed, safety rule, approval, ended - each with the chosen step, the why and what it
+passed over. The feature is PR #289; PR #290 only pins it with tests. Not in the deck yet. See
+`decision-trail/README.md`.

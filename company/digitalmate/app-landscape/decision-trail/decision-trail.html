@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --paper:#f7f3ee; --ink:#211b17; --text:#493f38; --muted:#7a6e64;
+    --line:#e8ded4; --card:#fffdf8;
+    --blue:#233951; --blue-soft:#e3e9ef;
+    --clay:#c0552a; --clay-soft:#fbe9dd;
+    --amber:#a77816; --amber-soft:#f6ecdd;
+    --hopa-bg:#f7f4ee; --hopa-surface:#ffffff; --hopa-alt:#f3efe7;
+    --hopa-ink:#1c1b18; --hopa-2:#6b665c; --hopa-hint:#9a9488;
+    --hopa-blue:#0a59f7; --hopa-divider:#e9e4da; --hopa-warning:#b26a00;
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; width:1600px; height:1000px; }
+  body {
+    font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:
+      radial-gradient(620px 620px at 300px 120px, rgba(243,220,201,.9), rgba(247,243,238,0) 70%),
+      radial-gradient(640px 640px at 1420px 180px, rgba(246,226,211,.85), rgba(247,243,238,0) 70%),
+      radial-gradient(700px 700px at 900px 900px, rgba(229,240,232,.8), rgba(247,243,238,0) 70%),
+      var(--paper);
+    position:relative; overflow:hidden;
+  }
+  .kicker { position:absolute; left:80px; top:52px; font-size:11px; font-weight:600; letter-spacing:2.4px; color:var(--muted); }
+  h1 { position:absolute; left:80px; top:74px; margin:0; font-size:46px; font-weight:650; letter-spacing:-0.8px; }
+  .subtitle { position:absolute; left:80px; top:142px; width:1440px; font-size:16px; line-height:23px; color:var(--muted); }
+
+  .dm-card { position:absolute; left:60px; top:196px; width:440px; height:740px; background:var(--card); border:1px solid var(--line); border-radius:24px; box-shadow:0 12px 18px rgba(72,52,38,.08); }
+  .chip { position:absolute; left:22px; top:22px; height:26px; padding:0 13px; border-radius:13px; display:inline-flex; align-items:center; font-size:10px; font-weight:600; letter-spacing:1.6px; }
+  .phone { position:absolute; left:105px; top:54px; width:230px; height:500px; background:#141210; border-radius:20px; padding:5px; box-shadow:0 9px 20px rgba(50,35,25,.16); }
+  .phone img { width:100%; height:100%; object-fit:cover; object-position:top center; border-radius:15px; display:block; background:#141210; }
+  .name { position:absolute; left:36px; top:576px; font-size:30px; font-weight:650; letter-spacing:-.3px; }
+  .role { position:absolute; left:36px; top:615px; font-size:13px; color:var(--muted); }
+  .body { position:absolute; left:36px; top:641px; width:368px; font-size:13px; line-height:20px; color:var(--text); }
+  .tags { position:absolute; left:36px; top:712px; display:flex; gap:7px; flex-wrap:wrap; width:368px; }
+  .tags span { padding:6px 9px; border:1px solid #eee4d8; border-radius:8px; background:#faf6ef; font-size:10px; color:var(--muted); }
+
+  .status { position:absolute; left:600px; top:178px; width:940px; font-size:10px; font-weight:700; letter-spacing:1.4px; color:#9a8e82; }
+
+  .big-card { position:absolute; left:600px; top:208px; width:940px; height:728px; background:var(--card); border:1px solid var(--line); border-radius:24px; box-shadow:0 10px 18px rgba(72,52,38,.06); }
+
+  /* the run card close-up */
+  .run-card { position:absolute; left:26px; top:92px; width:520px; height:504px; background:var(--hopa-surface); border:1px solid var(--hopa-divider); border-radius:18px; padding:18px 18px; box-shadow:0 6px 16px rgba(40,30,20,.06); }
+  .goal { font-size:16px; font-weight:600; color:var(--hopa-ink); }
+  .meta { margin-top:5px; font-size:11px; color:var(--hopa-2); }
+  .dec-head { margin-top:16px; display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:var(--hopa-blue); }
+  .dec-head .chev { font-size:11px; }
+  .divider { margin:9px 0 10px; height:1px; background:var(--hopa-divider); }
+  .entry { margin-bottom:12px; }
+  .e-where { font-size:10px; color:var(--hopa-hint); letter-spacing:.2px; }
+  .e-chosen { margin-top:2px; font-size:12.5px; font-weight:600; color:var(--hopa-ink); }
+  .e-chosen.warn { color:var(--hopa-warning); }
+  .e-why { margin-top:2px; font-size:11px; line-height:15px; color:var(--hopa-2); }
+  .e-alt { margin-top:2px; font-size:10px; color:var(--hopa-hint); }
+
+  /* right column */
+  .anatomy { position:absolute; left:580px; top:92px; width:334px; }
+  .an-title { font-size:9px; font-weight:700; letter-spacing:1.6px; color:var(--muted); text-transform:uppercase; }
+  .an-item { margin-top:12px; }
+  .an-k { display:block; font-size:11.5px; font-weight:650; color:var(--ink); }
+  .an-p { margin:2px 0 0; font-size:10.5px; line-height:14.5px; color:var(--text); }
+  .points { margin-top:16px; display:flex; flex-wrap:wrap; gap:6px; }
+  .points span { padding:5px 8px; border:1px solid #eee4d8; border-radius:7px; background:#faf6ef; font-size:9px; color:var(--text); }
+  .foot { position:absolute; left:26px; bottom:22px; width:334px; font-size:9.5px; line-height:14px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="kicker">DIGITALMATE · DECISION TRAIL</div>
+  <h1>DigitalMate shows why it did that</h1>
+  <div class="subtitle">Every decision a turn takes is kept under its Run history card: the point, who made it, the step it chose, why, and what it passed over.</div>
+
+  <!-- DM ON THE LEFT -->
+  <div class="dm-card">
+    <div class="chip" style="background:var(--blue-soft);color:var(--blue)">PRODUCT · HARMONY</div>
+    <div class="phone"><img src="dm-home.png" alt="DigitalMate on HarmonyOS"></div>
+    <div class="name">DigitalMate</div>
+    <div class="role">The product · one assistant for the day</div>
+    <div class="body">The same assistant, now able to answer the question users ask most: why did you do that?</div>
+    <div class="tags"><span>decision trail</span><span>run history</span><span>on-device</span></div>
+  </div>
+
+  <div class="status">HOPA ANDROID · SHIPPED TODAY &nbsp;·&nbsp; DIGITALMATE · NEXT, AFTER APPROVAL</div>
+
+  <div class="big-card">
+    <div class="chip" style="background:var(--clay-soft);color:var(--clay)">HOPA · RUN HISTORY · ONE CARD, EXPANDED</div>
+
+    <!-- the card close-up -->
+    <div class="run-card">
+      <div class="goal">Book a table for two tonight</div>
+      <div class="meta">7 Dec 19:12 · hidden screen · 3 steps · 4,210 tokens</div>
+
+      <div class="dec-head">Decisions taken (5) <span class="chev">⌃</span></div>
+      <div class="divider"></div>
+
+      <div class="entry">
+        <div class="e-where">Turn · Answered by · router</div>
+        <div class="e-chosen">command</div>
+        <div class="e-why">The command matched the goal, so the model was not asked.</div>
+        <div class="e-alt">Passed over: model; recipe</div>
+      </div>
+
+      <div class="entry">
+        <div class="e-where">Step 1 · Proposed · model</div>
+        <div class="e-chosen">ui.wait</div>
+        <div class="e-why">Wait a second so the screen settles before the next step.</div>
+        <div class="e-alt">Passed over: answer; ui.open</div>
+      </div>
+
+      <div class="entry">
+        <div class="e-where">Step 1 · Safety rule · guard</div>
+        <div class="e-chosen">allow</div>
+        <div class="e-why">No payment without approval, so the turn keeps going.</div>
+      </div>
+
+      <div class="entry">
+        <div class="e-where">Step 2 · Approval · person</div>
+        <div class="e-chosen">allowed once</div>
+        <div class="e-why">The person approved the booking on the phone.</div>
+      </div>
+
+      <div class="entry">
+        <div class="e-where">Step 3 · Ended · runtime</div>
+        <div class="e-chosen">answer</div>
+        <div class="e-why">The turn finished with an answer.</div>
+      </div>
+    </div>
+
+    <!-- the anatomy -->
+    <div class="anatomy">
+      <div class="an-title">What each entry keeps</div>
+      <div class="an-item"><span class="an-k">Step · point · who</span><p>Where it happened, which decision, and who made it.</p></div>
+      <div class="an-item"><span class="an-k">The chosen step</span><p>What the turn actually did.</p></div>
+      <div class="an-item"><span class="an-k">Why</span><p>One line from the router, the policy or the model.</p></div>
+      <div class="an-item"><span class="an-k">Passed over</span><p>The alternatives that lost, kept with the chosen one.</p></div>
+
+      <div class="an-title" style="margin-top:16px">The points</div>
+      <div class="points">
+        <span>Plan</span><span>Answered by</span><span>Proposed</span><span>Decision layer</span>
+        <span>Adjusted</span><span>Safety rule</span><span>Approval</span><span>Ended</span>
+      </div>
+    </div>
+
+    <div class="foot">On the phone · capped at 5,000 entries · a failed write never fails the turn.</div>
+  </div>
+</body>
+</html>
