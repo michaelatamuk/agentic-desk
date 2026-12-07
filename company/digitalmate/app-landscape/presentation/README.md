@@ -22,8 +22,8 @@ are editable text; only phone screenshots, watch photos and the diagrams are ima
 
 The cover and the last page are deliberately light. The cover keeps a single orbit on the right,
 inside the margins, with the watch now on it. The closing page is a soft sun: DigitalMate at the
-centre, rounded petals to Family, Help in any app, Spaces, In the car, Ask by voice, Watch, Home and
-Glasses - the watch is now current, Home and Glasses are next.
+centre, rounded petals to Family, Help in any app, Spaces, In the car, Ask by voice and Watch - all
+six are real surfaces, no placeholders.
 
 ## Files
 
@@ -42,6 +42,9 @@ Glasses - the watch is now current, Home and Glasses are next.
 - The issue and solution slides use the approved copy; the loop is an image because it is a diagram.
 - Slide 11 keeps the right side empty on purpose: it is reserved for one end-to-end scenario. Only a
   large TBD marker sits there, so nothing is invented before the story is chosen.
+- Slide 2 carries the two badges that matter: **Feature parity** on DigitalMate Web and
+  **On-device agent loop** on HOPA Android. The HOPA body says the loop runs on the phone; the Web
+  body says it tracks the product feature-for-feature.
 - The voice slide is native and reuses the mocks from `../voice-shortcut/`.
 - The watch slide is native and uses the real watch photos from `../watch/` plus Meta's press images.
 - The watch slide sits after voice because both shipped today; the car is the next step.
