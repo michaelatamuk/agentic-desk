@@ -1,7 +1,7 @@
 # DigitalMate: how it does a job in another app
 
 One 1600x1000 landscape (rendered at 2x). DigitalMate on the left; what it does at every tap and two
-real tries on the right. **Now slide 13 in the deck.**
+real tries on the right. **Now slide 14 in the deck.**
 
 Built from the 14:45 narrated deck `VID-20261207-WA0028.mp4` - the guarded phone controller (the
 design we call the TRC Tree-Based model). The words in the picture are deliberately plain.

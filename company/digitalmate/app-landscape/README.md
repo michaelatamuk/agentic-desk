@@ -95,4 +95,4 @@ only pins it with tests. Now slide 11 in the deck. See `decision-trail/README.md
 another app: look, guess, block, follow, check, stop. The AI guesses the next tap; fixed rules block
 dangerous taps, keep it on the path, check the job with two sources and stop it. Two real tries on
 "turn Wi-Fi off": 7 taps that would not stop, then 4 after Stop became the first choice.
-Now slide 13 in the deck. See `trc/README.md`.
+Now slide 14 in the deck. See `trc/README.md`.

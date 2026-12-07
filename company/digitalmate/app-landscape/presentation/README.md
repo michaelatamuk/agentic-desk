@@ -16,10 +16,10 @@ are editable text; only phone screenshots, watch photos and the diagrams are ima
 7. DigitalMate in the car
 8. Issue #384: operate local apps
 9. Solution: the app-operating loop
-10. **DigitalMate records every step of the loop** - the decision trail under a Run history card
-11. What each app exposes, and what we use
-12. **DigitalMate: how it does a job in another app** - six steps, the guesser and the rules, two tries
-13. External apps operating: strong example (right side reserved, TBD)
+10. What each app exposes, and what we use
+11. **DigitalMate records every step of the loop** - the decision trail under a Run history card
+12. External apps operating: strong example (right side reserved, TBD)
+13. **DigitalMate: how it does a job in another app** - six steps, the guesser and the rules, two tries
 14. One assistant, every surface - the sun
 
 The cover and the last page are deliberately light. The cover keeps a single orbit on the right,
