@@ -38,8 +38,9 @@ Auto dashboard. See `drive/README.md` for the capabilities and sources.
 
 `external-apps/issue-384.png` is issue #384: the Meituan prompt on the left, the three stages the
 issue asks for on the right, and a cropped GitHub screenshot at the top. `external-apps/solution-384.png`
-is the companion: DigitalMate actually operates Meituan on the left, with the turn loop and its
-explanation on the right. See `external-apps/README.md` for sources and status.
+is the general companion: a two-app plan on the left and the app-operating loop on the right. The
+algo is in HOPA today; DigitalMate is the next step after approval. See
+`external-apps/README.md` for sources and status.
 
 
 
