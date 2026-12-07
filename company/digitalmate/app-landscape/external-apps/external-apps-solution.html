@@ -1,0 +1,73 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --paper:#f7f3ee; --ink:#211b17; --text:#493f38; --muted:#7a6e64;
+    --line:#e8ded4; --card:#fffdf8; --orange:#c0552a;
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; width:1600px; height:1000px; }
+  body {
+    font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:
+      radial-gradient(620px 620px at 300px 120px, rgba(243,220,201,.9), rgba(247,243,238,0) 70%),
+      radial-gradient(640px 640px at 1420px 180px, rgba(228,223,243,.85), rgba(247,243,238,0) 70%),
+      radial-gradient(700px 700px at 900px 900px, rgba(229,240,232,.8), rgba(247,243,238,0) 70%),
+      var(--paper);
+    position:relative; overflow:hidden;
+  }
+  .kicker { position:absolute; left:80px; top:52px; font-size:11px; font-weight:600; letter-spacing:2.4px; color:var(--muted); }
+  h1 { position:absolute; left:80px; top:74px; margin:0; font-size:46px; font-weight:650; letter-spacing:-0.8px; }
+  .subtitle { position:absolute; left:80px; top:142px; width:1440px; font-size:16px; line-height:23px; color:var(--muted); }
+
+  .dm-card { position:absolute; left:60px; top:196px; width:440px; height:740px; background:var(--card); border:1px solid var(--line); border-radius:24px; box-shadow:0 12px 18px rgba(72,52,38,.08); }
+  .chip { position:absolute; left:22px; top:22px; height:26px; padding:0 13px; border-radius:13px; display:inline-flex; align-items:center; font-size:10px; font-weight:600; letter-spacing:1.6px; background:#e3e9ef; color:#233951; }
+
+  .phone { position:absolute; left:105px; top:54px; width:230px; height:500px; background:#141210; border-radius:20px; padding:5px; box-shadow:0 9px 20px rgba(50,35,25,.16); }
+  .phone img { width:100%; height:100%; object-fit:cover; object-position:top center; border-radius:15px; display:block; background:#141210; }
+
+  .name { position:absolute; left:36px; top:576px; font-size:30px; font-weight:650; letter-spacing:-.3px; }
+  .role { position:absolute; left:36px; top:615px; font-size:13px; color:var(--muted); }
+  .body { position:absolute; left:36px; top:641px; width:368px; font-size:13px; line-height:20px; color:var(--text); }
+  .tags { position:absolute; left:36px; top:694px; display:flex; gap:7px; flex-wrap:wrap; width:368px; }
+  .tags span { padding:6px 9px; border:1px solid #eee4d8; border-radius:8px; background:#faf6ef; font-size:10px; color:var(--muted); }
+
+  .algo-kicker { position:absolute; left:650px; top:186px; font-size:10px; font-weight:700; letter-spacing:2px; color:var(--muted); }
+  .algo-title { position:absolute; left:650px; top:202px; font-size:28px; font-weight:650; letter-spacing:-.4px; }
+  .algo-copy { position:absolute; left:650px; top:242px; width:820px; font-size:13.5px; line-height:20px; color:var(--text); }
+  .algo-example { position:absolute; left:650px; top:288px; width:820px; font-size:12.5px; line-height:18px; color:var(--muted); }
+  .algo-example b { color:#8e3d14; font-weight:650; }
+  .algo-status { position:absolute; left:650px; top:312px; font-size:10px; font-weight:700; letter-spacing:1.4px; color:#9a8e82; }
+
+  .loop { position:absolute; left:650px; top:330px; width:820px; height:auto; display:block; }
+</style>
+</head>
+<body>
+  <div class="kicker">DIGITALMATE · SOLUTION · ISSUE #384</div>
+  <h1>Solution: DigitalMate operates Meituan</h1>
+  <div class="subtitle">The same prompt, now completed: the loop opens Meituan, builds the cart and stops at the payment gate.</div>
+
+  <!-- DM ON THE LEFT -->
+  <div class="dm-card">
+    <div class="chip">DIGITALMATE · THE RESULT</div>
+    <div class="phone"><img src="dm-meituan-success.png" alt="DigitalMate chat: the Meituan cart is ready and waiting for payment approval"></div>
+
+    <div class="name">DigitalMate</div>
+    <div class="role">The request is carried into the app</div>
+    <div class="body">DigitalMate opens Meituan, taps through the menu, builds the cart and stops at payment.</div>
+    <div class="tags"><span>Meituan</span><span>App UI</span><span>payment gate</span></div>
+  </div>
+
+  <!-- THE ALGORITHM ON THE RIGHT -->
+  <div class="algo-kicker">THE TURN LOOP</div>
+  <div class="algo-title">How this run worked</div>
+  <div class="algo-copy">Which app? Meituan. Who decides? The saved recipe. What to run? App UI. Where? The app's own screen. The answer returns to the person; the next run is faster.</div>
+  <div class="algo-example">No API or app function is exposed, so this run lands on <b>App UI / Accessibility</b>.</div>
+  <div class="algo-status">PROVEN IN HOPA · PROPOSED FOR DIGITALMATE</div>
+
+  <img class="loop" src="turn-loop.svg" alt="The DigitalMate turn loop: which app, who decides, what to run, how to run, final answer and next turn">
+</body>
+</html>
+
