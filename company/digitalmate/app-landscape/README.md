@@ -71,3 +71,10 @@ chat, tap the mic in the composer, or share into the app; HOPA opens the chat al
 a long-press on the icon. The Android answer to a hardware button, not a copy of the iPhone Action
 Button. Now slide 6 in the deck. See `voice-shortcut/README.md`.
 
+
+## Watch
+
+`watch/watch.png` compares Meta's Muse watch apps (reference, top) with HOPA's new Wear OS app
+(now, bottom). Muse puts the character on Apple Watch and Wear OS with call, chat and mic; HOPA ships
+one status line and three commands - Ask on phone, Stop, Open - and keeps approvals on the phone.
+Not in the deck yet. See `watch/README.md`.

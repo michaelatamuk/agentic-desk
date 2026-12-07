@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --paper:#f7f3ee; --ink:#211b17; --text:#493f38; --muted:#7a6e64;
+    --line:#e8ded4; --card:#fffdf8;
+    --blue:#233951; --blue-soft:#e3e9ef;
+    --clay:#c0552a; --clay-soft:#fbe9dd;
+    --violet:#55447f; --violet-soft:#efeaf8;
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; width:1600px; height:1000px; }
+  body {
+    font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:
+      radial-gradient(620px 620px at 300px 120px, rgba(243,220,201,.9), rgba(247,243,238,0) 70%),
+      radial-gradient(640px 640px at 1420px 180px, rgba(246,226,211,.85), rgba(247,243,238,0) 70%),
+      radial-gradient(700px 700px at 900px 900px, rgba(229,240,232,.8), rgba(247,243,238,0) 70%),
+      var(--paper);
+    position:relative; overflow:hidden;
+  }
+  .kicker { position:absolute; left:80px; top:52px; font-size:11px; font-weight:600; letter-spacing:2.4px; color:var(--muted); }
+  h1 { position:absolute; left:80px; top:74px; margin:0; font-size:46px; font-weight:650; letter-spacing:-0.8px; }
+  .subtitle { position:absolute; left:80px; top:142px; width:1440px; font-size:16px; line-height:23px; color:var(--muted); }
+
+  .dm-card { position:absolute; left:60px; top:196px; width:440px; height:740px; background:var(--card); border:1px solid var(--line); border-radius:24px; box-shadow:0 12px 18px rgba(72,52,38,.08); }
+  .chip { position:absolute; left:22px; top:22px; height:26px; padding:0 13px; border-radius:13px; display:inline-flex; align-items:center; font-size:10px; font-weight:600; letter-spacing:1.6px; }
+
+  .phone { position:absolute; left:105px; top:54px; width:230px; height:500px; background:#141210; border-radius:20px; padding:5px; box-shadow:0 9px 20px rgba(50,35,25,.16); }
+  .phone img { width:100%; height:100%; object-fit:cover; object-position:top center; border-radius:15px; display:block; background:#141210; }
+
+  .name { position:absolute; left:36px; top:576px; font-size:30px; font-weight:650; letter-spacing:-.3px; }
+  .role { position:absolute; left:36px; top:615px; font-size:13px; color:var(--muted); }
+  .body { position:absolute; left:36px; top:641px; width:368px; font-size:13px; line-height:20px; color:var(--text); }
+  .tags { position:absolute; left:36px; top:694px; display:flex; gap:7px; flex-wrap:wrap; width:368px; }
+  .tags span { padding:6px 9px; border:1px solid #eee4d8; border-radius:8px; background:#faf6ef; font-size:10px; color:var(--muted); }
+
+  .status { position:absolute; left:600px; top:198px; width:940px; font-size:10px; font-weight:700; letter-spacing:1.4px; color:#9a8e82; }
+
+  .row-card { position:absolute; left:600px; width:940px; height:355px; background:var(--card); border:1px solid var(--line); border-radius:22px; box-shadow:0 8px 16px rgba(72,52,38,.06); }
+  .top { top:230px; } .bottom { top:600px; }
+
+  .watch { position:absolute; top:56px; width:210px; height:210px; }
+  .watch.one { left:24px; } .watch.two { left:252px; }
+  .watch.photo { border-radius:22px; overflow:hidden; border:1px solid var(--line); background:#f4efe8; }
+  .watch.photo img { width:100%; height:100%; object-fit:cover; display:block; }
+  .watch.ui img { width:210px; height:210px; display:block; }
+
+  .row-name { position:absolute; left:500px; top:54px; font-size:19px; font-weight:650; letter-spacing:-.2px; }
+  .row-role { position:absolute; left:500px; top:84px; font-size:10.5px; color:var(--muted); }
+  .steps { position:absolute; left:500px; top:112px; width:420px; }
+  .step { display:flex; gap:10px; margin-bottom:24px; align-items:flex-start; }
+  .num { flex:0 0 19px; width:19px; height:19px; border-radius:50%; display:grid; place-items:center; font-size:9.5px; font-weight:700; }
+  .step p { margin:1px 0 0; font-size:11.5px; line-height:16px; color:var(--text); }
+  .step p b { font-weight:650; color:var(--ink); }
+  .takeaway { position:absolute; left:500px; width:420px; bottom:16px; border-radius:12px; padding:10px 13px; font-size:9.8px; line-height:13.5px; }
+</style>
+</head>
+<body>
+  <div class="kicker">DIGITALMATE · NEXT SURFACE · WATCH</div>
+  <h1>DigitalMate on the wrist</h1>
+  <div class="subtitle">HOPA now has a Wear OS app: one status line and three commands. Muse shipped the same idea on Apple Watch and Wear OS. The watch is a remote, not the agent.</div>
+
+  <!-- DM ON THE LEFT -->
+  <div class="dm-card">
+    <div class="chip" style="background:var(--blue-soft);color:var(--blue)">PRODUCT · HARMONY</div>
+    <div class="phone"><img src="dm-target.png" alt="DigitalMate over a messaging app with the fan open"></div>
+    <div class="name">DigitalMate</div>
+    <div class="role">The product · one assistant for the day</div>
+    <div class="body">The same assistant, one glance away. The watch mirrors the run and takes the three commands.</div>
+    <div class="tags"><span>watch</span><span>status</span><span>remote</span></div>
+  </div>
+
+  <div class="status">HOPA WEAR OS · SHIPPED TODAY &nbsp;·&nbsp; DIGITALMATE · NEXT, AFTER APPROVAL</div>
+
+  <!-- MUSE REFERENCE -->
+  <div class="row-card top">
+    <div class="chip" style="background:var(--violet-soft);color:var(--violet)">REFERENCE · MUSE · WATCH</div>
+
+    <div class="watch photo one"><img src="muse-round.png" alt="Muse on a round Wear OS watch"></div>
+    <div class="watch photo two"><img src="muse-square.png" alt="Muse on an Apple Watch"></div>
+
+    <div class="row-name">Muse · Watch</div>
+    <div class="row-role">Apple Watch and Wear OS · November 2026</div>
+    <div class="steps">
+      <div class="step"><span class="num" style="background:var(--violet-soft);color:var(--violet)">1</span><p>Type a message, dictate, or start a voice call.</p></div>
+      <div class="step"><span class="num" style="background:var(--violet-soft);color:var(--violet)">2</span><p>A complication on the watch face opens Muse.</p></div>
+      <div class="step"><span class="num" style="background:var(--violet-soft);color:var(--violet)">3</span><p>Start a task, check progress, act on some approvals.</p></div>
+    </div>
+
+    <div class="takeaway" style="background:#f4f0fb;border:1px solid #e6dff4;color:#5b4f79">
+      The watch is a remote. The work runs on the phone or Muse's cloud; not every approval is confirmed.
+    </div>
+  </div>
+
+  <!-- HOPA NOW -->
+  <div class="row-card bottom">
+    <div class="chip" style="background:var(--clay-soft);color:var(--clay)">HOPA · WEAR OS · NOW</div>
+
+    <div class="watch ui one"><img src="watch-idle.png" alt="HOPA watch, phone idle"></div>
+    <div class="watch ui two"><img src="watch-working.png" alt="HOPA watch, run in progress"></div>
+
+    <div class="row-name">HOPA · Watch</div>
+    <div class="row-role">Wear OS · one status line, three commands</div>
+    <div class="steps">
+      <div class="step"><span class="num" style="background:var(--clay-soft);color:var(--clay)">1</span><p>The watch pairs with the phone; no second agent runs on it.</p></div>
+      <div class="step"><span class="num" style="background:var(--clay-soft);color:var(--clay)">2</span><p><b>Ask on phone</b> · <b>Stop</b> · <b>Open</b>.</p></div>
+      <div class="step"><span class="num" style="background:var(--clay-soft);color:var(--clay)">3</span><p>The status and a live timer update on the wrist.</p></div>
+    </div>
+
+    <div class="takeaway" style="background:#fdf1e8;border:1px solid #f3ded0;color:#7a4630">
+      A remote control, not a second agent. Approvals stay on the phone.
+    </div>
+  </div>
+</body>
+</html>
