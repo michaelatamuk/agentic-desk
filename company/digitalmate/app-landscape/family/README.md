@@ -5,7 +5,8 @@ surface on the right.**
 
 ## The picture
 
-- **Left — DigitalMate HarmonyOS:** the current product, as the reference.
+- **Left — DigitalMate HarmonyOS:** the Family tab as a real-looking teaser. It shows the tab, the
+  preview and a few soft rows, but not the full board — the explained version is on the right.
 - **Right — DigitalMate Web · Family tab · Homemind:** the actual Family board, with Mom's day.
 - **Callouts:**
   1. **One board, each person's day** — every member sees their own view of the same board.
@@ -38,6 +39,8 @@ The five demo scenes in the video are:
 | Source | What was used |
 |---|---|
 | `image (5).png` | The Family tab screenshot, cropped to the phone; real DigitalMate Web |
+| `family-screen.png` | The cropped real Web Family board used on the right |
+| `family-teaser.png` | Teaser mock of the HarmonyOS Family tab used on the left |
 | `homemind-demo-slower.mp4` | The five-scene demo: shopping, parents-only, handoffs, day changes, school group |
 | ChayaLevi/digitalmate-web, branch `feat/family-fixtures` | The implementation and the Family tab |
 | `specs/004-homemind-a2ui/spec.md` and `docs/PLAN.md` | The product goal, the five stories, the parent-only and parent-tap rules |
@@ -46,7 +49,8 @@ The five demo scenes in the video are:
 
 - The feature is **in DigitalMate Web today**; the HarmonyOS product is the next step. The slide does
   not claim Harmony ships it.
-- The Family screenshot is real Web UI. The left phone is the product reference, not a new capture.
+- The Family screenshot is real Web UI. The left phone is a teaser mock of the HarmonyOS Family tab,
+  not a live capture.
 - The demo labels simulations on screen (school group, demo clock, simulated messages); the picture
   reflects that.
 - “Parents only” is enforced before any surface or model context; buying, ordering or sending outside
@@ -55,4 +59,4 @@ The five demo scenes in the video are:
 ## Rebuild
 
 Render `family.html` at 1600x1000 with `deviceScaleFactor: 2` using Playwright. Assets:
-`dm-home.png` (left) and `family-screen.png` (right).
+`family-teaser.png` (left) and `family-screen.png` (right).
