@@ -28,9 +28,11 @@ This is **not** a Meituan picture. It is the general loop for operating one or m
 - **Left:** a general prompt — “Book a table for two tonight, and add it to my calendar.” The plan
   shows two app actions: restaurant booking, then calendar entry. It is a **plan**, not a completed
   order; the card says “Plan ready / Run in HOPA.”
-- **Right:** the turn loop. For every step in the request, it chooses which app, who decides, what to
-  run and where. The middle of the loop covers all three #384 mechanisms: intent, official API or
-  app function, and the app’s own UI.
+- **Right:** the turn loop, step by step. One prompt becomes a series of steps; each step chooses an
+  app, a decision and a mechanism, does its part, then leads to the next. The number of steps is fixed
+  when a recipe or an API defines them, and discovered step by step for a new task — until everything
+  is done. The middle of the loop covers all three #384 mechanisms: intent, official API or app
+  function, and the app’s own UI.
 - **Status:** “Algorithm in HOPA today · next: DigitalMate, after approval.” The slide does not claim
   DigitalMate ships it.
 
