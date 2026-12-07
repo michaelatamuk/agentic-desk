@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --paper: #f7f3ee;
+    --ink: #211b17;
+    --text: #493f38;
+    --muted: #7a6e64;
+    --line: #e8ded4;
+    --card: #fffdf8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1600px; height: 1000px; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(620px 620px at 220px 120px, rgba(243,220,201,.9), rgba(247,243,238,0) 70%),
+      radial-gradient(640px 640px at 1420px 170px, rgba(228,223,243,.85), rgba(247,243,238,0) 70%),
+      radial-gradient(700px 700px at 860px 880px, rgba(229,240,232,.8), rgba(247,243,238,0) 70%),
+      var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+  .kicker { position: absolute; left: 80px; top: 58px; font-size: 11px; font-weight: 600; letter-spacing: 2.4px; color: var(--muted); }
+  h1 { position: absolute; left: 80px; top: 84px; margin: 0; font-size: 46px; font-weight: 650; letter-spacing: -0.8px; }
+  .subtitle { position: absolute; left: 80px; top: 152px; font-size: 18px; color: var(--muted); }
+
+  .card {
+    position: absolute; top: 200px; width: 430px; height: 660px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+    box-shadow: 0 12px 18px rgba(72,52,38,.08);
+  }
+  .c1 { left: 60px; }
+  .c2 { left: 590px; }
+  .c3 { left: 1120px; }
+
+  .chip { position: absolute; left: 22px; top: 22px; height: 26px; padding: 0 13px; border-radius: 13px; display: inline-flex; align-items: center; font-size: 10px; font-weight: 600; letter-spacing: 1.6px; }
+  .sandbox { background: #f6ecdd; color: #a77816; }
+  .product { background: #e3e9ef; color: #233951; }
+  .parity { background: #e4f1e8; color: #2f7754; }
+
+  .shot {
+    position: absolute; left: 130px; top: 64px; width: 170px; height: 360px;
+    border-radius: 18px; overflow: hidden; border: 1px solid var(--line);
+    box-shadow: 0 8px 18px rgba(72,52,38,.10); background: #fff;
+  }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+
+  .name { position: absolute; left: 22px; top: 448px; font-size: 27px; font-weight: 650; letter-spacing: -0.3px; }
+  .role { position: absolute; left: 22px; top: 484px; font-size: 13px; color: var(--muted); }
+  .body { position: absolute; left: 22px; top: 516px; width: 386px; font-size: 12.8px; line-height: 21px; color: var(--text); }
+
+  .tags { position: absolute; left: 22px; top: 612px; display: flex; gap: 7px; flex-wrap: wrap; width: 386px; }
+  .tags span { padding: 6px 9px; border: 1px solid #eee4d8; border-radius: 8px; background: #faf6ef; font-size: 10px; color: var(--muted); }
+
+  .arrow { position: absolute; top: 430px; width: 100px; height: 40px; }
+  .arrow .line { position: absolute; top: 20px; left: 4px; right: 4px; height: 1.5px; background: #7a6e64; }
+  .arrow .label { position: absolute; top: -18px; width: 100%; text-align: center; font-size: 10px; font-weight: 600; line-height: 13px; color: var(--muted); }
+  .arrow .head { position: absolute; top: 15.5px; width: 0; height: 0; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+  .right { border-left: 8px solid #7a6e64; right: 0; }
+  .left { border-right: 8px solid #7a6e64; left: 0; }
+  .a1 { left: 490px; }
+  .a2 { left: 1020px; }
+
+  .note { position: absolute; left: 0; right: 0; top: 910px; text-align: center; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+  <div class="kicker">DIGITALMATE · APP LANDSCAPE</div>
+  <h1>Three apps, three jobs</h1>
+  <div class="subtitle">One product, one parity clone, one sandbox — with the real app on screen.</div>
+
+  <!-- HOPA -->
+  <div class="card c1">
+    <div class="chip sandbox">SANDBOX</div>
+    <div class="shot"><img src="hopa.png" alt="HOPA app screen"></div>
+    <div class="name">HOPA</div>
+    <div class="role">Experiment sandbox</div>
+    <div class="body">A small phone assistant with its own on-device agent loop and app control. We try risky ideas here before they become product.</div>
+    <div class="tags"><span>agent loop</span><span>app control</span><span>payment gate</span></div>
+  </div>
+
+  <!-- DM Harmony -->
+  <div class="card c2">
+    <div class="chip product">PRODUCT</div>
+    <div class="shot"><img src="harmony.png" alt="DigitalMate HarmonyOS app screen"></div>
+    <div class="name">DigitalMate</div>
+    <div class="role">HarmonyOS · the product</div>
+    <div class="body">The native HarmonyOS app and the source of truth for shipped behaviour. Approved features land here first.</div>
+    <div class="tags"><span>HarmonyOS</span><span>cloud</span><span>feed</span></div>
+  </div>
+
+  <!-- DM Web -->
+  <div class="card c3">
+    <div class="chip parity">PARITY CLONE</div>
+    <div class="shot"><img src="web.png" alt="DigitalMate Web app screen"></div>
+    <div class="name">DigitalMate Web</div>
+    <div class="role">Web + Android · our clone</div>
+    <div class="body">Built when we had no HarmonyOS phones. It tracks DM Harmony feature-for-feature — a parity clone, not a second product.</div>
+    <div class="tags"><span>Web</span><span>Android</span><span>same features</span></div>
+  </div>
+
+  <div class="arrow a1">
+    <div class="label">approved<br>experiments</div>
+    <div class="line"></div><div class="head right"></div>
+  </div>
+  <div class="arrow a2">
+    <div class="label">feature<br>parity</div>
+    <div class="line"></div><div class="head left"></div><div class="head right"></div>
+  </div>
+
+  <div class="note">DM Harmony is the reference. DM Web follows it. HOPA is where we test what comes next.</div>
+</body>
+</html>
