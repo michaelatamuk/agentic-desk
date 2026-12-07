@@ -5,7 +5,7 @@ on the left as the target experience; the real HOPA implementation is on the rig
 
 ## What the picture shows
 
-- **Left — DigitalMate, target experience:** a faded messaging app with the DigitalMate mascot and
+- **Left — DigitalMate, target experience:** a faded Chinese messaging app with the DigitalMate mascot and
   the fan open (Ask, Guide me, Mic, Hide). This is a mock of the target DM experience, not a live DM
   capture; HOPA runs the feature today, DigitalMate is next after approval.
 - **Right — the floating-button surface, real device:**
@@ -37,7 +37,8 @@ The implementation is in HOPA today. From Amir’s commits (`8cca2c76`, `44498d5
 
 | File | Source |
 |---|---|
-| `app-mock.png` | Rendered messaging app used behind the DigitalMate mascot (target mock) |
+| `app-mock.png` | Rendered Chinese messaging app used behind the DigitalMate mascot (target mock) |
+| `app-mock.html` | Source of the target mock screen |
 | `bee.webp` | BeeBou, the DigitalMate mascot |
 | `overlay-fan.jpg` | User’s device screenshot: fan over the GitHub app |
 | `overlay-guide.jpg` | User’s device screenshot: Guide me card with “Explain what you…” |
