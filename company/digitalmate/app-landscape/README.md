@@ -75,6 +75,7 @@ Button. Now slide 6 in the deck. See `voice-shortcut/README.md`.
 ## Watch
 
 `watch/watch.png` compares Meta's Muse watch apps (reference, top) with HOPA's new Wear OS app
-(now, bottom). Muse puts the character on Apple Watch and Wear OS with call, chat and mic; HOPA ships
-one status line and three commands - Ask on phone, Stop, Open - and keeps approvals on the phone.
-Not in the deck yet. See `watch/README.md`.
+(now, bottom). Muse puts the character on Apple Watch and Wear OS with call, chat and mic; HOPA takes
+the ask by voice on the wrist, shows the run state in a halo around the mascot, and keeps the agent
+and the approvals on the phone. The HOPA tiles are real photos of the watch on the wrist. Not in the
+deck yet. See `watch/README.md`.
