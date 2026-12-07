@@ -89,9 +89,10 @@ ended - each with the chosen step, the why and what it passed over. The card is 
 only pins it with tests. Now slide 11 in the deck. See `decision-trail/README.md`.
 
 
-## TRC: the ranker and the rules
+## How it does a job in another app
 
-`trc/trc.png` is the guarded phone controller from the 14:45 video: the six-stage loop
-(Look, Rank, Guard, Steer, Prove, Finish), the ranker vs the rules, and the two live runs - 7 actions
-that would not stop, then 4 actions after Finish was promoted. This is the TRC Tree-Based model.
+`trc/trc.png` shows, in plain words, what the assistant does at every tap when it works inside
+another app: look, guess, block, follow, check, stop. The AI guesses the next tap; fixed rules block
+dangerous taps, keep it on the path, check the job with two sources and stop it. Two real tries on
+"turn Wi-Fi off": 7 taps that would not stop, then 4 after Stop became the first choice.
 Not in the deck yet. See `trc/README.md`.

@@ -9,7 +9,6 @@
     --blue:#233951; --blue-soft:#e3e9ef;
     --clay:#c0552a; --clay-soft:#fbe9dd;
     --green:#2f7754; --green-soft:#e2efe7;
-    --amber:#a77816; --amber-soft:#f6ecdd;
   }
   * { box-sizing:border-box; }
   html, body { margin:0; width:1600px; height:1000px; }
@@ -41,13 +40,13 @@
   .row-card { position:absolute; left:600px; width:940px; height:355px; background:var(--card); border:1px solid var(--line); border-radius:22px; box-shadow:0 8px 16px rgba(72,52,38,.06); }
   .top { top:230px; } .bottom { top:600px; }
 
-  /* six stages */
+  /* six steps */
   .stages { position:absolute; left:22px; top:64px; display:flex; align-items:center; gap:8px; }
   .stage { width:118px; height:46px; border-radius:12px; display:flex; flex-direction:column; justify-content:center; padding:0 10px; }
-  .stage b { font-size:12px; font-weight:650; }
+  .stage b { font-size:12.5px; font-weight:650; }
   .stage span { font-size:8px; margin-top:2px; }
   .s-look { background:#efeee9; color:#5b564d; }
-  .s-rank { background:var(--blue-soft); color:var(--blue); }
+  .s-guess { background:var(--blue-soft); color:var(--blue); }
   .s-rule { background:var(--clay-soft); color:var(--clay); }
   .arrow { color:#b9ad9e; font-size:15px; }
 
@@ -57,15 +56,14 @@
   .part .k { font-size:8px; font-weight:700; letter-spacing:1.4px; color:var(--muted); }
   .part b { display:block; margin-top:3px; font-size:12.5px; }
   .part p { margin:4px 0 0; font-size:9.5px; line-height:13.5px; color:var(--text); }
-  .foot { position:absolute; left:22px; bottom:16px; width:896px; font-size:9.5px; line-height:14px; color:var(--muted); }
-  .proof { position:absolute; left:22px; top:262px; width:896px; height:40px; display:flex; align-items:center; gap:12px; padding:0 14px; border-radius:12px; background:var(--green-soft); border:1px solid #d3e6da; }
+  .foot { position:absolute; left:22px; top:300px; width:896px; font-size:9.5px; line-height:14px; color:var(--muted); }
+
+  .proof { position:absolute; left:22px; top:244px; width:896px; height:40px; display:flex; align-items:center; gap:12px; padding:0 14px; border-radius:12px; background:var(--green-soft); border:1px solid #d3e6da; }
   .proof .pk { font-size:8px; font-weight:700; letter-spacing:1.2px; color:var(--green); }
   .proof .pe { font-size:9.5px; color:var(--text); }
   .proof b { margin-left:auto; font-size:10px; color:var(--green); }
-  .fixline { position:absolute; left:22px; top:292px; width:896px; font-size:9.5px; line-height:14px; color:var(--text); }
-  .fixline b { color:var(--clay); }
 
-  /* runs */
+  /* the two tries */
   .run { position:absolute; top:64px; width:440px; background:var(--soft); border:1px solid #eee4d8; border-radius:14px; padding:14px 16px; }
   .run.one { left:22px; } .run.two { left:478px; }
   .run .tag { font-size:8px; font-weight:700; letter-spacing:1.4px; }
@@ -76,12 +74,14 @@
   .run.one h3, .run.one .big { color:#9a5a24; }
   .run.two h3, .run.two .big { color:var(--green); }
 
+  .fixline { position:absolute; left:22px; top:258px; width:896px; font-size:9.5px; line-height:14px; color:var(--text); }
+  .fixline b { color:var(--clay); }
 </style>
 </head>
 <body>
-  <div class="kicker">DIGITALMATE · APP OPERATING · TRC</div>
-  <h1>DigitalMate's TRC: the ranker and the rules</h1>
-  <div class="subtitle">Six stages at every step of the app-operating loop. Two live runs on AndroidWorld, one task: turn Wi-Fi off.</div>
+  <div class="kicker">DIGITALMATE · USING ANOTHER APP</div>
+  <h1>DigitalMate: how it does a job in another app</h1>
+  <div class="subtitle">Six steps, repeated at every tap. The AI guesses, the rules protect, two checks prove the job is done, and then it stops.</div>
 
   <!-- DM ON THE LEFT -->
   <div class="dm-card">
@@ -89,81 +89,81 @@
     <div class="phone"><img src="dm-home.png" alt="DigitalMate on HarmonyOS"></div>
     <div class="name">DigitalMate</div>
     <div class="role">The product · one assistant for the day</div>
-    <div class="body">The same assistant, now able to finish the job — and stop when it is done.</div>
-    <div class="tags"><span>TRC</span><span>ranker</span><span>rules</span></div>
+    <div class="body">The same assistant, now able to finish a job inside another app — and stop when it is done.</div>
+    <div class="tags"><span>six steps</span><span>checks twice</span><span>stops</span></div>
   </div>
 
   <div class="status">HOPA ANDROID · TODAY &nbsp;·&nbsp; DIGITALMATE · NEXT, AFTER APPROVAL</div>
 
-  <!-- the loop -->
+  <!-- the six steps -->
   <div class="row-card top">
-    <div class="chip" style="background:var(--blue-soft);color:var(--blue)">TRC · ONE LOOP, SIX STAGES</div>
+    <div class="chip" style="background:var(--blue-soft);color:var(--blue)">WHAT IT DOES AT EVERY TAP</div>
 
     <div class="stages">
-      <div class="stage s-look"><b>1 · Look</b><span>screen → list</span></div>
+      <div class="stage s-look"><b>1 · Look</b><span>see the screen</span></div>
       <div class="arrow">→</div>
-      <div class="stage s-rank"><b>2 · Rank</b><span>the model orders taps</span></div>
+      <div class="stage s-guess"><b>2 · Guess</b><span>pick a button</span></div>
       <div class="arrow">→</div>
-      <div class="stage s-rule"><b>3 · Guard</b><span>never touch</span></div>
+      <div class="stage s-rule"><b>3 · Block</b><span>no dangerous taps</span></div>
       <div class="arrow">→</div>
-      <div class="stage s-rule"><b>4 · Steer</b><span>stay on the path</span></div>
+      <div class="stage s-rule"><b>4 · Follow</b><span>stay on the path</span></div>
       <div class="arrow">→</div>
-      <div class="stage s-rule"><b>5 · Prove</b><span>two evidences</span></div>
+      <div class="stage s-rule"><b>5 · Check</b><span>two sources agree</span></div>
       <div class="arrow">→</div>
-      <div class="stage s-rule"><b>6 · Finish</b><span>stop when proved</span></div>
+      <div class="stage s-rule"><b>6 · Stop</b><span>end when done</span></div>
     </div>
 
     <div class="parts">
       <div class="part">
-        <div class="k">THE RANKER · LEARNED</div>
-        <b>Reads the goal, the screen and the options.</b>
-        <p>Orders the next taps. Good at guessing the usual next tap — a guess, at its best a good one.</p>
+        <div class="k">THE GUESSER · A SMALL AI MODEL</div>
+        <b>Reads the screen, picks the best next tap.</b>
+        <p>It is good at guessing the usual next move, but it is still only a guess.</p>
       </div>
       <div class="part">
-        <div class="k">THE RULES · DETERMINISTIC</div>
-        <b>Plan, fixed checks, same input → same answer.</b>
-        <p>Guard, steer, prove and finish. Limited in what they cover, but they fail closed.</p>
+        <div class="k">THE RULES · FIXED CODE</div>
+        <b>Block, follow, check, stop.</b>
+        <p>Same input, same answer. They are simple and careful, and every guess must pass them.</p>
       </div>
     </div>
 
     <div class="proof">
-      <span class="pk">PROVE · TWO EVIDENCES MUST AGREE</span>
-      <span class="pe">Screen says Wi-Fi is OFF · phone says wifi_on = 0</span>
-      <b>the goal holds</b>
+      <span class="pk">CHECK TWICE</span>
+      <span class="pe">The screen says Wi-Fi is off · the phone itself says Wi-Fi is off</span>
+      <b>both agree — the job is done</b>
     </div>
 
-    <div class="foot">Every step: look at the screen, rank the options, block what must never be tapped, keep to the path, prove the goal, finish.</div>
+    <div class="foot">Six steps at every tap. The guesser never works alone: the rules decide what is allowed and when to stop.</div>
   </div>
 
-  <!-- the two runs -->
+  <!-- the two tries -->
   <div class="row-card bottom">
-    <div class="chip" style="background:var(--clay-soft);color:var(--clay)">TWO LIVE RUNS · TURN WI-FI OFF</div>
+    <div class="chip" style="background:var(--clay-soft);color:var(--clay)">TWO TRIES · TURN WI-FI OFF</div>
 
     <div class="run one">
-      <div class="tag" style="color:#9a5a24">RUN 1 · 1/1</div>
-      <h3>Success, but it would not stop</h3>
-      <div class="big">7 actions</div>
+      <div class="tag" style="color:#9a5a24">TRY 1 · JOB DONE</div>
+      <h3>It did the job, but would not stop</h3>
+      <div class="big">7 taps</div>
       <ul>
-        <li>Goal held at step 4.</li>
-        <li>Then back, forward, back — a repeated action.</li>
-        <li>Finish was never promoted, so nothing made stopping the best move.</li>
+        <li>Finished the job at tap 4.</li>
+        <li>Then went back, forward, back.</li>
+        <li>Nothing made stopping the best choice.</li>
       </ul>
     </div>
 
     <div class="run two">
-      <div class="tag" style="color:var(--green)">RUN 2 · 1/1</div>
-      <h3>The clean finish</h3>
-      <div class="big">4 actions</div>
+      <div class="tag" style="color:var(--green)">TRY 2 · JOB DONE</div>
+      <h3>It did the job and stopped</h3>
+      <div class="big">4 taps</div>
       <ul>
-        <li>Goal held at step 4.</li>
-        <li>Finish at rank 1 right after the proof.</li>
-        <li>Stops immediately; no back, no loop.</li>
+        <li>Finished the job at tap 4.</li>
+        <li>Stop was the first choice.</li>
+        <li>No back, no going in circles.</li>
       </ul>
     </div>
 
-    <div class="fixline">→ <b>The fix:</b> promote Finish once the goal is proved. Run 2 stops in 4 actions instead of 7.</div>
+    <div class="fixline">→ <b>The fix:</b> once the job is checked, make Stop the first choice. Try 2 stops at 4 taps instead of 7.</div>
 
-    <div class="foot">89/89 offline checks passed before run 2 · ~21.3 s per action cycle · 92.5 s per run · two episodes, one task.</div>
+    <div class="foot">89 automatic checks passed before try 2 · about 21 seconds per tap · one job, two tries.</div>
   </div>
 </body>
 </html>

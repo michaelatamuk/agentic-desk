@@ -1,53 +1,55 @@
-# DigitalMate's TRC: the ranker and the rules
+# DigitalMate: how it does a job in another app
 
-One 1600x1000 landscape (rendered at 2x). DigitalMate on the left; the TRC controller and the two live
-runs on the right. **Not added to the PowerPoint yet.**
+One 1600x1000 landscape (rendered at 2x). DigitalMate on the left; what it does at every tap and two
+real tries on the right. **Not added to the PowerPoint yet.**
 
-Built from the 14:45 narrated deck `VID-20261207-WA0028.mp4` - "Teaching an agent to finish the job -
-a visual, step-by-step guide to a guarded phone controller" (23 slides). This is the design the deck
-calls the TRC Tree-Based model.
+Built from the 14:45 narrated deck `VID-20261207-WA0028.mp4` - the guarded phone controller (the
+design we call the TRC Tree-Based model). The words in the picture are deliberately plain.
 
-## What the video says
+## The picture, in plain words
 
-- **Two kinds of parts.** *The ranker* is the learned model: reads the goal, the screen and the
-  options, then orders them - a guess, at its best a good one. *The rules* are deterministic: plan,
-  fixed checks, same input → same answer; limited, but they fail closed.
-- **One loop, six stages, at every step:** Look → Rank → Guard → Steer → Prove → Finish.
-  Look turns the screen into a list; Rank orders the candidate taps; Guard blocks taps the task must
-  never touch; Steer keeps to a small landmark table; Prove wants two independent evidences; Finish
-  stops once the goal is proven.
-- **Two live runs, both 1/1, task "turn Wi-Fi off" (AndroidWorld).** Run 1 reached the goal at step 4
-  and kept going - back, forward, back, a repeated action - 7 actions. Root cause: nothing made
-  finishing the best-scoring move. The fix: promote Finish once the goal is proved. Run 2 finished in
-  4 actions. 89/89 offline checks passed before run 2.
-- **Timing:** about 21.3 s per action cycle, 92.5 s per run, 127.8 s verification; episode latency was
-  not measured.
-- **What it does not show:** one task, one device image, two episodes; the guard or harness is not
-  proven universal; nothing about other goals.
-- **The scorer underneath:** a shared-prefix attention patch on llama.cpp b2534, the project's
-  epoch-2 checkpoint converted to an F32 GGUF, checked against PyTorch (198,200 top-1 agreement) and
-  matched on all 17 live steps.
+- **Left - DigitalMate:** the assistant.
+- **Top right - six steps, at every tap:**
+  1. **Look** - see the screen.
+  2. **Guess** - a small AI model picks the best next tap.
+  3. **Block** - rules stop taps that could break the phone.
+  4. **Follow** - stay on the known path, only the next expected place.
+  5. **Check** - two sources must agree: the screen says the job is done, and so does the phone.
+  6. **Stop** - end the job.
+- **The two parts:** the **guesser** (a small AI model - good at the usual next move, but still a
+  guess) and the **rules** (fixed code - block, follow, check, stop; every guess must pass them).
+- **Bottom right - two tries at one job, "turn Wi-Fi off":** try 1 did the job at tap 4 but kept
+  going - back, forward, back, 7 taps - because nothing made stopping the best choice. The fix: once
+  the job is checked, make Stop the first choice. Try 2 does it in 4 taps and stops.
+- **Foot:** 89 automatic checks passed before try 2; about 21 seconds per tap.
 
-## The picture
+## What it maps to in HOPA today
 
-- **Left - DigitalMate:** a normal DigitalMate chat.
-- **Top right - the loop:** the six stages as a row, then the two parts (ranker vs rules), then the
-  Prove example (screen says OFF, phone says `wifi_on = 0` → the goal holds).
-- **Bottom right - the two runs:** Run 1 (7 actions, would not stop) and Run 2 (4 actions, clean
-  finish), with the fix and the checks/timing in the footer.
+| In the picture | In the code |
+|---|---|
+| The guesser | `TreeRankerDecisionPolicy` + `ActionScorer` (an on-device cross-encoder) |
+| Block | risky-label filter, confidence and margin thresholds, `EdgeGuard` |
+| Follow | the guarded graph rung (`ChainDecisionPolicy`, `HandGraphDecisionPolicy`) |
+| Check | verification before the turn can end (screen + device state) |
+| Stop | the turn ends only when the result is proven |
+
+The video is a lab demo of this design on AndroidWorld; the app ships the same pieces under those
+names.
 
 ## Sources
 
 | Source | Use |
 |---|---|
-| `VID-20261207-WA0028.mp4`, 23 slides | The six stages, the ranker/rules split, both runs, the fix, timing, offline checks, the scorer |
+| `VID-20261207-WA0028.mp4`, 23 slides | The six steps, the guesser/rules split, both tries, the fix, timings |
 | Frames at 20 s | Text and structure of each slide |
+| HOPA `core/agent` | `TreeRankerDecisionPolicy`, `ActionScorer`, `EdgeGuard`, the chain, the turn runner |
 
 ## Caveats
 
 - This is a recreation of the video's slides, not a screenshot of the app.
-- The run numbers, timings and check counts are exactly the video's.
-- The video never says "TRC" or "tree"; it says "the ranker" and "the rules". The name is ours.
+- The numbers (7 vs 4 taps, 89 checks, ~21 s per tap) are exactly the video's.
+- The video never says "TRC" or "tree"; it says "the ranker" and "the rules". The plain words here
+  are ours.
 
 ## Rebuild
 
