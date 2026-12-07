@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --paper:#f7f3ee; --ink:#211b17; --text:#493f38; --muted:#7a6e64;
+    --line:#e8ded4; --card:#fffdf8; --orange:#d9791f; --orange-soft:#fbf0e4;
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; width:1600px; height:1000px; }
+  body {
+    font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:
+      radial-gradient(620px 620px at 300px 120px, rgba(243,220,201,.9), rgba(247,243,238,0) 70%),
+      radial-gradient(640px 640px at 1420px 180px, rgba(246,226,211,.85), rgba(247,243,238,0) 70%),
+      radial-gradient(700px 700px at 900px 900px, rgba(229,240,232,.8), rgba(247,243,238,0) 70%),
+      var(--paper);
+    position:relative; overflow:hidden;
+  }
+  .kicker { position:absolute; left:80px; top:52px; font-size:11px; font-weight:600; letter-spacing:2.4px; color:var(--muted); }
+  h1 { position:absolute; left:80px; top:74px; margin:0; font-size:46px; font-weight:650; letter-spacing:-0.8px; }
+  .subtitle { position:absolute; left:80px; top:142px; width:1380px; font-size:16px; line-height:23px; color:var(--muted); }
+
+  .card {
+    position:absolute; background:var(--card); border:1px solid var(--line); border-radius:24px;
+    box-shadow:0 12px 18px rgba(72,52,38,.08);
+  }
+  .dm-card { left:60px; top:196px; width:440px; height:745px; }
+  .car-card { left:580px; top:196px; width:960px; height:745px; }
+
+  .chip { position:absolute; left:22px; top:22px; height:26px; padding:0 13px; border-radius:13px; display:inline-flex; align-items:center; font-size:10px; font-weight:600; letter-spacing:1.6px; }
+  .dm { background:#e3e9ef; color:#233951; }
+  .drive { background:#fbe9d7; color:#a85a12; }
+
+  .phone { position:absolute; background:#141210; border-radius:19px; padding:5px; box-shadow:0 9px 20px rgba(50,35,25,.16); }
+  .phone img { width:100%; height:100%; object-fit:cover; object-position:top center; border-radius:14px; display:block; background:#141210; }
+  .pdm { left:105px; top:60px; width:230px; height:500px; }
+
+  .name { position:absolute; font-weight:650; letter-spacing:-0.3px; }
+  .role { position:absolute; color:var(--muted); }
+  .body { position:absolute; color:var(--text); }
+  .tags { position:absolute; display:flex; gap:7px; flex-wrap:wrap; }
+  .tags span { padding:6px 9px; border:1px solid #eee4d8; border-radius:8px; background:#faf6ef; font-size:10px; color:var(--muted); }
+
+  .dm-name { left:36px; top:582px; font-size:30px; }
+  .dm-role { left:36px; top:621px; font-size:13px; }
+  .dm-body { left:36px; top:647px; width:368px; font-size:13px; line-height:20px; }
+  .dm-tags { left:36px; top:700px; width:368px; }
+
+  .screen { position:absolute; left:40px; top:58px; width:880px; height:442px; border-radius:18px; background:#0d0c0b; padding:6px; box-shadow:0 12px 26px rgba(40,26,16,.22), inset 0 0 0 1px rgba(255,255,255,.06); }
+  .screen img { width:100%; height:100%; object-fit:cover; object-position:center; border-radius:12px; display:block; }
+  .screen-cap { position:absolute; left:46px; top:507px; font-size:10.5px; letter-spacing:.6px; color:var(--muted); }
+  .screen-live { position:absolute; right:46px; top:507px; font-size:10.5px; color:var(--muted); }
+
+  .features { position:absolute; left:40px; top:540px; width:880px; display:flex; gap:20px; }
+  .feature { width:205px; }
+  .feature .ico { width:36px; height:36px; border-radius:11px; background:var(--orange-soft); display:grid; place-items:center; }
+  .feature h3 { margin:10px 0 0; font-size:14px; font-weight:650; letter-spacing:-.1px; }
+  .feature p { margin:5px 0 0; font-size:11.5px; line-height:17px; color:var(--muted); }
+
+  .also { position:absolute; left:40px; top:676px; width:880px; height:46px; border-radius:12px; background:#faf6ef; border:1px solid #f0e6da; display:flex; align-items:center; padding:0 16px; font-size:12px; color:#6f645a; }
+  .also strong { color:#3f362f; font-weight:650; }
+
+  .arrow { position:absolute; left:500px; top:420px; width:80px; height:30px; }
+  .arrow .line { position:absolute; top:15px; left:6px; right:6px; height:1.5px; background:#7a6e64; }
+  .arrow .head { position:absolute; top:10.5px; width:0; height:0; border-top:5px solid transparent; border-bottom:5px solid transparent; }
+  .head.left { border-right:8px solid #7a6e64; left:0; }
+  .head.right { border-left:8px solid #7a6e64; right:0; }
+  .arrow .label { position:absolute; top:-24px; width:100%; text-align:center; font-size:9.5px; font-weight:600; line-height:12px; color:var(--muted); }
+
+  .note { position:absolute; left:0; right:0; top:962px; text-align:center; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="kicker">DIGITALMATE · NEXT SURFACE · HOPA DRIVE</div>
+  <h1>DigitalMate in the car</h1>
+  <div class="subtitle">Next step: HOPA Drive puts the same assistant on the dashboard — the next trip, one useful action, and a safe handoff to the phone.</div>
+
+  <!-- DM -->
+  <div class="card dm-card">
+    <div class="chip dm">DM · THE ASSISTANT</div>
+    <div class="phone pdm"><img src="dm-car-chat.png" alt="DigitalMate chat with the family event and reminder"></div>
+    <div class="name dm-name">DigitalMate</div>
+    <div class="role dm-role">The assistant that already knows the day</div>
+    <div class="body dm-body">One conversation holds the event, the reminder, the route and the parking. The car is the next surface for the same assistant.</div>
+    <div class="tags dm-tags"><span>calendar</span><span>places</span><span>messages</span><span>reminders</span></div>
+  </div>
+
+  <!-- HOPA DRIVE -->
+  <div class="card car-card">
+    <div class="chip drive">HOPA DRIVE · ANDROID AUTO</div>
+    <div class="screen"><img src="hopa-drive-screen.png" alt="HOPA Drive on Android Auto showing the next event and actions"></div>
+    <div class="screen-cap">ACTUAL HOPA DRIVE SCREEN · ANDROID AUTO</div>
+    <div class="screen-live">live calendar + location + places</div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d9791f" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3.5v3M16 3.5v3"/><path d="M8 14h3M8 17h6"/></svg>
+        </div>
+        <h3>Next trip</h3>
+        <p>The next event, destination and ETA, read straight from the calendar.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d9791f" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 16V8.5h3.2a2.6 2.6 0 0 1 0 5.2H9"/></svg>
+        </div>
+        <h3>Parking &amp; charging</h3>
+        <p>Places near the destination — live where available, honest when not.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d9791f" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </div>
+        <h3>Ask HOPA</h3>
+        <p>A voice request in the car; anything complex finishes on the phone.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d9791f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 21 4l-5.5 16-4.2-6.3z"/><path d="m11.3 13.7 4.6-4.6"/></svg>
+        </div>
+        <h3>Take me there</h3>
+        <p>Hands the route to the car's navigation; no custom turn-by-turn.</p>
+      </div>
+    </div>
+
+    <div class="also"><strong>Also on the car screen:</strong>&nbsp;charging, “I’m running late” → a drafted message, and any full request handed to the phone.</div>
+  </div>
+
+  <div class="arrow">
+    <div class="label">same<br>assistant</div>
+    <div class="line"></div><div class="head left"></div><div class="head right"></div>
+  </div>
+
+  <div class="note">The phone keeps the full agent, approvals and payments; the car gets one glanceable action at a time.</div>
+</body>
+</html>
