@@ -8,8 +8,8 @@ right, once as a Grok reference and once as HOPA today. **Not added to the Power
 - **Left - DigitalMate:** the same target mock used on the floating-button slide (BeeBou and the
   fan over a messaging app).
 - **Top right - Grok · Ask by voice (reference):** in order. **Out of any app:** the Android assistant
-  panel (waveform, settings, chat, mic, hang up) shown on a phone, built from Grok's own Android
-  announcement video. **In the app:** a real Grok Bot for Android chat with the mic in the composer.
+  panel (waveform, settings, chat, mic, hang up) on the same Android home screen used for HOPA,
+  dimmed, built from Grok's own Android announcement video. **In the app:** a real Grok Bot for Android chat with the mic in the composer.
 - **Bottom right - HOPA · Ask by voice (now):** in the same order. **Out of any app:** the Android
   launcher shortcut menu (Ask HOPA, Ask by voice). **In the app:** the chat opening in `Listening...`
   with the red stop button.
@@ -40,7 +40,7 @@ Commit `9a5a2584` in HOPA: `feat(chat): ask by voice from a launcher shortcut`.
 | Grok Bot mobile docs | Android composer mic; Start dictation / Start voice chat; share sheet |
 | Grok Bot on X, 4 Dec 2026 | Set Grok Bot as the Android default assistant; the voice bar video |
 | Play Store listing `ai.x.grok.bot` | `grok-android-chat.png` (real Android screenshot) |
-| `grok-panel-phone.html` / `.png` | Composed phone mock: Grok's real panel on a plain assistant screen |
+| `grok-panel-phone.html` / `.png` | Composed phone mock: Grok's real panel over the Android home screen |
 | `home-shortcut.png`, `chat-listening.png` | Recreated HOPA Android states, from the code |
 | `dm-target.png` | The DigitalMate target mock from the floating-button slide |
 
@@ -50,7 +50,8 @@ Commit `9a5a2584` in HOPA: `feat(chat): ask by voice from a launcher shortcut`.
   captures; the HOPA icon and mascot are real assets.
 - The Grok screenshots are real third-party reference material, not DigitalMate assets. The chat was
   cropped from the Play Store feature frame. The assistant phone is a composed mock: Grok's real panel
-  from its Android video, on a plain screen with our own status bar - not a device capture.
+  from its Android video, over a recreated Android home screen - not a device capture. Both left
+  phones use that same home screen and the same dim, so they read as the same situation.
 - The status line keeps the implementation separate from the product: HOPA today, DigitalMate next.
 
 ## Rebuild
