@@ -4,7 +4,7 @@ One slide: the product on the left, the two servants stacked on the right.
 
 | App | Role | Screenshot |
 |---|---|---|
-| **DigitalMate** | Product: the native HarmonyOS app and the source of truth for shipped behaviour | `harmony.png` — chat screen with BeeBou (`docs/verification/records/pr686-*`) |
+| **DigitalMate** | Product: the native HarmonyOS app and the source of truth for shipped behaviour | `harmony.png` — Home/chat rendering from the current code (`harmony-home.html` + the app's real pet asset) |
 | **DigitalMate Web** | Parity clone for web + Android; tracks DigitalMate feature-for-feature | `web.png` — Home with BeeBou, local build |
 | **HOPA Android** | Sandbox: phone assistant with its own on-device agent loop and app control | `hopa.png` — fresh device capture (2026-12-07) |
 
@@ -16,5 +16,6 @@ Arrows: **DigitalMate Web → DigitalMate** = feature parity; **HOPA Android →
 - `three-apps.html` — source layout; render with a 1600×1000 viewport at deviceScaleFactor 2
 - `harmony.png`, `web.png`, `hopa.png` — screenshots used in the cards
 
-The native screenshot is the Space tab (no BeeBou). The current Home with BeeBou is not captured in the repo and no HarmonyOS device was connected; swap it in when a capture exists.
+The native image is a re-creation from the current Home/chat code and the app's real pet asset, not a device capture: the installed build could not get past the mandatory mainland-phone binding, so no live Home screenshot was possible. The source is `harmony-home.html`.
+
 
