@@ -113,9 +113,8 @@
   <text class="row" x="411" y="766">App Function</text>
   <circle cx="395" cy="786" r="4" fill="#C0552A" opacity="0.6"/>
   <text class="row" x="411" y="790">Intent</text>
-  <rect x="403" y="799" width="126" height="21" rx="6" fill="#F6D5C0"/>
-  <circle cx="395" cy="810" r="4" fill="#C0552A" opacity="0.9"/>
-  <text class="row" x="411" y="814" fill="#8E3D14" font-weight="700">App UI</text>
+  <circle cx="395" cy="810" r="4" fill="#C0552A" opacity="0.6"/>
+  <text class="row" x="411" y="814">App UI</text>
   <circle cx="395" cy="834" r="4" fill="#C0552A" opacity="0.6"/>
   <text class="row" x="411" y="838">App website</text>
   <circle cx="395" cy="858" r="4" fill="#C0552A" opacity="0.7"/>

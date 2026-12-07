@@ -1,11 +1,14 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <style>
   :root {
     --paper:#f7f3ee; --ink:#211b17; --text:#493f38; --muted:#7a6e64;
-    --line:#e8ded4; --card:#fffdf8; --orange:#c0552a; --orange-soft:#fbe9dd;
+    --line:#e8ded4; --card:#fffdf8;
+    --s1:#2f5f8a; --s1soft:#e6eef6;
+    --s2:#2f7a63; --s2soft:#e7f2ec;
+    --s3:#b4532a; --s3soft:#f8e6de;
   }
   * { box-sizing:border-box; }
   html, body { margin:0; width:1600px; height:1000px; }
@@ -34,31 +37,114 @@
   .tags { position:absolute; left:36px; top:694px; display:flex; gap:7px; flex-wrap:wrap; width:368px; }
   .tags span { padding:6px 9px; border:1px solid #eee4d8; border-radius:8px; background:#faf6ef; font-size:10px; color:var(--muted); }
 
-  .loop { position:absolute; left:560px; top:180px; width:950px; height:auto; display:block; }
+  .right-title { position:absolute; left:580px; top:186px; font-size:30px; font-weight:650; letter-spacing:-.4px; }
+  .right-sub { position:absolute; left:580px; top:226px; width:960px; font-size:13.5px; line-height:20px; color:var(--muted); }
 
-  .foot { position:absolute; left:0; right:0; top:960px; text-align:center; font-size:11.5px; color:var(--muted); }
-  .foot b { color:#8a4a14; font-weight:700; letter-spacing:.4px; }
+  .stage { position:absolute; top:300px; width:300px; height:400px; background:var(--card); border:1px solid var(--line); border-top:4px solid var(--accent); border-radius:20px; box-shadow:0 9px 16px rgba(72,52,38,.06); }
+  .s1 { left:580px; --accent:var(--s1); --soft:var(--s1soft); }
+  .s2 { left:910px; --accent:var(--s2); --soft:var(--s2soft); }
+  .s3 { left:1240px; --accent:var(--s3); --soft:var(--s3soft); }
+
+  .stage .num { position:absolute; left:18px; top:18px; width:30px; height:30px; border-radius:9px; background:var(--accent); color:#fff; display:grid; place-items:center; font-size:12px; font-weight:700; }
+  .stage .ico { position:absolute; left:18px; top:58px; width:44px; height:44px; border-radius:12px; background:var(--soft); display:grid; place-items:center; }
+  .stage h3 { position:absolute; left:18px; top:112px; width:264px; margin:0; font-size:19.5px; line-height:23px; font-weight:650; letter-spacing:-.2px; }
+  .stage p { position:absolute; left:18px; top:170px; width:264px; margin:0; font-size:12.5px; line-height:18px; color:var(--text); }
+  .stage .eg { position:absolute; left:18px; top:268px; width:264px; font-size:11.5px; line-height:16px; color:var(--muted); }
+  .stage .eg b { color:#6b6056; font-weight:600; }
+  .stage .tags { position:absolute; left:18px; top:auto; bottom:16px; display:flex; flex-wrap:wrap; gap:6px; width:264px; }
+  .stage .tags span { padding:5px 8px; border-radius:7px; background:var(--soft); color:var(--accent); font-size:9.5px; font-weight:600; }
+
+  .chev { position:absolute; top:486px; font-size:26px; color:#c9b9a8; font-weight:600; }
+  .c1 { left:884px; }
+  .c2 { left:1214px; }
+
+  .also { position:absolute; left:580px; top:728px; width:960px; height:92px; background:#faf6ef; border:1px solid #efe4d7; border-radius:16px; display:flex; align-items:center; padding:0 20px; gap:26px; }
+  .also .label { width:92px; font-size:9.5px; font-weight:700; letter-spacing:1.5px; color:var(--muted); line-height:14px; }
+  .also .item { flex:1; display:flex; gap:10px; align-items:flex-start; }
+  .also .ico2 { width:34px; height:34px; border-radius:9px; background:#fffdf8; display:grid; place-items:center; flex:0 0 34px; }
+  .also strong { display:block; font-size:12px; font-weight:650; }
+  .also span { display:block; margin-top:2px; font-size:10.5px; line-height:14px; color:var(--muted); }
+  .also .sep { width:1px; height:42px; background:#e6d9ca; }
+
+  .status { position:absolute; left:580px; top:842px; width:960px; font-size:10.5px; line-height:15px; color:#9a8e82; }
+  .status b { color:#8a4a14; font-weight:700; letter-spacing:.4px; }
 </style>
 </head>
 <body>
-  <div class="kicker">DIGITALMATE · EXTERNAL APPS · ONE TURN</div>
-  <h1>How DigitalMate operates other apps</h1>
-  <div class="subtitle">The person asks once. The turn loop on the right chooses the app, the decision, what to run and where it runs.</div>
+  <div class="kicker">DIGITALMATE · FEATURE REQUEST #384</div>
+  <h1>Issue #384: operate local apps</h1>
+  <div class="subtitle">Users ask for “AI takeout” in Meituan. Today DigitalMate can open the app, but cannot order inside it.</div>
 
   <!-- DM ON THE LEFT -->
   <div class="dm-card">
     <div class="chip">DIGITALMATE · THE PROMPT</div>
-    <div class="phone"><img src="dm-meituan-chat.png" alt="DigitalMate chat: order the usual lunch from Meituan"></div>
+    <div class="phone"><img src="dm-meituan-chat.png" alt="DigitalMate chat: it can open Meituan and prepare the usual meal, but has not placed the order"></div>
 
     <div class="name">DigitalMate</div>
-    <div class="role">One assistant for the day</div>
-    <div class="body">The person asks for lunch once. DigitalMate carries the request into Meituan, builds the cart and stops at the payment gate.</div>
-    <div class="tags"><span>Meituan</span><span>saved cart</span><span>one prompt</span></div>
+    <div class="role">The request stops at the app boundary</div>
+    <div class="body">The assistant can open Meituan and prepare the meal, but cannot place the order inside the app yet.</div>
+    <div class="tags"><span>Meituan</span><span>AI takeout</span><span>fallback</span></div>
   </div>
 
-  <!-- THE ALGORITHM ON THE RIGHT -->
-  <img class="loop" src="turn-loop.svg" alt="The DigitalMate turn loop: which app, who decides, what to run, how to run, final answer and next turn">
+  <!-- WHAT #384 ASKS FOR -->
+  <div class="right-title">What #384 asks for</div>
+  <div class="right-sub">Three stages, from the least invasive to the most capable. Each stage expands what the assistant can finish inside the app.</div>
 
-  <div class="foot"><b>PROVEN IN HOPA · PROPOSED FOR DIGITALMATE</b> — service APIs, intents and accessibility shipped; app functions need app support.</div>
+  <div class="stage s1">
+    <div class="num">1</div>
+    <div class="ico">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f5f8a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l2.3-2.3a4 4 0 1 0-5.7-5.7L11 7.3"/><path d="M14 10a4 4 0 0 0-5.7 0L6 12.3a4 4 0 1 0 5.7 5.7l1.3-1.3"/></svg>
+    </div>
+    <h3>System intents &amp; deep links</h3>
+    <p>Open the app or jump to the right screen. The OS routes the request; no new permission model.</p>
+    <div class="eg"><b>e.g.</b> Open Meituan at the restaurant; hand a route to Waze.</div>
+    <div class="tags"><span>opens app</span><span>not a result</span></div>
+  </div>
+
+  <div class="stage s2">
+    <div class="num">2</div>
+    <div class="ico">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f7a63" stroke-width="1.8" stroke-linecap="round"><path d="M7 17a4 4 0 0 1-.8-7.9A5.5 5.5 0 0 1 17 8.5a3.5 3.5 0 0 1-.5 7"/><path d="m9.5 13 2 2 4-4"/></svg>
+    </div>
+    <h3>Official service APIs</h3>
+    <p>Connect takeout and travel providers through their open APIs — not simulated taps.</p>
+    <div class="eg"><b>e.g.</b> Didi ride; Luckin order; Meituan where an API exists.</div>
+    <div class="tags"><span>structured result</span><span>provider deal</span></div>
+  </div>
+
+  <div class="stage s3">
+    <div class="num">3</div>
+    <div class="ico">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b4532a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11V6.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 10V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 10V7a1.5 1.5 0 0 1 3 0v6"/><path d="M8 11V9a1.5 1.5 0 0 0-3 0v5a7 7 0 0 0 7 7h1a6 6 0 0 0 6-6v-2"/></svg>
+    </div>
+    <h3>On-device GUI automation</h3>
+    <p>Accessibility or an on-device agent taps through the app screen. Needs a separate compliance and stability review.</p>
+    <div class="eg"><b>e.g.</b> Meituan menu → cart → checkout.</div>
+    <div class="tags"><span>screen</span><span>compliance review</span></div>
+  </div>
+
+  <div class="chev c1">›</div>
+  <div class="chev c2">›</div>
+
+  <div class="also">
+    <div class="label">ALSO IN<br>#384</div>
+    <div class="item">
+      <div class="ico2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7a6e64" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>
+      </div>
+      <div><strong>Capability list</strong><span>Show what actually works in Discover / Settings.</span></div>
+    </div>
+    <div class="sep"></div>
+    <div class="item">
+      <div class="ico2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7a6e64" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h12"/><path d="m12 6 6 6-6 6"/></svg>
+      </div>
+      <div><strong>Useful fallback</strong><span>Offer the next best action, not just “not supported”.</span></div>
+    </div>
+  </div>
+
+  <div class="status"><b>PROVEN IN HOPA · PROPOSED FOR DIGITALMATE</b> — intents, OAuth APIs and accessibility shipped; app functions need app support.</div>
 </body>
 </html>
+
+

@@ -36,9 +36,11 @@ Auto dashboard. See `drive/README.md` for the capabilities and sources.
 
 ## External apps
 
-`external-apps/external-apps.png` explains the four ways DigitalMate can act in another app:
-service API, app function, intent and GUI/accessibility, with the approval and recipe loop.
-See `external-apps/README.md` for the HOPA status and sources.
+`external-apps/external-apps.png` is issue #384: the Meituan prompt on the left, and the three
+stages the issue asks for on the right — intents/deep links, official APIs, and GUI automation —
+plus the capability list and fallback. See `external-apps/README.md` for sources and status.
+
+
 
 
 
