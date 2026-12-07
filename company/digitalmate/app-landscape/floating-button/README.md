@@ -1,4 +1,4 @@
-# DigitalMate over any app
+﻿# DigitalMate help in any app
 
 One 1600x1000 slide (rendered at 2x), another “next surface” picture like HOPA Drive. DigitalMate is
 on the left as the target experience; the real HOPA implementation is on the right.
@@ -59,3 +59,4 @@ phone.
 ## Rebuild
 
 Render `floating.html` at 1600x1000 with `deviceScaleFactor: 2` using Playwright.
+
