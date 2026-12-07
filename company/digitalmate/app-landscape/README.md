@@ -50,8 +50,8 @@ algo is in HOPA today; DigitalMate is the next step after approval. See
 
 ## Floating button
 
-`floating-button/floating.png` is the next surface after the phone: DigitalMate on the left, the
-floating-button surface over a real app on the right. It shows the fan, the in-place Ask card and
-the result card. Implemented in the HOPA Android app today; DigitalMate next after approval. See
-`floating-button/README.md`.
+`floating-button/floating.png` is the next surface after the phone: the target DigitalMate surface
+on the left (faded app, BeeBou and the fan), and the real HOPA implementation on the right — the
+fan, the in-place Ask card and the result card. Implemented in the HOPA Android app today;
+DigitalMate next after approval. See `floating-button/README.md`.
 

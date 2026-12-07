@@ -1,13 +1,13 @@
 # DigitalMate over any app
 
 One 1600x1000 slide (rendered at 2x), another “next surface” picture like HOPA Drive. DigitalMate is
-on the left; the new floating-button surface is on the right, with a real usage example.
+on the left as the target experience; the real HOPA implementation is on the right.
 
 ## What the picture shows
 
-- **Left — DigitalMate:** the current Home/chat with BeeBou. The body says the same assistant is
-  designed to sit over any app; HOPA runs the floating button today, DigitalMate is next after
-  approval.
+- **Left — DigitalMate, target experience:** a faded messaging app with the DigitalMate mascot and
+  the fan open (Ask, Guide me, Mic, Hide). This is a mock of the target DM experience, not a live DM
+  capture; HOPA runs the feature today, DigitalMate is next after approval.
 - **Right — the floating-button surface, real device:**
   1. **Float over any app** — the HOPA mascot over GitHub, with the fan open: Ask, Guide me,
      Microphone, Hide.
@@ -36,7 +36,8 @@ The implementation is in HOPA today. From Amir’s commits (`8cca2c76`, `44498d5
 
 | File | Source |
 |---|---|
-| `dm-home.png` | The current DigitalMate Home/chat rendering used in the app-landscape series |
+| `app-mock.png` | Rendered messaging app used behind the DigitalMate mascot (target mock) |
+| `bee.webp` | BeeBou, the DigitalMate mascot |
 | `overlay-fan.jpg` | User’s device screenshot: fan over the GitHub app |
 | `overlay-ask.jpg` | User’s device screenshot: Ask card with “Explain what you see” |
 | `overlay-result.jpg` | User’s device screenshot: result card describing the GitHub Home screen |
@@ -52,6 +53,8 @@ phone.
   version could use a Guide step or an action result as the example.
 - The result text is the real answer from the device run, including its remark about the floating
   card itself.
+- The left phone is a target mock with a faded messaging app; the right three phones are real device
+  screenshots of the HOPA implementation.
 
 ## Rebuild
 

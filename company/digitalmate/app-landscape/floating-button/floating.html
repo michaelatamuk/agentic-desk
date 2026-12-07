@@ -25,8 +25,17 @@
   .dm-card { position:absolute; left:60px; top:196px; width:440px; height:740px; background:var(--card); border:1px solid var(--line); border-radius:24px; box-shadow:0 12px 18px rgba(72,52,38,.08); }
   .chip { position:absolute; left:22px; top:22px; height:26px; padding:0 13px; border-radius:13px; display:inline-flex; align-items:center; font-size:10px; font-weight:600; letter-spacing:1.6px; background:#e3e9ef; color:#233951; }
 
-  .phone { position:absolute; left:105px; top:54px; width:230px; height:500px; background:#141210; border-radius:20px; padding:5px; box-shadow:0 9px 20px rgba(50,35,25,.16); }
-  .phone img { width:100%; height:100%; object-fit:cover; object-position:top center; border-radius:15px; display:block; background:#141210; }
+  .phone { position:absolute; left:105px; top:54px; width:230px; height:500px; background:#141210; border-radius:20px; padding:5px; box-shadow:0 9px 20px rgba(50,35,25,.16); overflow:hidden; }
+  .phone .app-bg { position:absolute; left:5px; top:5px; width:220px; height:490px; object-fit:cover; object-position:top center; border-radius:15px; display:block; background:#141210; opacity:.9; filter:saturate(.96) contrast(1); }
+  .phone .pet img { width:100%; height:100%; object-fit:cover; border-radius:50%; display:block; }
+  .act { position:absolute; width:34px; height:34px; border-radius:50%; background:#2f2a25; display:grid; place-items:center; box-shadow:0 4px 10px rgba(24,18,12,.28); }
+  .act svg { display:block; }
+  .a-guide { left:78px; top:356px; }
+  .a-mic { left:124px; top:326px; }
+  .a-hide { left:170px; top:356px; }
+  .a-ask { left:96px; top:414px; }
+  .pet { position:absolute; left:152px; top:404px; width:58px; height:58px; border-radius:50%; background:#fff; border:2px solid #fff; box-shadow:0 6px 16px rgba(72,52,38,.24); }
+  .pet img { width:100%; height:100%; border-radius:50%; object-fit:cover; }
 
   .name { position:absolute; left:36px; top:576px; font-size:30px; font-weight:650; letter-spacing:-.3px; }
   .role { position:absolute; left:36px; top:615px; font-size:13px; color:var(--muted); }
@@ -52,8 +61,23 @@
 
   <!-- DM ON THE LEFT -->
   <div class="dm-card">
-    <div class="chip">PRODUCT</div>
-    <div class="phone"><img src="dm-home.png" alt="DigitalMate Home with BeeBou"></div>
+    <div class="chip">PRODUCT · TARGET</div>
+    <div class="phone">
+      <img class="app-bg" src="app-mock.png" alt="A messaging app behind the DigitalMate floating entry">
+      <div class="act a-guide">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff6ea" stroke-width="1.8" stroke-linecap="round"><path d="M8 7h9M8 12h9M8 17h6"/><circle cx="4.5" cy="7" r="1.2" fill="#fff6ea" stroke="none"/><circle cx="4.5" cy="12" r="1.2" fill="#fff6ea" stroke="none"/><circle cx="4.5" cy="17" r="1.2" fill="#fff6ea" stroke="none"/></svg>
+      </div>
+      <div class="act a-mic">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff6ea" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      </div>
+      <div class="act a-hide">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff6ea" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l18 18"/><path d="M10.6 6.2A10.5 10.5 0 0 1 21 12a13 13 0 0 1-3.1 3.7M6.5 7.4A13 13 0 0 0 3 12a10.5 10.5 0 0 0 12.6 5.4"/></svg>
+      </div>
+      <div class="act a-ask">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff6ea" stroke-width="1.8" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-8 8H8l-5 2 1.5-4.5A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg>
+      </div>
+      <div class="pet"><img src="bee.webp" alt="BeeBou"></div>
+    </div>
 
     <div class="name">DigitalMate</div>
     <div class="role">The product · one assistant for the day</div>
