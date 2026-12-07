@@ -1,23 +1,23 @@
-# Ask by voice, one press from the home screen
+# Ask by voice, one press from the system
 
-One 1600x1000 landscape (rendered at 2x). DigitalMate on the left; the voice entry shown as a
-reference/implementation pair on the right. **Not added to the PowerPoint yet.**
+One 1600x1000 landscape (rendered at 2x). DigitalMate on the left; the same job shown twice on the
+right, once as a Grok reference and once as HOPA today. **Not added to the PowerPoint yet.**
 
 ## The picture
 
 - **Left - DigitalMate:** the same target mock used on the floating-button slide (BeeBou and the
   fan over a messaging app).
-- **Top right - Grok Bot on Android (reference):** a real Grok Bot for Android screenshot of a chat
-  with the microphone in the composer, plus the documented entry points: open a chat and tap the
-  mic for **Start dictation**, an empty composer also shows the waveform for **Start voice chat**,
-  and another app can share into **Grok Bot** through the Android share sheet.
-- **Bottom right - HOPA (now):** the Android launcher shortcut menu (Ask HOPA, Ask by voice) and the
-  chat opening in `Listening...` with the red stop button.
+- **Top right - Grok · Ask by voice (reference):** two visuals. A real Grok Bot for Android chat with
+  the microphone in the composer, and Grok's Android default-assistant voice bar (waveform, settings,
+  chat, mic, hang up), taken from Grok's own Android announcement video. Steps: set Grok Bot as the
+  default assistant, press the assistant button and talk, or tap the mic in a chat.
+- **Bottom right - HOPA · Ask by voice (now):** two visuals. The Android launcher shortcut menu
+  (Ask HOPA, Ask by voice) and the chat opening in `Listening...` with the red stop button. Steps:
+  long-press the icon, choose Ask by voice, the chat opens listening.
 - **Status:** shipped in HOPA Android today; next is DigitalMate after approval.
 
-The reference is deliberately the Android app, not the iPhone Action Button: on Android there is no
-hardware button to claim, so the comparison is the in-app mic and the share sheet against a
-home-screen shortcut.
+Both cards are titled "Ask by voice" and both carry two visuals, so the comparison is the same job
+with two different Android entries, not a feature against a platform.
 
 ## The feature
 
@@ -36,6 +36,7 @@ Commit `9a5a2584` in HOPA: `feat(chat): ask by voice from a launcher shortcut`.
 | HOPA commit `9a5a2584`; `shortcuts.xml` | `Ask HOPA` / `Ask by voice`; `hopa://voice` |
 | HOPA `ChatScreen.kt`, `ChatViewModel.kt` | Auto-start mic; `Listening...`; red stop |
 | Grok Bot mobile docs | Android composer mic; Start dictation / Start voice chat; share sheet |
+| Grok Bot on X, 4 Dec 2026 | Set Grok Bot as the Android default assistant; the voice bar video |
 | Play Store listing `ai.x.grok.bot` | `grok-android-chat.png` (real Grok Bot for Android screenshot) |
 | `home-shortcut.png`, `chat-listening.png` | Recreated HOPA Android states, from the code |
 | `dm-target.png` | The DigitalMate target mock from the floating-button slide |
@@ -44,8 +45,8 @@ Commit `9a5a2584` in HOPA: `feat(chat): ask by voice from a launcher shortcut`.
 
 - The HOPA Android home-screen and listening screens are recreations from the code, not device
   captures; the HOPA icon and mascot are real assets.
-- The Grok screenshot is real third-party reference material, not a DigitalMate asset. It was
-  cropped from the Play Store feature frame (the device frame and headline are not included).
+- The Grok screenshots are real third-party reference material, not DigitalMate assets. The chat was
+  cropped from the Play Store feature frame; the voice bar is a frame from Grok's own Android video.
 - The status line keeps the implementation separate from the product: HOPA today, DigitalMate next.
 
 ## Rebuild
