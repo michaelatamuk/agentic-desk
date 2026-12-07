@@ -1,51 +1,48 @@
-# Operating external apps
+# How DigitalMate operates other apps
 
-One 1600x1000 diagram (rendered at 2x) that turns the four-channel model from
-`digitalmate-turn-loop.png` into a readable page: a prompt, the app/task decision, the four ways to
-act, and the approval/receipt loop.
+One 1600x1000 slide (rendered at 2x) built around the original turn-loop circle from
+`hopa/docs/media/digitalmate-turn-loop.svg`, plus a worked Meituan example on the right.
 
-## What it shows
+## The picture
 
-- **Prompt:** “Order my usual lunch from Meituan.”
-- **Routing:** which app (installed, named), which task (saved cart), who decides
-  (recipe → anchors → model).
-- **Four channels, preferred to fallback:**
-  1. **Service API** — official endpoint + scoped token; no screen.
-  2. **App Function** — the app declares the action; JSON in, structured result out.
-  3. **Intent** — one OS request; opens the right screen; no result back.
-  4. **GUI / Accessibility** — reads the screen, taps, types, scrolls; the universal fallback.
-- **Used here:** Meituan has no API or app function in this example, so the GUI path is the one that
-  finishes the cart.
-- **Stop before payment:** the final answer says the cart is ready and asks the person to approve.
-- **Loop:** approve → execute → verify → receipt → saved recipe → the next turn is faster.
+- **Center: the turn loop.** A prompt enters; DigitalMate answers four questions in order:
+  1. **Which app?** — user-named app, this task before, similar tasks, model.
+  2. **Who decides?** — saved recipe, anchors/TRC, exact phrase, local or cloud model.
+  3. **What to run?** — Service API, App Function, Intent, App UI, app website, final answer.
+  4. **How to run?** — no screen (API/function), screen (intent/UI), browser, or answer.
+  Then the final answer returns and the next turn begins.
+- **Right: one worked example.** “Order my usual lunch from Meituan.” Meituan has no API or app
+  function here, so the loop falls back to **App UI / Accessibility**: open the app, tap the menu,
+  build the cart. The final answer stops before payment.
+- **Payment gate:** checkout always asks the person; the loop never crosses it.
+- **After the run:** a receipt records what happened; a saved recipe makes the next lunch run skip
+  the model.
+- **Footer:** HOPA has service APIs, intents and accessibility shipped; app functions need app
+  support. The slide is marked as proposed for DigitalMate.
+
+`four-paths.png` (and `four-paths.html`) is the companion linear view of the same four channels, for
+reviewers who want the table rather than the circle.
 
 ## Sources
 
 | Source | What was used |
 |---|---|
 | [DigitalMate issue #384](https://github.com/openJiuwen-ai/DigitalMate/issues/384) | The “operate local apps / AI takeout” request and the phased design |
-| `hopa/docs/media/digitalmate-turn-loop.png` | The original circle: which app, who decides, what to run, how to run |
+| `hopa/docs/media/digitalmate-turn-loop.svg` | The circle: which app, who decides, what to run, how to run |
 | `hopa/docs/project/plan/android/cross-app-features.md` | The real channel status: accessibility, intents, app functions, OAuth API, web fallback |
 | `hopa/docs/media/hopa-task-lifecycle-map.png` | Recipe replay, adaptive observe/plan/act loop, receipts and recipe candidates |
-| `hopa/apps/android/feature/car` | Not used here; listed only because the same approval/handoff rules apply |
+
+The embedded `turn-loop.svg` is the source SVG with the background removed and the **App UI** row
+highlighted; the rest of the circle is unchanged.
 
 ## Status note
 
-The footer says **“HOPA today: service APIs, intents and accessibility shipped; app functions need app
-support. Proposed for DigitalMate.”** That is deliberate:
-
-- The four channels exist in HOPA’s code; app functions are helper-only today.
-- DigitalMate already has atomic-service control, deep links and Didi/Luckin API ordering according to
-  the issue review; the real gaps are native food-delivery apps and a user-visible capability list.
-- The image is a proposal, not a claim that the Meituan flow ships today.
-
-## Caveats
-
-- The Meituan flow is illustrative. The payment step always asks; the image stops there.
-- “Service API” and “App Function” examples are real patterns, not a statement that every provider
-  offers them.
-- The diagram is a static rendering; no app screenshots were fabricated.
+The footer is deliberate: the four channels exist in HOPA’s code, but app functions are helper-only
+today. DigitalMate already has atomic-service control, deep links and Didi/Luckin API ordering
+according to the issue review; the real gaps are native food-delivery apps and a user-visible
+capability list. The Meituan flow is illustrative, not a shipping claim.
 
 ## Rebuild
 
-Render `external-apps.html` at 1600x1000 with `deviceScaleFactor: 2` using Playwright.
+Render `external-apps.html` at 1600x1000 with `deviceScaleFactor: 2` using Playwright. The circle is
+loaded from `turn-loop.svg`; the worked example is HTML.
