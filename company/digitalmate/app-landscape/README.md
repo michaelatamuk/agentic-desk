@@ -18,4 +18,10 @@ Arrows: **DigitalMate Web → DigitalMate** = feature parity; **HOPA Android →
 
 The native image is a re-creation from the current Home/chat code and the app's real pet asset, not a device capture: the installed build could not get past the mandatory mainland-phone binding, so no live Home screenshot was possible. The source is `harmony-home.html`.
 
+## Spaces
+
+`spaces/spaces-landscape.png` is the companion slide for the `demo_1208` Space story: the Chinese
+DigitalMate Space list and generated app on the left, Meta Muse Spaces above HOPA Spaces on the
+right. See `spaces/README.md` for sources and caveats.
+
 

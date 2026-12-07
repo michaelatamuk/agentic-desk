@@ -1,0 +1,137 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --paper:#f7f3ee; --ink:#211b17; --text:#493f38; --muted:#7a6e64;
+    --line:#e8ded4; --card:#fffdf8;
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; width:1600px; height:1000px; }
+  body {
+    font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:
+      radial-gradient(620px 620px at 300px 120px, rgba(243,220,201,.9), rgba(247,243,238,0) 70%),
+      radial-gradient(640px 640px at 1420px 180px, rgba(228,223,243,.85), rgba(247,243,238,0) 70%),
+      radial-gradient(700px 700px at 900px 900px, rgba(229,240,232,.8), rgba(247,243,238,0) 70%),
+      var(--paper);
+    position:relative; overflow:hidden;
+  }
+  .kicker { position:absolute; left:80px; top:52px; font-size:11px; font-weight:600; letter-spacing:2.4px; color:var(--muted); }
+  h1 { position:absolute; left:80px; top:74px; margin:0; font-size:46px; font-weight:650; letter-spacing:-0.8px; }
+  .subtitle { position:absolute; left:80px; top:142px; width:1180px; font-size:16px; line-height:23px; color:var(--muted); }
+
+  .card {
+    position:absolute; background:var(--card); border:1px solid var(--line); border-radius:24px;
+    box-shadow:0 12px 18px rgba(72,52,38,.08);
+  }
+  .product-card { left:60px; top:196px; width:620px; height:740px; }
+  .meta-card { left:760px; top:196px; width:780px; height:355px; }
+  .hopa-card { left:760px; top:581px; width:780px; height:355px; }
+
+  .chip { position:absolute; left:22px; top:22px; height:26px; padding:0 13px; border-radius:13px; display:inline-flex; align-items:center; font-size:10px; font-weight:600; letter-spacing:1.6px; }
+  .product { background:#e3e9ef; color:#233951; }
+  .meta { background:#ece7f6; color:#55447f; }
+  .sandbox { background:#f6ecdd; color:#a77816; }
+
+  .phone { position:absolute; background:#141210; border-radius:19px; padding:5px; box-shadow:0 9px 20px rgba(50,35,25,.16); }
+  .phone img { width:100%; height:100%; object-fit:cover; object-position:top center; border-radius:14px; display:block; background:#141210; }
+  .pdm-a { left:50px; top:54px; width:240px; height:500px; }
+  .pdm-b { left:330px; top:54px; width:240px; height:500px; }
+  .pmeta-a { left:22px; top:54px; width:132px; height:284px; }
+  .pmeta-b { left:166px; top:54px; width:132px; height:284px; }
+  .phopa-a { left:22px; top:54px; width:132px; height:284px; }
+  .phopa-b { left:166px; top:54px; width:132px; height:284px; }
+  .phone.small { border-radius:16px; padding:4px; }
+  .phone.small img { border-radius:12px; }
+
+  .cap { position:absolute; top:562px; width:240px; text-align:center; font-size:10px; font-weight:600; letter-spacing:1.3px; color:var(--muted); }
+  .cap.a { left:50px; }
+  .cap.b { left:330px; }
+
+  .name { position:absolute; font-weight:650; letter-spacing:-0.3px; }
+  .role { position:absolute; color:var(--muted); }
+  .body { position:absolute; color:var(--text); }
+  .foot { position:absolute; color:#8a7e73; font-size:11.5px; line-height:17px; border-top:1px solid var(--line); padding-top:9px; }
+  .tags { position:absolute; display:flex; gap:7px; flex-wrap:wrap; }
+  .tags span { padding:6px 9px; border:1px solid #eee4d8; border-radius:8px; background:#faf6ef; font-size:10px; color:var(--muted); }
+
+  .product-name { left:50px; top:584px; font-size:29px; }
+  .product-role { left:50px; top:622px; font-size:12.5px; }
+  .product-body { left:50px; top:648px; width:530px; font-size:13px; line-height:20px; }
+  .product-tags { left:50px; top:700px; width:530px; }
+
+  .row-name { left:322px; top:44px; font-size:26px; }
+  .row-role { left:322px; top:80px; font-size:12px; }
+  .row-body { left:322px; top:106px; width:430px; font-size:12.5px; line-height:19px; }
+  .row-tags { left:322px; top:168px; width:430px; }
+  .row-foot { left:322px; top:214px; width:430px; }
+
+  .arrow { position:absolute; left:680px; width:80px; height:30px; }
+  .arrow .line { position:absolute; top:15px; left:6px; right:6px; height:1.5px; background:#7a6e64; }
+  .arrow .head { position:absolute; top:10.5px; width:0; height:0; border-top:5px solid transparent; border-bottom:5px solid transparent; }
+  .head.left { border-right:8px solid #7a6e64; left:0; }
+  .head.right { border-left:8px solid #7a6e64; right:0; }
+  .arrow .label { position:absolute; top:-24px; width:100%; text-align:center; font-size:9.5px; font-weight:600; line-height:12px; color:var(--muted); }
+  .a-meta { top:358px; }
+  .a-hopa { top:743px; }
+
+  .note { position:absolute; left:0; right:0; top:960px; text-align:center; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="kicker">DIGITALMATE · SPACES · DEMO_1208</div>
+  <h1>One idea, three spaces</h1>
+  <div class="subtitle">Describe a small app; it appears in Space. DigitalMate ships the pattern, Meta Muse Spaces validates it, and HOPA Spaces tests where it goes next: games and tools.</div>
+
+  <!-- PRODUCT -->
+  <div class="card product-card">
+    <div class="chip product">PRODUCT · SPACE</div>
+    <div class="phone pdm-a"><img src="dm-space-list-cn.png" alt="DigitalMate Space list"></div>
+    <div class="phone pdm-b"><img src="dm-space-app-cn.png" alt="DigitalMate generated app"></div>
+    <div class="cap a">SPACE LIST</div>
+    <div class="cap b">GENERATED APP</div>
+    <div class="name product-name">DigitalMate Space</div>
+    <div class="role product-role">HarmonyOS · the product · demo_1208</div>
+    <div class="body product-body">A Space item holds one long-running thread; DigitalMate generates its page as a small app. The paper-plane tracker keeps every flight and updates from chat.</div>
+    <div class="tags product-tags"><span>space items</span><span>generated apps</span><span>on-device</span><span>demo_1208</span></div>
+  </div>
+
+  <!-- META -->
+  <div class="card meta-card">
+    <div class="chip meta">REFERENCE · META MUSE</div>
+    <div class="phone small pmeta-a"><img src="meta-scotland.png" alt="Meta Muse Space: Scotland travel guide"></div>
+    <div class="phone small pmeta-b"><img src="meta-bbq.png" alt="Meta Muse Space: BBQ game"></div>
+    <div class="name row-name">Meta Muse Spaces</div>
+    <div class="role row-role">Meta · Muse app · shipped Nov 2026</div>
+    <div class="body row-body">One sentence builds a mini app or a game inside Muse — a travel guide, a catalog, a planner, even a 3D BBQ game. It updates itself.</div>
+    <div class="tags row-tags"><span>mini apps</span><span>games</span><span>self-updating</span></div>
+    <div class="foot row-foot">Validates the pattern — and raises the bar: games, not only trackers.</div>
+  </div>
+
+  <!-- HOPA -->
+  <div class="card hopa-card">
+    <div class="chip sandbox">SANDBOX · EXTENDS SPACE</div>
+    <div class="phone small phopa-a"><img src="hopa-list.png" alt="HOPA Spaces list"></div>
+    <div class="phone small phopa-b"><img src="hopa-app.png" alt="HOPA Space: Unicorn Dice Race game"></div>
+    <div class="name row-name">HOPA Spaces</div>
+    <div class="role row-role">Android · experiment sandbox</div>
+    <div class="body row-body">User-made local games and tools, generated and stored on the phone. This is the sandbox that extends DM Space beyond trackers — into games.</div>
+    <div class="tags row-tags"><span>games</span><span>tools</span><span>local</span></div>
+    <div class="foot row-foot">Approved experiments flow back into DigitalMate Space.</div>
+  </div>
+
+  <div class="arrow a-meta">
+    <div class="label">same<br>pattern</div>
+    <div class="line"></div><div class="head left"></div><div class="head right"></div>
+  </div>
+  <div class="arrow a-hopa">
+    <div class="label">extends<br>DM Space</div>
+    <div class="line"></div><div class="head left"></div>
+  </div>
+
+  <div class="note">DM calls them Space items, and each opens a generated app. Meta and HOPA call the same idea Spaces.</div>
+</body>
+</html>
+
