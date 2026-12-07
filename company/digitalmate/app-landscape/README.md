@@ -33,3 +33,10 @@ right. See `spaces/README.md` for sources and caveats.
 `drive/dm-in-the-car.png` is the next surface: DigitalMate on the phone, HOPA Drive on the Android
 Auto dashboard. See `drive/README.md` for the capabilities and sources.
 
+
+## External apps
+
+`external-apps/external-apps.png` explains the four ways DigitalMate can act in another app:
+service API, app function, intent and GUI/accessibility, with the approval and recipe loop.
+See `external-apps/README.md` for the HOPA status and sources.
+

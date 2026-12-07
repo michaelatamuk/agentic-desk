@@ -1,0 +1,224 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --paper:#f7f3ee; --ink:#211b17; --text:#493f38; --muted:#7a6e64;
+    --line:#e8ded4; --card:#fffdf8;
+    --api:#2f7a63; --api-soft:#e7f2ec;
+    --fn:#2f5f8a; --fn-soft:#e6eef6;
+    --intent:#a77816; --intent-soft:#f6ecdd;
+    --gui:#b4532a; --gui-soft:#f8e6de;
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; width:1600px; height:1000px; }
+  body {
+    font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:
+      radial-gradient(620px 620px at 300px 120px, rgba(243,220,201,.9), rgba(247,243,238,0) 70%),
+      radial-gradient(640px 640px at 1420px 180px, rgba(228,223,243,.85), rgba(247,243,238,0) 70%),
+      radial-gradient(700px 700px at 900px 900px, rgba(229,240,232,.8), rgba(247,243,238,0) 70%),
+      var(--paper);
+    position:relative; overflow:hidden;
+  }
+  .kicker { position:absolute; left:80px; top:52px; font-size:11px; font-weight:600; letter-spacing:2.4px; color:var(--muted); }
+  h1 { position:absolute; left:80px; top:74px; margin:0; font-size:46px; font-weight:650; letter-spacing:-0.8px; }
+  .subtitle { position:absolute; left:80px; top:142px; width:1420px; font-size:16px; line-height:23px; color:var(--muted); }
+
+  .card {
+    position:absolute; background:var(--card); border:1px solid var(--line); border-radius:24px;
+    box-shadow:0 12px 18px rgba(72,52,38,.08);
+  }
+  .prompt-card { left:60px; top:196px; width:460px; height:616px; }
+
+  .chip { position:absolute; left:22px; top:22px; height:26px; padding:0 13px; border-radius:13px; display:inline-flex; align-items:center; gap:7px; font-size:10px; font-weight:600; letter-spacing:1.6px; background:#e3e9ef; color:#233951; }
+
+  .bubble { position:absolute; left:22px; top:62px; width:416px; background:#f5e6b8; border-radius:18px; border-top-right-radius:6px; padding:14px 16px; font-size:14.5px; line-height:1.5; }
+  .bubble .who { display:flex; align-items:center; gap:7px; margin-bottom:6px; font-size:10px; font-weight:700; letter-spacing:1.2px; color:#8a6a18; }
+  .avatar { width:18px; height:18px; border-radius:50%; background:#fffdf8; display:grid; place-items:center; font-size:10px; }
+
+  .routes { position:absolute; left:22px; top:155px; width:416px; }
+  .route { display:flex; align-items:flex-start; gap:12px; padding:13px 0; border-top:1px solid var(--line); }
+  .route:first-child { border-top:0; padding-top:0; }
+  .route .mark { width:30px; height:30px; border-radius:9px; background:#f4e9dc; display:grid; place-items:center; flex:0 0 30px; }
+  .route .copy { flex:1; }
+  .route label { display:block; font-size:9.5px; font-weight:700; letter-spacing:1.3px; color:var(--muted); }
+  .route strong { display:block; margin-top:3px; font-size:13.5px; font-weight:650; }
+  .route span { display:block; margin-top:2px; font-size:11px; color:var(--muted); }
+
+  .divider { position:absolute; left:22px; right:22px; top:372px; height:1px; background:var(--line); }
+  .label { position:absolute; left:22px; top:388px; font-size:9.5px; font-weight:700; letter-spacing:1.3px; color:var(--muted); }
+  .answer { position:absolute; left:22px; top:408px; width:416px; background:#eef2f5; border-radius:16px; border-top-left-radius:6px; padding:14px 16px; font-size:13px; line-height:1.55; color:#3c464e; }
+  .answer strong { color:#233951; }
+
+  .gate { position:absolute; left:22px; top:512px; width:416px; background:#fbf0e4; border:1px solid #f2dec9; border-radius:16px; padding:14px; display:flex; gap:11px; align-items:flex-start; }
+  .gate .ico { width:34px; height:34px; border-radius:10px; background:#fff7ee; display:grid; place-items:center; flex:0 0 34px; }
+  .gate strong { display:block; font-size:12.5px; font-weight:650; color:#8a4a14; }
+  .gate span { display:block; margin-top:3px; font-size:11px; line-height:16px; color:#9a704d; }
+  .card-foot { position:absolute; left:22px; top:592px; width:416px; font-size:10.5px; line-height:15px; color:#a09488; }
+
+  .path { position:absolute; left:580px; width:960px; height:145px; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:18px; box-shadow:0 8px 14px rgba(72,52,38,.05); }
+  .p1 { top:196px; --accent:var(--api); --soft:var(--api-soft); }
+  .p2 { top:353px; --accent:var(--fn); --soft:var(--fn-soft); }
+  .p3 { top:510px; --accent:var(--intent); --soft:var(--intent-soft); }
+  .p4 { top:667px; --accent:var(--gui); --soft:var(--gui-soft); background:#fffaf6; }
+
+  .path .ico { position:absolute; left:20px; top:22px; width:44px; height:44px; border-radius:12px; background:var(--soft); display:grid; place-items:center; }
+  .p1 .ico { --soft:var(--api-soft); }
+  .p2 .ico { --soft:var(--fn-soft); }
+  .p3 .ico { --soft:var(--intent-soft); }
+  .p4 .ico { --soft:var(--gui-soft); }
+  .path h2 { position:absolute; left:84px; top:18px; margin:0; font-size:22px; font-weight:650; letter-spacing:-.3px; }
+  .path .desc { position:absolute; left:84px; top:55px; width:640px; font-size:13px; line-height:19px; color:var(--text); }
+  .path .eg { position:absolute; left:84px; top:84px; width:640px; font-size:12px; line-height:18px; color:var(--muted); }
+  .path .eg b { color:#6b6056; font-weight:600; }
+
+  .tags { position:absolute; right:18px; top:22px; display:flex; flex-direction:column; gap:6px; align-items:flex-end; }
+  .tags span { padding:5px 8px; border-radius:7px; font-size:10px; font-weight:600; letter-spacing:.4px; background:var(--soft); color:var(--accent); border:1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
+  .p1 .tags span, .p2 .tags span, .p3 .tags span, .p4 .tags span { background:var(--soft); }\n  .tags .rank { background:var(--accent) !important; color:#fff; border-color:transparent !important; }
+
+  .rail { position:absolute; left:548px; top:220px; width:20px; height:560px; }
+  .rail .line { position:absolute; left:9px; top:0; bottom:0; width:1.5px; background:#d8cdc1; }
+  .rail .head { position:absolute; left:4px; bottom:-1px; width:0; height:0; border-left:5px solid transparent; border-right:5px solid transparent; border-top:8px solid #d8cdc1; }
+  .rail .txt { position:absolute; left:-8px; top:388px; writing-mode:vertical-rl; transform:rotate(180deg); background:var(--paper); padding:5px 0; font-size:9px; font-weight:700; letter-spacing:1.6px; color:#a09488; }
+
+  .loop { position:absolute; left:60px; top:832px; width:1480px; height:64px; background:#faf6ef; border:1px solid #efe4d7; border-radius:16px; display:flex; align-items:center; padding:0 20px; gap:22px; }
+  .loop .step { display:flex; align-items:center; gap:9px; font-size:12px; color:#5f554c; }
+  .loop .step b { color:#2f2a25; font-weight:650; }
+  .loop .sep { width:1px; height:26px; background:#e6d9ca; }
+  .loop .arrow { color:#b3a698; font-size:15px; }
+
+  .note { position:absolute; left:0; right:0; top:930px; text-align:center; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="kicker">DIGITALMATE · EXTERNAL APPS</div>
+  <h1>How DigitalMate operates other apps</h1>
+  <div class="subtitle">The least invasive path that can finish the task — from official APIs to the app's own screen. Proven in HOPA; proposed for DigitalMate.</div>
+
+  <!-- PROMPT -->
+  <div class="card prompt-card">
+    <div class="chip">PROMPT · ONE REQUEST, ONE TARGET</div>
+
+    <div class="bubble">
+      <div class="who"><span class="avatar">M</span> ME</div>
+      Order my usual lunch from Meituan.
+    </div>
+
+    <div class="routes">
+      <div class="route">
+        <div class="mark">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b07a3d" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6v6H9z"/></svg>
+        </div>
+        <div class="copy">
+          <label>WHICH APP?</label>
+          <strong>Meituan</strong>
+          <span>Installed · the person named it</span>
+        </div>
+      </div>
+      <div class="route">
+        <div class="mark">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8a7a67" stroke-width="1.8" stroke-linecap="round"><path d="M5 7h14M5 12h9M5 17h5"/></svg>
+        </div>
+        <div class="copy">
+          <label>WHAT TASK?</label>
+          <strong>Order food · saved cart</strong>
+          <span>Same as the last lunch run</span>
+        </div>
+      </div>
+      <div class="route">
+        <div class="mark">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8a7a67" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3.2"/></svg>
+        </div>
+        <div class="copy">
+          <label>WHO DECIDES?</label>
+          <strong>Recipe → anchors → model</strong>
+          <span>Saved steps first; the model only when needed</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="label">FINAL ANSWER</div>
+    <div class="answer"><strong>Your cart is ready at Meituan.</strong> I stopped before payment — approve the order and it is placed.</div>
+
+    <div class="gate">
+      <div class="ico">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#b4532a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.2 3 7.5 7 9 4-1.5 7-4.8 7-9V6z"/><path d="M9 12.5 11 15l4-5"/></svg>
+      </div>
+      <div>
+        <strong>Payment or checkout always asks.</strong>
+        <span>This flow stops here; the person confirms in the app.</span>
+      </div>
+    </div>
+
+    <div class="card-foot">The model never invents an app: it matches the prompt, installed apps and past runs.</div>
+  </div>
+
+  <!-- PATHS -->
+  <div class="path p1">
+    <div class="ico">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#2f7a63" stroke-width="1.8" stroke-linecap="round"><path d="M7 17a4 4 0 0 1-.8-7.9A5.5 5.5 0 0 1 17 8.5a3.5 3.5 0 0 1-.5 7"/><path d="m9.5 13 2 2 4-4"/></svg>
+    </div>
+    <h2>Service API</h2>
+    <div class="desc">The provider's official endpoint, called with a scoped token. No screen to drive.</div>
+    <div class="eg"><b>e.g.</b> Didi creates the ride · Luckin places the order.</div>
+    <div class="tags"><span class="rank">preferred</span><span>no screen</span><span>structured result</span></div>
+  </div>
+
+  <div class="path p2">
+    <div class="ico">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#2f5f8a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 4-4 8 4 8M16 4l4 8-4 8"/><path d="m10 9 4 6"/></svg>
+    </div>
+    <h2>App Function</h2>
+    <div class="desc">The app declares the action itself. Called with JSON; returns a structured result.</div>
+    <div class="eg"><b>e.g.</b> An AppFunction that adds an item, books a slot or sends a message.</div>
+    <div class="tags"><span>no screen</span><span>app support</span></div>
+  </div>
+
+  <div class="path p3">
+    <div class="ico">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#a77816" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l2.3-2.3a4 4 0 1 0-5.7-5.7L11 7.3"/><path d="M14 10a4 4 0 0 0-5.7 0L6 12.3a4 4 0 1 0 5.7 5.7l1.3-1.3"/></svg>
+    </div>
+    <h2>Intent</h2>
+    <div class="desc">One request to the OS, routed to the app that handles it. Opens the right screen.</div>
+    <div class="eg"><b>e.g.</b> Open Meituan at the restaurant · hand a route to Waze.</div>
+    <div class="tags"><span>opens app</span><span>no result back</span></div>
+  </div>
+
+  <div class="path p4">
+    <div class="ico">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#b4532a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11V6.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 10V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 10V7a1.5 1.5 0 0 1 3 0v6"/><path d="M8 11V9a1.5 1.5 0 0 0-3 0v5a7 7 0 0 0 7 7h1a6 6 0 0 0 6-6v-2"/></svg>
+    </div>
+    <h2>GUI / Accessibility</h2>
+    <div class="desc">Reads the screen and taps, types and scrolls in the app. The universal fallback.</div>
+    <div class="eg"><b>e.g.</b> Meituan without an API: menu → cart → checkout.</div>
+    <div class="tags"><span class="rank">used here</span><span>screen</span><span>verify each step</span></div>
+  </div>
+
+  <div class="rail">
+    <div class="line"></div><div class="head"></div>
+    <div class="txt">FALLBACK</div>
+  </div>
+
+  <div class="loop">
+    <div class="step"><b>Approve</b> if payment or irreversible</div>
+    <div class="sep"></div>
+    <div class="step"><b>Execute</b> one path</div>
+    <div class="sep"></div>
+    <div class="step"><b>Verify</b> every step</div>
+    <div class="sep"></div>
+    <div class="step"><b>Receipt</b> → saved recipe</div>
+    <div class="sep"></div>
+    <div class="step"><b>Next turn</b> is faster <span class="arrow">↺</span></div>
+  </div>
+
+  <div class="note">HOPA today: service APIs, intents and accessibility shipped; app functions need app support. Proposed for DigitalMate.</div>
+</body>
+</html>
+
+
+
+
+
