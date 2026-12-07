@@ -5,7 +5,7 @@ material on the right.**
 
 | File | What it is |
 |---|---|
-| `issue-384.png` | **The issue.** Left: DigitalMate + the #384 title/one-liner + the honest Meituan fallback. Right: the three stages #384 asks for. Bottom: a small screenshot of the GitHub issue itself. |
+| `issue-384.png` | **The issue.** Left: DigitalMate + the #384 title/one-liner + the honest Meituan fallback. Right: the GitHub issue screenshot on top, then the three stages #384 asks for underneath. |
 | `solution-384.png` | **The solution.** Left: DigitalMate actually operates Meituan — cart ready, waiting for payment. Right: the turn loop with a short explanation of how this run worked. |
 
 ## The issue picture
@@ -17,8 +17,9 @@ material on the right.**
   1. system intents & deep links;
   2. official service APIs;
   3. on-device GUI automation, with a separate compliance/stability review.
-- **Bottom:** a cropped GitHub screenshot — the issue title, the **Open** badge and the author. The
-  browser bar shows `github.com/openJiuwen-ai/DigitalMate/issues/384`.
+- **Top right:** a cropped GitHub screenshot — the issue title, the **Open** badge and the author.
+  The browser bar shows `github.com/openJiuwen-ai/DigitalMate/issues/384`. Under it: the title and the
+  three stage boxes.
 - No “also in #384” or status band: this picture is the issue itself.
 
 ## The solution picture
@@ -85,3 +86,4 @@ today.
 
 Render both `issue-384.html` and `solution-384.html` at 1600x1000 with `deviceScaleFactor: 2`. The
 phones are rendered from `dm-meituan-chat.html` and `dm-meituan-success.html` at 430x932, 2x.
+
