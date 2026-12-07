@@ -5,7 +5,11 @@
 <style>
   :root {
     --paper:#f7f3ee; --ink:#211b17; --text:#493f38; --muted:#7a6e64;
-    --line:#e8ded4; --card:#fffdf8; --clay:#c0552a; --clay-soft:#fbe9dd;
+    --line:#e8ded4; --card:#fffdf8;
+    --green:#2f7754; --green-soft:#e4f1e8;
+    --blue:#233951; --blue-soft:#e3e9ef;
+    --clay:#c0552a; --clay-soft:#fbe9dd;
+    --amber:#a77816; --amber-soft:#f6ecdd;
   }
   * { box-sizing:border-box; }
   html, body { margin:0; width:1600px; height:1000px; }
@@ -23,7 +27,7 @@
   .subtitle { position:absolute; left:80px; top:142px; width:1440px; font-size:16px; line-height:23px; color:var(--muted); }
 
   .dm-card { position:absolute; left:60px; top:196px; width:440px; height:740px; background:var(--card); border:1px solid var(--line); border-radius:24px; box-shadow:0 12px 18px rgba(72,52,38,.08); }
-  .chip { position:absolute; left:22px; top:22px; height:26px; padding:0 13px; border-radius:13px; display:inline-flex; align-items:center; font-size:10px; font-weight:600; letter-spacing:1.6px; background:#e3e9ef; color:#233951; }
+  .chip { position:absolute; left:22px; top:22px; height:26px; padding:0 13px; border-radius:13px; display:inline-flex; align-items:center; font-size:10px; font-weight:600; letter-spacing:1.6px; }
 
   .phone { position:absolute; left:105px; top:54px; width:230px; height:500px; background:#141210; border-radius:20px; padding:5px; box-shadow:0 9px 20px rgba(50,35,25,.16); }
   .phone img { width:100%; height:100%; object-fit:cover; object-position:top center; border-radius:15px; display:block; background:#141210; }
@@ -36,61 +40,59 @@
 
   .status { position:absolute; left:600px; top:198px; width:940px; font-size:10px; font-weight:700; letter-spacing:1.4px; color:#9a8e82; }
 
-  .screen { position:absolute; top:240px; width:290px; height:627px; background:#141210; border-radius:22px; padding:5px; box-shadow:0 10px 22px rgba(50,35,25,.18); }
-  .screen img { width:100%; height:100%; object-fit:cover; object-position:top center; border-radius:17px; display:block; }
-  .s1 { left:600px; } .s2 { left:920px; }
+  .row-card { position:absolute; left:600px; width:940px; height:355px; background:var(--card); border:1px solid var(--line); border-radius:22px; box-shadow:0 8px 16px rgba(72,52,38,.06); }
+  .top { top:230px; } .bottom { top:600px; }
+  .shot { position:absolute; top:50px; width:140px; height:303px; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#0d0c0b; }
+  .shot img { width:100%; height:100%; object-fit:cover; object-position:top center; display:block; }
+  .shot.one { left:22px; } .shot.two { left:172px; }
 
-  .label { position:absolute; top:880px; width:290px; text-align:center; }
-  .label strong { display:block; font-size:9.5px; font-weight:700; letter-spacing:1.2px; color:#5f554c; }
-  .label span { display:block; margin-top:4px; font-size:10px; line-height:14px; color:var(--muted); }
-  .l1 { left:600px; } .l2 { left:920px; }
-
-  .panel { position:absolute; left:1240px; top:240px; width:300px; height:560px; background:var(--card); border:1px solid var(--line); border-radius:20px; box-shadow:0 10px 20px rgba(72,52,38,.06); padding:22px; }
-  .panel .k { font-size:8px; font-weight:700; letter-spacing:1.6px; color:var(--muted); }
-  .panel h2 { margin:10px 0 0; font-size:18px; font-weight:650; letter-spacing:-.3px; }
-  .step { display:flex; gap:10px; margin-top:18px; }
-  .step .n { width:24px; height:24px; border-radius:50%; background:var(--clay-soft); color:#8e3d14; display:grid; place-items:center; font-size:10px; font-weight:700; flex:0 0 24px; }
-  .step strong { display:block; font-size:11.5px; font-weight:650; }
-  .step span { display:block; margin-top:3px; font-size:10px; line-height:14px; color:var(--muted); }
-  .rule { height:1px; background:var(--line); margin:18px 0 14px; }
-  .panel .note { font-size:11px; line-height:16px; color:var(--text); }
-  .panel .note b { color:#8e3d14; }
-  .panel .also { margin-top:12px; font-size:10px; line-height:15px; color:var(--muted); }
+  .row-name { position:absolute; left:340px; top:26px; font-size:17px; font-weight:650; letter-spacing:-.2px; }
+  .row-role { position:absolute; left:340px; top:56px; font-size:8.6px; color:var(--muted); }
+  .row-body { position:absolute; left:340px; top:82px; width:570px; font-size:8.6px; line-height:12.5px; color:var(--text); }
+  .row-tags { position:absolute; left:340px; top:168px; display:flex; gap:6px; flex-wrap:wrap; width:570px; }
+  .row-tags span { padding:5px 8px; border:1px solid #eee4d8; border-radius:7px; background:#faf6ef; font-size:7.4px; color:var(--muted); }
+  .row-foot { position:absolute; left:340px; top:208px; width:570px; font-size:7.8px; line-height:11.5px; color:var(--muted); }
 </style>
 </head>
 <body>
   <div class="kicker">DIGITALMATE · NEXT SURFACE · VOICE</div>
-  <h1>Ask by voice from the home screen</h1>
-  <div class="subtitle">One long-press opens HOPA with the microphone already listening — the Android/Harmony answer to Grok’s Action Button.</div>
+  <h1>Ask by voice, one press away</h1>
+  <div class="subtitle">Grok uses the iPhone Action Button; Android and Harmony use a launcher shortcut. The job is the same: one press, voice chat.</div>
 
   <!-- DM ON THE LEFT -->
   <div class="dm-card">
-    <div class="chip">PRODUCT · HARMONY</div>
-    <div class="phone"><img src="dm-home.png" alt="DigitalMate Home with BeeBou"></div>
+    <div class="chip" style="background:var(--blue-soft);color:var(--blue)">PRODUCT · HARMONY</div>
+    <div class="phone"><img src="dm-target.png" alt="DigitalMate over a messaging app with the fan open"></div>
     <div class="name">DigitalMate</div>
     <div class="role">The product · one assistant for the day</div>
     <div class="body">The same assistant, one press away. Voice chat opens without hunting for the app.</div>
     <div class="tags"><span>voice</span><span>shortcut</span><span>one press</span></div>
   </div>
 
-  <!-- THE FEATURE ON THE RIGHT -->
   <div class="status">IMPLEMENTED IN HOPA ANDROID APP TODAY · NEXT: DIGITALMATE AFTER APPROVAL</div>
 
-  <div class="screen s1"><img src="home-shortcut.png" alt="Android home screen long-press menu: Ask HOPA and Ask by voice"></div>
-  <div class="screen s2"><img src="chat-listening.png" alt="HOPA chat opened with the microphone listening"></div>
+  <!-- GROK REFERENCE -->
+  <div class="row-card top">
+    <div class="chip" style="background:#ece7f6;color:#55447f">REFERENCE · GROK</div>
+    <div class="shot one"><img src="grok-action.png" alt="Grok Action Button set to Start Voice Chat"></div>
+    <div class="shot two"><img src="grok-calling.png" alt="Grok Bot voice call in progress"></div>
+    <div class="row-name">Grok · Action Button</div>
+    <div class="row-role">iPhone · press to talk</div>
+    <div class="row-body">Set the Action Button to <b>Start Voice Chat</b>. One press puts the Bot on the line; press again to hang up. A Live Activity stays on the Lock Screen.</div>
+    <div class="row-tags"><span>Action Button</span><span>voice chat</span><span>Live Activity</span></div>
+    <div class="row-foot">Siri and Shortcuts also expose List Bots, Send Message, Start Dictation and Start Voice Chat. If no Bot is chosen, Grok asks which.</div>
+  </div>
 
-  <div class="label l1"><strong>01 · LONG-PRESS HOPA</strong><span>Ask HOPA or Ask by voice</span></div>
-  <div class="label l2"><strong>02 · VOICE IS ALREADY ON</strong><span>The chat opens in Listening…</span></div>
-
-  <div class="panel">
-    <div class="k">WHAT CHANGED</div>
-    <h2>One press, no extra tap</h2>
-    <div class="step"><div class="n">1</div><div><strong>Long-press the app</strong><span>The launcher shows the HOPA shortcuts.</span></div></div>
-    <div class="step"><div class="n">2</div><div><strong>Choose Ask by voice</strong><span>The chat opens and the mic starts.</span></div></div>
-    <div class="step"><div class="n">3</div><div><strong>Speak</strong><span>The microphone permission is asked once.</span></div></div>
-    <div class="rule"></div>
-    <div class="note"><b>Like Grok’s Action Button.</b> Grok uses the iPhone hardware button. Android and Harmony use a launcher shortcut; the job is the same: one press, voice chat.</div>
-    <div class="also">Also: HOPA is a share target from other apps.</div>
+  <!-- HOPA NOW -->
+  <div class="row-card bottom">
+    <div class="chip" style="background:var(--clay-soft);color:var(--clay)">HOPA · ANDROID · NOW</div>
+    <div class="shot one"><img src="home-shortcut.png" alt="Android HOPA shortcut menu with Ask by voice"></div>
+    <div class="shot two"><img src="chat-listening.png" alt="HOPA chat open with the microphone listening"></div>
+    <div class="row-name">HOPA · Ask by voice</div>
+    <div class="row-role">Android · launcher shortcut</div>
+    <div class="row-body">Long-press HOPA and choose <b>Ask by voice</b>. The chat opens with the microphone already listening; the permission is asked once.</div>
+    <div class="row-tags"><span>shortcut</span><span>voice</span><span>Android</span></div>
+    <div class="row-foot">The Android/Harmony answer to a hardware button: a home-screen shortcut, plus the share target from other apps.</div>
   </div>
 </body>
 </html>

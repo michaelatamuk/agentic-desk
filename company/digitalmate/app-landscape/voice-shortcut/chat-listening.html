@@ -9,7 +9,7 @@
   body { font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif; background:var(--bg); color:var(--ink); position:relative; overflow:hidden; }
   .status { height:44px; display:flex; align-items:center; justify-content:space-between; padding:0 22px; font-size:13px; font-weight:600; }
   .status .right { display:flex; gap:8px; align-items:center; opacity:.85; }
-  .island { position:absolute; top:12px; left:50%; transform:translateX(-50%); width:86px; height:26px; border-radius:14px; background:#0b0b0b; }
+  .punch { position:absolute; top:14px; left:50%; transform:translateX(-50%); width:10px; height:10px; border-radius:50%; background:#0b0b0b; }
   .head { height:58px; display:flex; align-items:center; gap:10px; padding:0 20px; }
   .head .clock { width:28px; height:28px; display:grid; place-items:center; color:#242424; }
   .head strong { flex:1; font-size:15px; font-weight:650; }
@@ -30,7 +30,6 @@
   .composer .ph { flex:1; color:#9a938a; font-size:16px; }
   .stop { width:42px; height:42px; border-radius:50%; background:#d24a3a; display:grid; place-items:center; box-shadow:0 0 0 6px rgba(210,74,58,.12); }
   .stop i { width:13px; height:13px; border-radius:3px; background:#fff; display:block; }
-  .voice-note { position:absolute; left:0; right:0; bottom:166px; text-align:center; font-size:11px; color:#c0552a; font-weight:650; letter-spacing:.4px; }
 
   .nav { position:absolute; left:0; right:0; bottom:0; height:92px; padding:10px 46px 0; display:flex; justify-content:space-between; align-items:flex-start; border-top:1px solid var(--line); background:linear-gradient(180deg,rgba(247,245,239,.3),#f7f5ef 50%); }
   .nav div { display:flex; flex-direction:column; align-items:center; gap:5px; font-size:10px; color:#a79e93; }
@@ -41,7 +40,7 @@
 </style>
 </head>
 <body>
-  <div class="island"></div>
+  <div class="punch"></div>
   <div class="status">
     <span>18:17</span>
     <span class="right">
@@ -74,7 +73,6 @@
     <div class="chip">Morning brief?</div>
   </div>
 
-  <div class="voice-note">VOICE IS ON</div>
   <div class="composer">
     <span class="ph">Listening…</span>
     <div class="stop"><i></i></div>
