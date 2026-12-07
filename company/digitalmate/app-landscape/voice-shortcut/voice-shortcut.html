@@ -9,7 +9,7 @@
     --green:#2f7754; --green-soft:#e4f1e8;
     --blue:#233951; --blue-soft:#e3e9ef;
     --clay:#c0552a; --clay-soft:#fbe9dd;
-    --amber:#a77816; --amber-soft:#f6ecdd;
+    --violet:#55447f; --violet-soft:#efeaf8;
   }
   * { box-sizing:border-box; }
   html, body { margin:0; width:1600px; height:1000px; }
@@ -42,22 +42,26 @@
 
   .row-card { position:absolute; left:600px; width:940px; height:355px; background:var(--card); border:1px solid var(--line); border-radius:22px; box-shadow:0 8px 16px rgba(72,52,38,.06); }
   .top { top:230px; } .bottom { top:600px; }
-  .shot { position:absolute; top:50px; width:140px; height:303px; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#0d0c0b; }
+  .shot { position:absolute; top:52px; width:140px; height:295px; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#0d0c0b; }
   .shot img { width:100%; height:100%; object-fit:cover; object-position:top center; display:block; }
   .shot.one { left:22px; } .shot.two { left:172px; }
+  .shot.solo { left:24px; width:136px; height:303px; top:44px; background:#fff; }
+  .shot.solo img { object-fit:contain; }
 
-  .row-name { position:absolute; left:340px; top:26px; font-size:17px; font-weight:650; letter-spacing:-.2px; }
-  .row-role { position:absolute; left:340px; top:56px; font-size:8.6px; color:var(--muted); }
-  .row-body { position:absolute; left:340px; top:82px; width:570px; font-size:8.6px; line-height:12.5px; color:var(--text); }
-  .row-tags { position:absolute; left:340px; top:168px; display:flex; gap:6px; flex-wrap:wrap; width:570px; }
-  .row-tags span { padding:5px 8px; border:1px solid #eee4d8; border-radius:7px; background:#faf6ef; font-size:7.4px; color:var(--muted); }
-  .row-foot { position:absolute; left:340px; top:208px; width:570px; font-size:7.8px; line-height:11.5px; color:var(--muted); }
+  .row-name { position:absolute; top:56px; font-size:19px; font-weight:650; letter-spacing:-.2px; }
+  .row-role { position:absolute; top:86px; font-size:10.5px; color:var(--muted); }
+  .steps { position:absolute; top:114px; }
+  .step { display:flex; gap:11px; margin-bottom:28px; align-items:flex-start; }
+  .num { flex:0 0 20px; width:20px; height:20px; border-radius:50%; display:grid; place-items:center; font-size:10px; font-weight:700; margin-top:-1px; }
+  .step p { margin:1px 0 0; font-size:12px; line-height:16.5px; color:var(--text); }
+  .step p b { font-weight:650; color:var(--ink); }
+  .takeaway { position:absolute; bottom:18px; border-radius:12px; padding:12px 14px; font-size:10.5px; line-height:14.5px; }
 </style>
 </head>
 <body>
   <div class="kicker">DIGITALMATE · NEXT SURFACE · VOICE</div>
-  <h1>Ask by voice, one press away</h1>
-  <div class="subtitle">Grok uses the iPhone Action Button; Android and Harmony use a launcher shortcut. The job is the same: one press, voice chat.</div>
+  <h1>Ask by voice, one press from the home screen</h1>
+  <div class="subtitle">On Android, Grok Bot keeps voice inside the app: open a chat, tap the mic. HOPA now puts it on the launcher: long-press the icon and the chat opens already listening.</div>
 
   <!-- DM ON THE LEFT -->
   <div class="dm-card">
@@ -65,34 +69,47 @@
     <div class="phone"><img src="dm-target.png" alt="DigitalMate over a messaging app with the fan open"></div>
     <div class="name">DigitalMate</div>
     <div class="role">The product · one assistant for the day</div>
-    <div class="body">The same assistant, one press away. Voice chat opens without hunting for the app.</div>
-    <div class="tags"><span>voice</span><span>shortcut</span><span>one press</span></div>
+    <div class="body">The same assistant, one press away. Voice opens from the home screen, with the chat already listening.</div>
+    <div class="tags"><span>voice</span><span>launcher shortcut</span><span>one press</span></div>
   </div>
 
-  <div class="status">IMPLEMENTED IN HOPA ANDROID APP TODAY · NEXT: DIGITALMATE AFTER APPROVAL</div>
+  <div class="status">HOPA ANDROID · SHIPPED TODAY &nbsp;·&nbsp; DIGITALMATE · NEXT, AFTER APPROVAL</div>
 
-  <!-- GROK REFERENCE -->
+  <!-- GROK ON ANDROID -->
   <div class="row-card top">
-    <div class="chip" style="background:#ece7f6;color:#55447f">REFERENCE · GROK</div>
-    <div class="shot one"><img src="grok-action.png" alt="Grok Action Button set to Start Voice Chat"></div>
-    <div class="shot two"><img src="grok-calling.png" alt="Grok Bot voice call in progress"></div>
-    <div class="row-name">Grok · Action Button</div>
-    <div class="row-role">iPhone · press to talk</div>
-    <div class="row-body">Set the Action Button to <b>Start Voice Chat</b>. One press puts the Bot on the line; press again to hang up. A Live Activity stays on the Lock Screen.</div>
-    <div class="row-tags"><span>Action Button</span><span>voice chat</span><span>Live Activity</span></div>
-    <div class="row-foot">Siri and Shortcuts also expose List Bots, Send Message, Start Dictation and Start Voice Chat. If no Bot is chosen, Grok asks which.</div>
+    <div class="chip" style="background:var(--violet-soft);color:var(--violet)">REFERENCE · GROK BOT · ANDROID</div>
+    <div class="shot solo"><img src="grok-android-chat.png" alt="Grok Bot on Android, chat with the microphone in the composer"></div>
+
+    <div class="row-name" style="left:190px">Grok Bot on Android</div>
+    <div class="row-role" style="left:190px">Voice lives inside the app</div>
+    <div class="steps" style="left:190px;width:720px">
+      <div class="step"><span class="num" style="background:var(--violet-soft);color:var(--violet)">1</span><p>Open Grok Bot and choose a Bot.</p></div>
+      <div class="step"><span class="num" style="background:var(--violet-soft);color:var(--violet)">2</span><p>Tap the mic in the composer for <b>Start dictation</b>. An empty composer also shows the waveform for <b>Start voice chat</b>.</p></div>
+      <div class="step"><span class="num" style="background:var(--violet-soft);color:var(--violet)">3</span><p>In another app, use the Android share sheet and choose <b>Grok Bot</b>.</p></div>
+    </div>
+
+    <div class="takeaway" style="left:190px;width:720px;background:#f4f0fb;border:1px solid #e6dff4;color:#5b4f79">
+      No Action Button on Android. Grok's entry points are the composer mic and the system share sheet, both after the app opens.
+    </div>
   </div>
 
   <!-- HOPA NOW -->
   <div class="row-card bottom">
     <div class="chip" style="background:var(--clay-soft);color:var(--clay)">HOPA · ANDROID · NOW</div>
-    <div class="shot one"><img src="home-shortcut.png" alt="Android HOPA shortcut menu with Ask by voice"></div>
+    <div class="shot one"><img src="home-shortcut.png" alt="Android home screen long-press menu with Ask by voice"></div>
     <div class="shot two"><img src="chat-listening.png" alt="HOPA chat open with the microphone listening"></div>
-    <div class="row-name">HOPA · Ask by voice</div>
-    <div class="row-role">Android · launcher shortcut</div>
-    <div class="row-body">Long-press HOPA and choose <b>Ask by voice</b>. The chat opens with the microphone already listening; the permission is asked once.</div>
-    <div class="row-tags"><span>shortcut</span><span>voice</span><span>Android</span></div>
-    <div class="row-foot">The Android/Harmony answer to a hardware button: a home-screen shortcut, plus the share target from other apps.</div>
+
+    <div class="row-name" style="left:334px">HOPA · Ask by voice</div>
+    <div class="row-role" style="left:334px">Voice starts from the home screen</div>
+    <div class="steps" style="left:334px;width:580px">
+      <div class="step"><span class="num" style="background:var(--clay-soft);color:var(--clay)">1</span><p>Long-press the HOPA icon on the home screen.</p></div>
+      <div class="step"><span class="num" style="background:var(--clay-soft);color:var(--clay)">2</span><p>Choose <b>Ask by voice</b>.</p></div>
+      <div class="step"><span class="num" style="background:var(--clay-soft);color:var(--clay)">3</span><p>The chat opens listening. The microphone permission is asked once.</p></div>
+    </div>
+
+    <div class="takeaway" style="left:334px;width:580px;background:#fdf1e8;border:1px solid #f3ded0;color:#7a4630">
+      One press, and no app to open first. The shortcut sits beside <b>Ask HOPA</b> and the Android share target.
+    </div>
   </div>
 </body>
 </html>

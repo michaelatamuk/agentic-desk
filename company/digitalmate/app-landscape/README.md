@@ -65,8 +65,9 @@ Harmony is next. See `family/README.md`.
 
 ## Voice shortcut
 
-`voice-shortcut/voice-shortcut.png` compares Grok's Action Button (reference, top) with HOPA's
-'Ask by voice' launcher shortcut (now, bottom): long-press the app, choose Ask by voice, and the
-chat opens with the microphone already listening. The Android/Harmony answer to a hardware button.
-Not in the deck yet. See `voice-shortcut/README.md`.
+`voice-shortcut/voice-shortcut.png` compares Grok Bot on Android (reference, top) with HOPA's
+'Ask by voice' launcher shortcut (now, bottom). On Android Grok keeps voice inside the app - open a
+chat, tap the mic in the composer, or share into the app; HOPA opens the chat already listening after
+a long-press on the icon. The Android answer to a hardware button, not a copy of the iPhone Action
+Button. Not in the deck yet. See `voice-shortcut/README.md`.
 
