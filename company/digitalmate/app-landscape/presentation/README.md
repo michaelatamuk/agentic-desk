@@ -1,4 +1,4 @@
-# DigitalMate presentation deck (14 slides)
+# DigitalMate presentation deck (15 slides)
 
 Native PowerPoint, 16:9 (13.333 x 8.333 in). All titles, body text, cards, callouts, chips and tags
 are editable text; only phone screenshots, watch photos and the diagrams are images.
@@ -18,8 +18,9 @@ are editable text; only phone screenshots, watch photos and the diagrams are ima
 9. Solution: the app-operating loop
 10. **DigitalMate records every step of the loop** - the decision trail under a Run history card
 11. What each app exposes, and what we use
-12. External apps operating: strong example (right side reserved, TBD)
-13. One assistant, every surface - the sun
+12. **DigitalMate: how it does a job in another app** - six steps, the guesser and the rules, two tries
+13. External apps operating: strong example (right side reserved, TBD)
+14. One assistant, every surface - the sun
 
 The cover and the last page are deliberately light. The cover keeps a single orbit on the right,
 inside the margins, with the watch now on it. The closing page is a soft sun: DigitalMate at the
@@ -32,7 +33,7 @@ six are real surfaces, no placeholders.
 |---|---|
 | `digitalmate-presentation.pptx` | The editable deck |
 | `digitalmate-presentation.pdf` | Fixed-layout copy for sharing |
-| `previews/Slide1.PNG` ... `Slide14.PNG` | 1600x1000 previews of each slide |
+| `previews/Slide1.PNG` ... `Slide15.PNG` | 1600x1000 previews of each slide |
 
 ## Notes
 
@@ -41,15 +42,17 @@ six are real surfaces, no placeholders.
   data is real.
 - The floating-button target phone is a mock; the three device screenshots are real HOPA captures.
 - The issue and solution slides use the approved copy; the loop is an image because it is a diagram.
-- Slide 12 keeps the right side empty on purpose: it is reserved for one end-to-end scenario. Only a
-  large TBD marker sits there, so nothing is invented before the story is chosen.
+- The strong-example slide keeps its right side empty on purpose: it is reserved for one end-to-end
+  scenario. Only a large TBD marker sits there, so nothing is invented before the story is chosen.
 - Slide 2 carries the two badges that matter: **Feature parity** on DigitalMate Web and
   **On-device agent loop** on HOPA Android.
 - The voice slide is native and reuses the mocks from `../voice-shortcut/`.
 - The watch slide is native and uses the real watch photos from `../watch/` plus Meta's press images.
-- The decision-trail slide follows the loop on purpose: it shows the steps the run took while
-  operating another app, from PR #289 (the trail) and #290 (its tests). The card is a real device capture
-  (7 Dec 2026).
+- The decision-trail slide uses the real Run history capture; the steps are the loop's steps
+  (PR #289, tests in #290).
+- The "how it does a job" slide is the plain-English version of the 14:45 guarded-controller video:
+  look, guess, block, follow, check, stop; two tries, 7 taps then 4. Source of the standalone picture:
+  `../trc/`.
 - The safety and status pages were removed on review; their key points are in the surfaces slide,
   the TBD scenario and the synthesis.
 
