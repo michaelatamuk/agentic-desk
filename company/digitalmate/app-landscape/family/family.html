@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --paper:#f7f3ee; --ink:#211b17; --text:#493f38; --muted:#7a6e64;
+    --line:#e8ded4; --card:#fffdf8; --clay:#c98f74; --clay-deep:#a9684f;
+    --green:#4f7d5e; --blue:#4f6f8f; --amber:#a77816;
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; width:1600px; height:1000px; }
+  body {
+    font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:
+      radial-gradient(620px 620px at 300px 120px, rgba(243,220,201,.9), rgba(247,243,238,0) 70%),
+      radial-gradient(640px 640px at 1420px 180px, rgba(246,226,211,.85), rgba(247,243,238,0) 70%),
+      radial-gradient(700px 700px at 900px 900px, rgba(229,240,232,.8), rgba(247,243,238,0) 70%),
+      var(--paper);
+    position:relative; overflow:hidden;
+  }
+  .kicker { position:absolute; left:80px; top:52px; font-size:11px; font-weight:600; letter-spacing:2.4px; color:var(--muted); }
+  h1 { position:absolute; left:80px; top:74px; margin:0; font-size:46px; font-weight:650; letter-spacing:-0.8px; }
+  .subtitle { position:absolute; left:80px; top:142px; width:1400px; font-size:16px; line-height:23px; color:var(--muted); }
+
+  .dm-card { position:absolute; left:60px; top:196px; width:440px; height:740px; background:var(--card); border:1px solid var(--line); border-radius:24px; box-shadow:0 12px 18px rgba(72,52,38,.08); }
+  .chip { position:absolute; left:22px; top:22px; height:26px; padding:0 13px; border-radius:13px; display:inline-flex; align-items:center; font-size:10px; font-weight:600; letter-spacing:1.6px; background:#e3e9ef; color:#233951; }
+
+  .phone { position:absolute; left:105px; top:54px; width:230px; height:500px; background:#141210; border-radius:20px; padding:5px; box-shadow:0 9px 20px rgba(50,35,25,.16); }
+  .phone img { width:100%; height:100%; object-fit:cover; object-position:top center; border-radius:15px; display:block; background:#141210; }
+
+  .name { position:absolute; left:36px; top:576px; font-size:30px; font-weight:650; letter-spacing:-.3px; }
+  .role { position:absolute; left:36px; top:615px; font-size:13px; color:var(--muted); }
+  .body { position:absolute; left:36px; top:641px; width:368px; font-size:13px; line-height:20px; color:var(--text); }
+  .tags { position:absolute; left:36px; top:694px; display:flex; gap:7px; flex-wrap:wrap; width:368px; }
+  .tags span { padding:6px 9px; border:1px solid #eee4d8; border-radius:8px; background:#faf6ef; font-size:10px; color:var(--muted); }
+
+  .right-kicker { position:absolute; left:600px; top:198px; font-size:10px; font-weight:700; letter-spacing:2px; color:var(--muted); }
+
+  .family-phone { position:absolute; left:600px; top:240px; width:320px; height:596px; background:#f7efe6; border-radius:28px; padding:4px; box-shadow:0 14px 28px rgba(72,52,38,.16); }
+  .family-phone img { width:100%; height:100%; object-fit:cover; border-radius:24px; display:block; }
+
+  .callout { position:absolute; left:950px; width:590px; height:140px; background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:0 7px 14px rgba(72,52,38,.05); }
+  .c1 { top:240px; } .c2 { top:392px; } .c3 { top:544px; } .c4 { top:696px; }
+  .callout .ico { position:absolute; left:18px; top:18px; width:38px; height:38px; border-radius:11px; background:var(--soft); display:grid; place-items:center; }
+  .callout h3 { position:absolute; left:70px; top:16px; margin:0; font-size:14.5px; font-weight:650; letter-spacing:-.1px; }
+  .callout p { position:absolute; left:70px; top:40px; width:496px; margin:0; font-size:11.8px; line-height:17px; color:var(--text); }
+  .callout .eg { position:absolute; left:70px; top:96px; width:496px; font-size:10.5px; line-height:15px; color:#9a8e82; }
+
+  .extra { position:absolute; left:950px; top:850px; width:590px; font-size:10.5px; line-height:15px; color:var(--muted); }
+  .status { position:absolute; left:0; right:0; top:950px; text-align:center; font-size:11px; font-weight:700; letter-spacing:1.2px; color:#9a8e82; }
+</style>
+</head>
+<body>
+  <div class="kicker">DIGITALMATE · NEXT SURFACE · FAMILY</div>
+  <h1>DigitalMate for the family</h1>
+  <div class="subtitle">One shared board for the whole family: the day, shopping, handoffs and the small decisions.</div>
+
+  <!-- PRODUCT -->
+  <div class="dm-card">
+    <div class="chip">PRODUCT · HARMONY</div>
+    <div class="phone"><img src="dm-home.png" alt="DigitalMate Home with BeeBou"></div>
+
+    <div class="name">DigitalMate</div>
+    <div class="role">HarmonyOS · the product</div>
+    <div class="body">The same assistant, now with a shared family board for the people at home.</div>
+    <div class="tags"><span>family board</span><span>shared lists</span><span>handoffs</span></div>
+  </div>
+
+  <!-- THE FAMILY TAB -->
+  <div class="right-kicker">DIGITALMATE WEB · FAMILY TAB · HOMEMIND</div>
+  <div class="family-phone"><img src="family-screen.png" alt="DigitalMate Web Family tab with the Homemind board"></div>
+
+  <div class="callout c1">
+    <div class="ico" style="--soft:#f6ede3">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c98f74" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3.5v3M16 3.5v3"/><path d="M8 14h3M8 17h6"/></svg>
+    </div>
+    <h3>One board, each person’s day</h3>
+    <p>Every member sees their own view of the same family board — tasks, pickups and the day ahead.</p>
+    <div class="eg">Mom sees her day; Maya sees hers.</div>
+  </div>
+
+  <div class="callout c2">
+    <div class="ico" style="--soft:#e7f2ec">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f7d5e" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/><path d="m16 15 2 2 3-3"/></svg>
+    </div>
+    <h3>“Who’s taking this?”</h3>
+    <p>Assign a task, confirm it, and escalate when no one answers — live on the other person’s phone.</p>
+    <div class="eg">Mom assigns pickup; Dad gets it live; no answer escalates.</div>
+  </div>
+
+  <div class="callout c3">
+    <div class="ico" style="--soft:#f6ecdd">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a77816" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/></svg>
+    </div>
+    <h3>Shared lists, parents only</h3>
+    <p>One shopping list per store; anyone adds, one person shops. Some items stay between parents.</p>
+    <div class="eg">A birthday gift stays hidden from Maya.</div>
+  </div>
+
+  <div class="callout c4">
+    <div class="ico" style="--soft:#e6eef6">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f6f8f" stroke-width="1.8" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/><path d="M12 8v4l3 2"/></svg>
+    </div>
+    <h3>A day that changes</h3>
+    <p>One message — “Noa is sick” — replans the day. Real actions wait for a parent’s tap.</p>
+    <div class="eg">Noa is sick; the day is replanned.</div>
+  </div>
+
+  <div class="extra">Also: school-group sign-ups are read and claimed within parent-set limits.</div>
+  <div class="status">IN DIGITALMATE WEB TODAY · NEXT: DIGITALMATE HARMONY</div>
+</body>
+</html>

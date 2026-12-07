@@ -55,3 +55,10 @@ on the left (faded app, BeeBou and the fan), and the real HOPA implementation on
 fan, the Guide me card and the result card. Implemented in the HOPA Android app today;
 DigitalMate next after approval. See `floating-button/README.md`.
 
+
+## Family
+
+`family/family.png` is the Family tab / Homemind board: DigitalMate HarmonyOS on the left,
+the real DigitalMate Web Family tab on the right. It is in DigitalMate Web today; DigitalMate
+Harmony is next. See `family/README.md`.
+
