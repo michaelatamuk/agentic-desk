@@ -53,7 +53,7 @@ six are real surfaces, no placeholders.
 - Slides 3, 6 and 7 use the same reading: the competitor card is grey and dashed (a reference), the
   HOPA card carries the clay edge and the only arrow into DigitalMate (the work). All copy is the same
   as before.
-- Slide 2 carries the two badges that matter: **Feature parity** on DigitalMate Web and
+- Slide 2 carries the two badges that matter: **Feature parity** on DigitalMate Android and
   **On-device agent loop** on HOPA Android.
 - The voice slide is native and reuses the mocks from `../voice-shortcut/`.
 - The watch slide is native and uses the real watch photos from `../watch/` plus Meta's press images.
