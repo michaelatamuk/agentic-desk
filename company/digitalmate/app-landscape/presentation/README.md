@@ -56,7 +56,8 @@ six are real surfaces, no placeholders.
   This is link sharing, not live multiplayer.
 - Slides 4 and 5 are the Try On and Listing concept boards as full-slide images. They follow page 3's
   card system. The competitor stills are from Meta/Muse's official Try On and Marketplace announcement
-  films; the HOPA screens are labelled placeholders until real captures are supplied.
+  films. Try On stage 1 uses real HOPA captures; the stage-2 mocks and the Listing screens remain
+  labelled placeholders.
 - Slide 16 is the final approved design placed as a single 1600x1000 image, exactly as drawn:
   one main box, the stop-conditions inset, the DM rail and the `why it stops` connector.
   Its text is intentionally not editable.
