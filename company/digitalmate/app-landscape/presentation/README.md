@@ -18,7 +18,7 @@ are editable text; only phone screenshots, watch photos and the diagrams are ima
 9. Solution: the app-operating loop
 10. What each app exposes, and what we use
 11. **DigitalMate records every step of the loop** - the decision trail under a Run history card
-12. **TRC Anchor Based Model (Graph)** - right side left as TBD
+12. **TRC Anchor Based Model (Graph)** - offline graph, six steps, anchors as tools (imported from `source/slide-13-anchor.pptx`)
 13. **TRC Tree-Based Model (Reranker)** - six steps, the guesser and the rules, two tries
 14. One assistant, every surface - the sun
 
@@ -42,8 +42,8 @@ six are real surfaces, no placeholders.
   data is real.
 - The floating-button target phone is a mock; the three device screenshots are real HOPA captures.
 - The issue and solution slides use the approved copy; the loop is an image because it is a diagram.
-- The anchor-model slide keeps its right side empty on purpose: only a large TBD sits there, so
-  nothing is invented before the graph story is chosen.
+- Slide 13 is imported shape-for-shape from `source/slide-13-anchor.pptx` by `import_slide()` in the
+  build script, so it stays editable and matches the provided page.
 - Slides 3, 6 and 7 use the same reading: the competitor card is grey and dashed (a reference), the
   HOPA card carries the clay edge and the only arrow into DigitalMate (the work). All copy is the same
   as before.
