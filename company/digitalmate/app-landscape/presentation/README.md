@@ -18,8 +18,8 @@ are editable text; only phone screenshots, watch photos and the diagrams are ima
 9. Solution: the app-operating loop
 10. What each app exposes, and what we use
 11. **DigitalMate records every step of the loop** - the decision trail under a Run history card
-12. **TRC Anchor Based Model (Graph)** - offline graph, six steps, anchors as tools (imported from `source/slide-13-anchor.pptx`)
-13. **TRC Tree-Based Model (Reranker)** - six steps, the guesser and the rules, two tries
+12. **TRC Anchor Based Model (Graph)** - offline graph, six steps, anchors as tools; native, with the small DM rail
+13. **TRC Tree-Based Model (Reranker)** - six steps, the guesser and the rules; two tries as a stop-conditions inset
 14. One assistant, every surface - the sun
 
 The cover and the last page are deliberately light. The cover keeps a single orbit on the right,
@@ -42,8 +42,11 @@ six are real surfaces, no placeholders.
   data is real.
 - The floating-button target phone is a mock; the three device screenshots are real HOPA captures.
 - The issue and solution slides use the approved copy; the loop is an image because it is a diagram.
-- Slide 13 is imported shape-for-shape from `source/slide-13-anchor.pptx` by `import_slide()` in the
-  build script, so it stays editable and matches the provided page.
+- Slides 13 and 14 are native: the graph, screen cards, scorer bars, loop, dots and connectors are
+  shapes and editable text; only the dot-grid fill and the DM phone screenshot are images.
+- Page 13: the graph is the offline half; the anchor-as-tool loop is the half that ships, so the
+  DM rail is connected to Part 2 with an elbow arrow. Page 14: the reranker is the half that ships,
+  so the arrow comes from Part 1; the two tries sit below as a stop-conditions inset.
 - Slides 3, 6 and 7 use the same reading: the competitor card is grey and dashed (a reference), the
   HOPA card carries the clay edge and the only arrow into DigitalMate (the work). All copy is the same
   as before.
@@ -54,8 +57,8 @@ six are real surfaces, no placeholders.
 - The decision-trail slide uses the real Run history capture; the steps are the loop's steps
   (PR #289, tests in #290).
 - The tree-model slide (Reranker) is the plain-English version of the 14:45 guarded-controller
-  video: look, guess, block, follow, check, stop; two tries, 7 taps then 4. Source of the standalone
-  picture: `../trc/`.
+  video: look, guess, block, follow, check, stop; two tries, 7 taps then 4. The stop-conditions
+  inset is connected to the Stop step.
 - The safety and status pages were removed on review; their key points are in the surfaces slide,
   the TBD scenario and the synthesis.
 

@@ -91,8 +91,7 @@ only pins it with tests. Now slide 11 in the deck. See `decision-trail/README.md
 
 ## How it does a job in another app
 
-`trc/trc.png` shows, in plain words, what the assistant does at every tap when it works inside
+Slide 14 of the deck shows, in plain words, what the assistant does at every tap when it works inside
 another app: look, guess, block, follow, check, stop. The AI guesses the next tap; fixed rules block
 dangerous taps, keep it on the path, check the job with two sources and stop it. Two real tries on
 "turn Wi-Fi off": 7 taps that would not stop, then 4 after Stop became the first choice.
-Now slide 14 in the deck. See `trc/README.md`.
