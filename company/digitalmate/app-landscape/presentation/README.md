@@ -55,7 +55,7 @@ six are real surfaces, no placeholders.
   as before.
 - Slide 2 carries the two badges that matter: **Feature parity** on DigitalMate Android and
   **On-device agent loop** on HOPA Android.
-- The voice slide is native: the HOPA and Grok mocks come from `../voice-shortcut/`; the DM card is a clean crop of the floating-button mock (the same chat, the bee button kept, the black fan removed).
+- The voice slide is native: the HOPA and Grok mocks come from `../voice-shortcut/`; the DM card uses the same floating-button mock as the floating-button page, so the two DM cards are identical.
 - The watch slide is native and uses the real watch photos from `../watch/` plus Meta's press images.
 - The decision-trail slide uses the real Run history capture; the steps are the loop's steps
   (PR #289, tests in #290).
