@@ -44,6 +44,9 @@ six are real surfaces, no placeholders.
 - The issue and solution slides use the approved copy; the loop is an image because it is a diagram.
 - The anchor-model slide keeps its right side empty on purpose: only a large TBD sits there, so
   nothing is invented before the graph story is chosen.
+- Slides 3, 6 and 7 use the same reading: the competitor card is grey and dashed (a reference), the
+  HOPA card carries the clay edge and the only arrow into DigitalMate (the work). All copy is the same
+  as before.
 - Slide 2 carries the two badges that matter: **Feature parity** on DigitalMate Web and
   **On-device agent loop** on HOPA Android.
 - The voice slide is native and reuses the mocks from `../voice-shortcut/`.
