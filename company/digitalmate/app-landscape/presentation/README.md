@@ -1,7 +1,8 @@
 # DigitalMate presentation deck (15 slides)
 
 Native PowerPoint, 16:9 (13.333 x 8.333 in). All titles, body text, cards, callouts, chips and tags
-are editable text; only phone screenshots, watch photos and the diagrams are images.
+are editable text; only phone screenshots, watch photos and the diagrams are images. **Slide 14 is
+the exception: it is the approved design as one full-slide image, so none of its text is editable.**
 
 ## Order
 
@@ -19,7 +20,7 @@ are editable text; only phone screenshots, watch photos and the diagrams are ima
 10. What each app exposes, and what we use
 11. **DigitalMate records every step of the loop** - the decision trail under a Run history card
 12. **TRC Anchor Based Model (Graph)** - offline graph, six steps, anchors as tools; native, with the small DM rail
-13. **TRC Tree-Based Model (Reranker)** - six steps, the guesser and the rules; two tries as a stop-conditions inset
+13. **TRC Tree-Based Model (Reranker)** - the exact approved design, as one full-slide image
 14. One assistant, every surface - the sun
 
 The cover and the last page are deliberately light. The cover keeps a single orbit on the right,
@@ -42,11 +43,13 @@ six are real surfaces, no placeholders.
   data is real.
 - The floating-button target phone is a mock; the three device screenshots are real HOPA captures.
 - The issue and solution slides use the approved copy; the loop is an image because it is a diagram.
-- Slides 13 and 14 are native: the graph, screen cards, scorer bars, loop, dots and connectors are
-  shapes and editable text; only the dot-grid fill and the DM phone screenshot are images.
-- Page 13: the graph is the offline half; the anchor-as-tool loop is the half that ships, so the
-  DM rail is connected to Part 2 with an elbow arrow. Page 14: the reranker is the half that ships,
-  so the arrow comes from Part 1; the two tries sit below as a stop-conditions inset.
+- Slide 13 is native: the graph, screen cards, loop, dots and connectors are shapes and editable
+  text; only the dot-grid fill and the DM phone screenshot are images.
+- Slide 14 is the final approved design placed as a single 1600x1000 image, exactly as drawn:
+  one main box, the stop-conditions inset, the DM rail and the `why it stops` connector.
+  Its text is intentionally not editable.
+- Page 13: the anchor-as-tool loop is the half that ships, so the DM rail is connected to Part 2
+  with an elbow arrow. Page 14: the reranker is the half that ships, so the arrow comes from Part 1.
 - Slides 3, 6 and 7 use the same reading: the competitor card is grey and dashed (a reference), the
   HOPA card carries the clay edge and the only arrow into DigitalMate (the work). All copy is the same
   as before.
