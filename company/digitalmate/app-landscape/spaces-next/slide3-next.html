@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --paper:#f7f3ee; --ink:#211b17; --text:#493f38; --muted:#7a6e64;
+    --line:#e8ded4; --card:#fffdf8; --clay:#c0552a; --clay-soft:#fbe9dd;
+    --blue:#233951; --blue-soft:#f2f7fb; --blue-line:#c9d8e6;
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; width:1600px; height:1000px; overflow:hidden; background:var(--paper); }
+  body { font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif; color:var(--ink); position:relative; }
+  .base { position:absolute; inset:0; width:1600px; height:1000px; }
+  .base img { width:1600px; height:1000px; display:block; }
+
+  /* hide the old HOPA card before drawing the new pair */
+  .cover { position:absolute; left:758px; top:522px; width:784px; height:416px; background:var(--paper); }
+
+  .card { position:absolute; background:var(--card); border:1px solid var(--line); border-radius:18px; }
+  .card.hopa { left:760px; top:524px; width:480px; height:412px; }
+  .card.hopa:before { content:""; position:absolute; left:0; top:10px; width:4px; height:392px; background:var(--clay); border-radius:2px; }
+  .card.next { left:1260px; top:524px; width:280px; height:412px; background:var(--blue-soft); border-color:var(--blue-line); }
+  .card.next:before { content:""; position:absolute; left:0; top:10px; width:4px; height:392px; background:var(--blue); border-radius:2px; }
+
+  .chip { position:absolute; height:22px; border-radius:11px; padding:0 10px; display:inline-flex; align-items:center; color:#fff; font-size:12px; font-weight:700; letter-spacing:.5px; white-space:nowrap; }
+  .chip.clay { background:var(--clay); }
+  .chip.blue { background:var(--blue); }
+
+  .stage-num { position:absolute; top:8px; right:14px; font-size:38px; font-weight:700; letter-spacing:-1px; color:#ede2d5; }
+  .card.next .stage-num { color:#d7e3ef; }
+
+  .phone { position:absolute; top:98px; width:100px; height:215px; background:#141210; border-radius:12px; padding:3px; }
+  .phone img { width:100%; height:100%; object-fit:cover; object-position:top center; border-radius:10px; display:block; }
+  .p1 { left:26px; } .p2 { left:138px; }
+
+  .h-title { position:absolute; left:258px; top:98px; font-size:26px; line-height:30px; font-weight:700; letter-spacing:-.2px; }
+  .h-sub { position:absolute; left:258px; top:134px; width:200px; font-size:14px; color:var(--muted); }
+  .h-body { position:absolute; left:258px; top:158px; width:200px; font-size:13.5px; line-height:18.5px; color:var(--text); }
+  .tags { position:absolute; left:258px; top:284px; display:flex; gap:6px; flex-wrap:wrap; width:200px; }
+  .tags span { padding:4px 8px; border:1px solid #e0d0bd; border-radius:7px; background:#f1e7da; font-size:12px; color:var(--text); white-space:nowrap; }
+
+  .h-rule { position:absolute; left:26px; top:316px; width:432px; height:1px; background:#eee2d5; }
+  .h-stage { position:absolute; left:26px; top:54px; width:432px; font-size:10.5px; font-weight:700; letter-spacing:1.3px; color:var(--muted); white-space:nowrap; }
+  .h-note { position:absolute; left:26px; top:346px; width:432px; font-size:12px; color:var(--muted); }
+
+  /* next-stage visual */
+  .server { position:absolute; left:22px; top:112px; width:92px; height:86px; background:var(--blue); border-radius:10px; }
+  .slot { position:absolute; left:8px; width:76px; height:12px; background:#3b5570; border-radius:3px; }
+  .s1 { top:10px; } .s2 { top:31px; } .s3 { top:52px; }
+  .led { position:absolute; right:7px; width:4px; height:4px; border-radius:50%; background:#7bd3a3; }
+  .l1 { top:14px; } .l2 { top:35px; } .l3 { top:56px; }
+  .v-label { position:absolute; top:206px; font-size:10px; font-weight:700; letter-spacing:1.2px; color:var(--muted); }
+  .lbl-server { left:22px; width:92px; text-align:center; }
+  .lbl-link { left:138px; width:120px; text-align:center; }
+
+  .browser { position:absolute; left:138px; top:100px; width:120px; height:96px; background:#fff; border:1px solid var(--blue-line); border-radius:8px; overflow:hidden; box-shadow:0 3px 8px rgba(35,57,81,.08); }
+  .browser .bar { height:16px; background:#e3e9ef; display:flex; align-items:center; gap:3px; padding-left:6px; }
+  .browser .dot { width:4px; height:4px; border-radius:50%; background:#b9c6d2; }
+  .browser .url { position:absolute; left:8px; top:20px; width:104px; height:12px; background:#eef4fb; border-radius:3px; font-size:8px; line-height:12px; color:var(--blue); padding-left:4px; }
+  .browser .shot { position:absolute; left:8px; top:36px; width:104px; height:52px; overflow:hidden; border-radius:3px; background:#f1e7da; }
+  .browser .shot img { width:100%; display:block; }
+
+  .n-title { position:absolute; left:22px; top:58px; width:236px; font-size:22px; line-height:26px; font-weight:700; letter-spacing:-.2px; }
+  .n-stage { position:absolute; left:22px; top:54px; width:236px; font-size:10.5px; font-weight:700; letter-spacing:1.3px; color:var(--muted); white-space:nowrap; }
+  .n-body { position:absolute; left:22px; top:224px; width:236px; font-size:13px; line-height:17.5px; color:var(--text); }
+  .n-note { position:absolute; left:22px; top:368px; width:236px; font-size:11.5px; font-weight:700; color:var(--blue); letter-spacing:.2px; }
+
+  .arrow-label { position:absolute; top:616px; font-size:10px; font-weight:700; letter-spacing:1px; color:var(--muted); }
+  .al-up { left:1240px; width:38px; text-align:center; }
+  .al-link { left:1372px; width:24px; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="base"><img src="base.png" alt=""></div>
+  <div class="cover"></div>
+
+  <!-- current: local on the phone -->
+  <div class="card hopa">
+    <div class="stage-num">01</div>
+    <div class="chip clay" style="left:22px; top:22px;">EXTENDS DIGITALMATE SPACE</div>
+    <div class="phone p1"><img src="hopa-list.png" alt=""></div>
+    <div class="phone p2"><img src="hopa-app.png" alt=""></div>
+    <div class="h-title">HOPA Spaces</div>
+    <div class="h-body">User-made local games and tools, generated and stored on the phone — the sandbox that extends DigitalMate Space beyond trackers, into games.</div>
+    <div class="tags"><span>games</span><span>tools</span><span>local</span></div>
+    <div class="h-stage">STAGE 1 · LOCAL ON THE PHONE</div>
+  </div>
+
+  <!-- next: server -->
+  <div class="card next">
+    <div class="stage-num">02</div>
+    <div class="chip blue" style="left:22px; top:22px;">NEXT STAGE</div>
+
+    <div class="server">
+      <div class="slot s1"></div><div class="slot s2"></div><div class="slot s3"></div>
+      <div class="led l1"></div><div class="led l2"></div><div class="led l3"></div>
+    </div>
+    <div class="v-label lbl-server">SERVER</div>
+
+    <div class="browser">
+      <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+      <div class="url">space.link</div>
+      <div class="shot"><img src="space-app.png" alt=""></div>
+    </div>
+    <div class="v-label lbl-link">LINK</div>
+
+    <div class="n-stage">STAGE 2 · SHARED GAMES &amp; TOOLS</div>
+    <div class="n-body">A Space becomes a link. Send it; it opens on any phone or browser — no HOPA account. It is stored on the server as a snapshot, and you can revoke or expire the link.</div>
+    <div class="n-note">SHARE IT WITH FRIENDS</div>
+  </div>
+
+  <!-- upload / link arrows -->
+  <svg style="position:absolute; left:0; top:0; width:1600px; height:1000px; pointer-events:none;" viewBox="0 0 1600 1000" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="ar-clay" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c0552a"/></marker>
+      <marker id="ar-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#233951"/></marker>
+    </defs>
+    <path d="M1382 672L1390 678L1382 684" fill="none" stroke="#233951" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</body>
+</html>
