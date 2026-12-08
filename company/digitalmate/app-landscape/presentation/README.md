@@ -48,7 +48,7 @@ six are real surfaces, no placeholders.
 - Slide 3 is the approved Spaces layout as a single 1600x1000 image: HOPA Spaces local on the phone
   (stage 1) and the next stage, a shared link (stage 2). The next stage follows the HOPA Spaces
   plan, Slice 3 - share links: a snapshot on the server, opened by link, no HOPA account, revoke/expire.
-  This is link sharing, not live multiplayer. Source: `../spaces-next/`.
+  This is link sharing, not live multiplayer.
 - Slide 14 is the final approved design placed as a single 1600x1000 image, exactly as drawn:
   one main box, the stop-conditions inset, the DM rail and the `why it stops` connector.
   Its text is intentionally not editable.
