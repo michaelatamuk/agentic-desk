@@ -18,9 +18,9 @@ of the previous HOPA Architecture deck (page 12).
 5. Issue #384: operate local apps
 6. **Solution: four ways to operate an app** - API, app function, System Intent / deep link, on-device GUI automation: the four ways in, most reliable first
 7. **The full Agentic Loop for operating apps** - which app, who decides, what to run, how to run
-8. **TRC Anchor Based Model (Graph)** - offline graph, six steps, anchors as tools; native, with the
+8. **Rule-Based Decision Graph (DA)** - offline graph, six steps, anchors as tools; native, with the
    small DM rail and the embedded 1:03 HOPA demo video
-9. **TRC Tree-Based Model (Reranker)** - the exact approved design, as one full-slide image
+9. **Local Decision Model** - the approved reranker design as a full-slide image; the title is overlaid as editable text
 10. **Logging Every Step** - the Run history capture in the product phone, with what each entry keeps
 11. **Plan Mode, one approval** - a rail push, one sentence, four tasks and one approval; the plan runs on a virtual screen
 12. **Escalation - only when it must** - the decision ladder in action: 11 steps, 10 decided on the phone, one cloud call, one approval
