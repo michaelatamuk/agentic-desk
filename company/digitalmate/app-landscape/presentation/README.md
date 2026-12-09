@@ -1,10 +1,11 @@
 # DigitalMate presentation deck (22 slides)
 
 Native PowerPoint, 16:9 (13.333 x 8.333 in). All titles, body text, cards, callouts, chips and tags
-are editable text; only phone screenshots, watch photos and the diagrams are images, plus one
-embedded MP4 on slide 8. **Slides 9, 15, 16 and 17 are the exceptions: they are full-slide images, so
-their text is not editable.** Slides 9 and 15 are approved designs; slides 16 and 17 are the Try On
-and Listing concept boards.
+are editable text; only phone screenshots, watch photos and the diagrams are images, plus the
+previous-deck recap on slide 3 and one embedded MP4 on slide 8. **Slides 3, 9, 15, 16 and 17 are
+image-based, so their text is not editable.** Slides 9 and 15 are approved designs; slides 16 and 17
+are the Try On and Listing concept boards; slide 3 is the framed recap of the previous HOPA
+Architecture deck (page 12).
 
 ## Structure
 
@@ -14,7 +15,7 @@ and Listing concept boards.
 2. DigitalMate and 2 supporting apps
 
 **1 · App operation (3-10)**
-3. **Last time** - TBD placeholder; recap of where the app-operating work stood at the previous review.
+3. **Last time** - HOPA Architecture v3.0, page 12, as a framed recap image with a fade transition.
 4. Issue #384: operate local apps
 5. Solution: the app-operating loop
 6. What each app exposes, and what we use
@@ -64,6 +65,10 @@ six are real surfaces, no placeholders.
   data is real.
 - The floating-button target phone is a mock; the three device screenshots are real HOPA captures.
 - The issue and solution slides use the approved copy; the loop is an image because it is a diagram.
+- Slide 3 is the previous HOPA Architecture deck, page 12 ("Decide and act: the ladder picks the
+  move, the gate decides who acts"), placed as-is on a 1520x855 frame with a clay spine, a paper
+  shadow and a 1.25 s fade transition. The source page number 12 is kept. Source:
+  `HOPA_Architecture - 26_11_2026 - ver 3.0.pptx`, page 12.
 - Slide 8 is native: the graph, screen cards, loop, dots and connectors are shapes and editable
   text; only the dot-grid fill and the DM phone screenshot are images. It also carries the 1:03
   HOPA demo video at the right, embedded (not linked): 7.0 MB, poster frame, click-to-play. The deck
@@ -97,13 +102,14 @@ six are real surfaces, no placeholders.
 - The tree-model slide (Reranker) is the plain-English version of the 14:45 guarded-controller
   video: look, guess, block, follow, check, stop; two tries, 7 taps then 4. The stop-conditions
   inset is connected to the Stop step.
-- Slides 3, 10 and 14 are native TBD placeholders (dashed card, large TBD). Replace them with the
-  final content; they were added for the three-part structure and are not in the builder script.
+- Slides 10 and 14 are native TBD placeholders (dashed card, large TBD). Replace them with the final
+  content; they were added for the three-part structure and are not in the builder script. Slide 3 is
+  the recap image, not a placeholder.
 - The safety and status pages were removed on review; their key points are in the surfaces slide,
   the TBD scenario and the synthesis.
 
 ## Rebuild
 
-The base layout is `build_deck.py` in the working temp folder; the TBD pages (3, 10, 14), slides 12-13
-and the slide 8 video were added outside that script by slide import. The deck was exported to PNG/PDF
-with PowerPoint for visual checks.
+The base layout is `build_deck.py` in the working temp folder; the TBD pages (10, 14), the slide 3
+recap image, slides 12-13 and the slide 8 video were added outside that script. The deck was exported
+to PNG/PDF with PowerPoint for visual checks.
