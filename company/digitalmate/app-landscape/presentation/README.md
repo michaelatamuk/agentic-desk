@@ -27,7 +27,7 @@ Architecture deck (page 12).
 12. **HOPA escalates only when it must** - the decision ladder in action: 11 steps, 10 decided on the phone, one cloud call, one approval
 
 **2 · New features (13-16)**
-13. **New Features that keep you in the assistant** - section entrance: DigitalMate at the centre, the family board, the daily game and Learn This around it
+13. **New Features that keep you in the assistant** - section entrance: a light three-band index of the family board, the daily game and Learn This
 14. DigitalMate for the family
 15. **Game of the day** - a 24 game everyone plays once a day; one puzzle, one shared tally
 16. **Learn this** - any article becomes a lesson with three depths, quoted key points and a quiz
@@ -131,9 +131,10 @@ placeholders.
   approval, 0 per-step prompts). Source copy: `plan.pptx`; no TBD placeholder remains.
 - Slide 12 is the supplied `HOPA-decision-ladder-in-DigitalMate-style.pptx` page, placed as drawn: one
   dark map card (the ladder is a transparent PNG, already at 1600x1000) and four editable stat blocks.
-- Slide 13 is the section entrance for the new features, built like slide 3: DigitalMate at the centre
-  with the same rings and bee, and three tinted feature cards (Family board, Game of the day, Learn
-  this) on the orbit. No footer, like slide 3.
+- Slide 13 is the section entrance for the new features: a light, typographic index of three
+  hairline-separated bands, each with a pale numeral, a thin accent bar, the feature name, one line
+  and a tinted promise chip (one board, four views / one puzzle, once a day / one article, three
+  depths). A small bee and one closing line sign the page; no footer.
 - The safety and status pages were removed on review; their key points are in the surfaces slide,
   the Plan Mode page and the synthesis.
 
