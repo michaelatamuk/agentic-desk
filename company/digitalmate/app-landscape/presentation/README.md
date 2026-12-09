@@ -2,10 +2,9 @@
 
 Native PowerPoint, 16:9 (13.333 x 8.333 in). All titles, body text, cards, callouts, chips and tags
 are editable text; only phone screenshots, watch photos and the diagrams are images, plus the
-previous-deck recap on slide 4 and embedded MP4s on slides 9 and 22. **Slides 4, 10, 18, 19 and 20 are
-image-based, so their text is not editable.** Slides 10 and 18 are approved designs; slides 19 and 20
-are the Try On and Listing concept boards; slide 4 is the framed recap of the previous HOPA
-Architecture deck (page 12).
+previous-deck recap on slide 4 and embedded MP4s on slides 9 and 22. **Slides 4 and 10 are image-based,
+so their text is not editable.** Slide 10 is the approved reranker design; slide 4 is the framed recap
+of the previous HOPA Architecture deck (page 12).
 
 ## Structure
 
@@ -86,14 +85,14 @@ placeholders.
 - Slide 22 is the voice page: it carries the 0:20 floating-open HOPA video at the right, embedded (not
   linked), with a poster and click-to-play. The video is untouched; inside the Grok and HOPA cards the
   step text is re-set to 8 pt with re-spaced step rows so nothing overlaps. No copy changed.
-- Slide 18 is the approved Spaces layout as a single 1600x1000 image: HOPA Spaces local on the phone
-  (stage 1) and the next stage, a shared link (stage 2). The next stage follows the HOPA Spaces
-  plan, Slice 3 - share links: a snapshot on the server, opened by link, no HOPA account, revoke/expire.
-  This is link sharing, not live multiplayer.
-- Slides 19 and 20 are the Try On and Listing concept boards as full-slide images. They follow the
-  Spaces page's card system. The competitor stills are from Meta/Muse's official Try On and Marketplace
-  announcement films. Try On and Listing stage 1 use real HOPA captures; the stage-2 mocks remain
-  labelled placeholders.
+- Slides 18-20 are native rebuilds of the original concept boards (Spaces, Try On, Listing). Cards,
+  headings, copy, chips, captions and the NOW/NEXT box are editable text and shapes; the phone
+  captures, competitor stills and the stage-2 mini-UIs are cropped from the original 1600x1000
+  artwork, so they keep the same pixels. They keep the approved card system and the stage 1/stage 2
+  reading. Slide 18 follows the HOPA Spaces plan, Slice 3 - share links: a snapshot on the server,
+  opened by link, no HOPA account, revoke/expire (link sharing, not live multiplayer). The competitor
+  stills on 19 and 20 are from Meta/Muse's official Try On and Marketplace announcement films; the
+  stage-2 mocks remain labelled placeholders.
 - Slides 15 and 16 are native and were imported from
   `DigitalMate-enhancements-with-game-and-learn.pptx`: the 24 game (15) and Learn This (16). Their
   plaques are normalised to **DIGITALMATE ANDROID** / **DIGITALMATE**; slide 15's product chip is
