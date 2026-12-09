@@ -81,7 +81,8 @@ placeholders.
 - Slide 7 keeps the manual layout: the step-by-step flow on the left is native (ovals, diamond,
   branch labels, end nodes, loop-back arrows, User Asks pill and divider). The turn wheel on the right
   is the original vector artwork from `hopa/docs/media/digitalmate-turn-loop.svg`, rendered at 2x with
-  a transparent background and placed at 650,330 (780x627), so it matches the source design exactly.
+  a transparent background and placed at 650,330 (780x627), with the deck's labels: Decision Ladder,
+  Rule-based Decision Graph (DA), Local Decision Model, Local small multi-modal model.
 - Slide 8 is native: the graph, screen cards, loop, dots and connectors are shapes and editable
   text; only the dot-grid fill and the DM phone screenshot are images. It also carries the 1:03
   HOPA demo video at the right, embedded (not linked): 7.0 MB, poster frame, click-to-play. The deck
