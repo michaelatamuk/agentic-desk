@@ -2,7 +2,7 @@
 
 Native PowerPoint, 16:9 (13.333 x 8.333 in). All titles, body text, cards, callouts, chips and tags
 are editable text; only phone screenshots, watch photos and the diagrams are images, plus the
-previous-deck recap on slide 4 and one embedded MP4 on slide 9. **Slides 4, 10, 16, 17 and 18 are
+previous-deck recap on slide 4 and embedded MP4s on slides 9 and 20. **Slides 4, 10, 16, 17 and 18 are
 image-based, so their text is not editable.** Slides 10 and 16 are approved designs; slides 17 and 18
 are the Try On and Listing concept boards; slide 4 is the framed recap of the previous HOPA
 Architecture deck (page 12).
@@ -78,7 +78,10 @@ placeholders.
 - Slide 9 is native: the graph, screen cards, loop, dots and connectors are shapes and editable
   text; only the dot-grid fill and the DM phone screenshot are images. It also carries the 1:03
   HOPA demo video at the right, embedded (not linked): 7.0 MB, poster frame, click-to-play. The deck
-  is ~15 MB. PDF and previews show the poster only; playback needs PowerPoint.
+  is ~20 MB. PDF and previews show the poster only; playback needs PowerPoint.
+- Slide 20 is the floating page (the 19th content page): it carries the 0:20 floating-open HOPA video
+  on the right, embedded (not linked), with a poster and click-to-play. The three phone visuals were
+  scaled slightly to make room; no copy changed.
 - Slide 16 is the approved Spaces layout as a single 1600x1000 image: HOPA Spaces local on the phone
   (stage 1) and the next stage, a shared link (stage 2). The next stage follows the HOPA Spaces
   plan, Slice 3 - share links: a snapshot on the server, opened by link, no HOPA account, revoke/expire.
