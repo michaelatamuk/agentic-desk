@@ -18,7 +18,7 @@ Architecture deck (page 12).
 4. **Recap · the decision ladder** - the previous HOPA Architecture page 12, cropped to the Decision Ladder and Action Policy Gate boxes, in the standard content area; fade transition.
 5. Issue #384: operate local apps
 6. **Four ways into an app** - API, app function, OS (HarmonyOS/Android) intent/deep link, on-device GUI automation: the four ways in, most reliable first
-7. **Recording Every Step** - the decision trail under a Run history card
+7. **Recording Every Step** - the Run history capture in the product phone, with what each entry keeps
 8. **Agentic Loop** - which app, who decides, what to run, how to run
 9. **TRC Anchor Based Model (Graph)** - offline graph, six steps, anchors as tools; native, with the
    small DM rail and the embedded 1:03 HOPA demo video
@@ -113,7 +113,9 @@ placeholders.
   **On-device agent loop** on HOPA Android.
 - The voice slide is native: the two HOPA screens are real captures (`voice-open.png`, `voice-guide.png`, from the 15:44 run); the Grok mocks come from `../voice-shortcut/`; the DM card uses the same floating-button mock as the floating-button page, so the two DM cards are identical.
 - The watch slide is native and uses the real watch photos from `../watch/` plus Meta's press images.
-- The decision-trail slide uses the real Run history capture; the steps are the loop's steps
+- The decision-trail slide uses the real Run history capture, now inside the product phone; the right
+  card lists what each entry keeps as full-width rows (step/point/who, chosen step, why, passed over),
+  then where it lives, the point chips and the on-device note. The steps are the loop's steps
   (PR #289, tests in #290).
 - The tree-model slide (Reranker) is the plain-English version of the 14:45 guarded-controller
   video: look, guess, block, follow, check, stop; two tries, 7 taps then 4. The stop-conditions
