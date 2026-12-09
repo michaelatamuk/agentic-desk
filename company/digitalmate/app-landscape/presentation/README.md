@@ -123,8 +123,9 @@ placeholders.
   the only forward-looking DigitalMate mention: features were first built in HOPA Android, then each
   can go into DigitalMate.
 - Slide 11 is native and designed in the deck's card grammar: a product card with the Plan Mode phone,
-  four feature cards (trigger, request, plan, where it runs) and a data strip (4 tasks, 1 sentence,
-  1 approval, 0 per-step prompts). Source copy: `plan.pptx`; no TBD placeholder remains.
+  a large line over the grid ("A cancelled train becomes 1 request and a 4-task plan"), four feature
+  cards in 2x2 (trigger, request, plan, where it runs) and a data strip (4 tasks, 1 sentence, 1
+  approval, 0 per-step prompts). Source copy: `plan.pptx`; no TBD placeholder remains.
 - Slide 12 is the supplied `HOPA-decision-ladder-in-DigitalMate-style.pptx` page, placed as drawn: one
   dark map card (the ladder is a transparent PNG, already at 1600x1000) and four editable stat blocks.
 - The safety and status pages were removed on review; their key points are in the surfaces slide,
