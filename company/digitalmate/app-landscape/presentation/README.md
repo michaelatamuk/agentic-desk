@@ -2,8 +2,8 @@
 
 Native PowerPoint, 16:9 (13.333 x 8.333 in). All titles, body text, cards, callouts, chips and tags
 are editable text; only phone screenshots, watch photos and the diagrams are images, plus the
-previous-deck recap on slide 4 and embedded MP4s on slides 9 and 22. **Slides 4 and 10 are image-based,
-so their text is not editable.** Slide 10 is the approved reranker design; slide 4 is the framed recap
+previous-deck recap on slide 4 and embedded MP4s on slides 8 and 22. **Slides 4 and 9 are image-based,
+so their text is not editable.** Slide 9 is the approved reranker design; slide 4 is the framed recap
 of the previous HOPA Architecture deck (page 12).
 
 ## Structure
@@ -17,13 +17,13 @@ of the previous HOPA Architecture deck (page 12).
 4. **Recap · the decision ladder** - the previous HOPA Architecture page 12, cropped to the Decision Ladder and Action Policy Gate boxes, in the standard content area; fade transition.
 5. Issue #384: operate local apps
 6. **Solution: four ways to operate an app** - API, app function, System Intent / deep link, on-device GUI automation: the four ways in, most reliable first
-7. **Recording Every Step** - the Run history capture in the product phone, with what each entry keeps
-8. **The full Agentic Loop for operating apps** - which app, who decides, what to run, how to run
-9. **TRC Anchor Based Model (Graph)** - offline graph, six steps, anchors as tools; native, with the
+7. **The full Agentic Loop for operating apps** - which app, who decides, what to run, how to run
+8. **TRC Anchor Based Model (Graph)** - offline graph, six steps, anchors as tools; native, with the
    small DM rail and the embedded 1:03 HOPA demo video
-10. **TRC Tree-Based Model (Reranker)** - the exact approved design, as one full-slide image
+9. **TRC Tree-Based Model (Reranker)** - the exact approved design, as one full-slide image
+10. **Logging Every Step** - the Run history capture in the product phone, with what each entry keeps
 11. **Plan Mode, one approval** - a rail push, one sentence, four tasks and one approval; the plan runs on a virtual screen
-12. **HOPA escalates only when it must** - the decision ladder in action: 11 steps, 10 decided on the phone, one cloud call, one approval
+12. **Escalation - only when it must** - the decision ladder in action: 11 steps, 10 decided on the phone, one cloud call, one approval
 
 **2 · New features (13-16)**
 13. **New Features that keep you in the assistant** - section entrance: a light three-band index of the family board, the daily game and Learn This
@@ -78,7 +78,7 @@ placeholders.
   are removed. The crop is placed at 1440x652 in the standard content area (x 80, y 196) with a paper
   shadow, under the standard kicker/title/subtitle. The slide has a 1.25 s fade transition. Source:
   `HOPA_Architecture - 26_11_2026 - ver 3.0.pptx`, page 12.
-- Slide 9 is native: the graph, screen cards, loop, dots and connectors are shapes and editable
+- Slide 8 is native: the graph, screen cards, loop, dots and connectors are shapes and editable
   text; only the dot-grid fill and the DM phone screenshot are images. It also carries the 1:03
   HOPA demo video at the right, embedded (not linked): 7.0 MB, poster frame, click-to-play. The deck
   is ~20 MB. PDF and previews show the poster only; playback needs PowerPoint.
@@ -97,11 +97,11 @@ placeholders.
   `DigitalMate-enhancements-with-game-and-learn.pptx`: the 24 game (15) and Learn This (16). Their
   plaques are normalised to **DIGITALMATE ANDROID** / **DIGITALMATE**; slide 15's product chip is
   `PRODUCT · HARMONYOS`.
-- Slide 10 is the final approved design placed as a single 1600x1000 image, exactly as drawn:
+- Slide 9 is the final approved design placed as a single 1600x1000 image, exactly as drawn:
   one main box, the stop-conditions inset, the DM rail and the `why it stops` connector.
   Its text is intentionally not editable.
-- Page 9: the anchor-as-tool loop is the half that ships, so the DM rail is connected to Part 2
-  with an elbow arrow. Page 10: the reranker is the half that ships, so the arrow comes from Part 1.
+- Page 8: the anchor-as-tool loop is the half that ships, so the DM rail is connected to Part 2
+  with an elbow arrow. Page 9: the reranker is the half that ships, so the arrow comes from Part 1.
 - Slides 18, 19, 20, 23 and 24 use the same reading: the competitor card is grey and dashed (a
   reference), the HOPA card carries the clay edge and the only arrow into DigitalMate (the work). All
   copy is the same as before.
@@ -139,5 +139,5 @@ placeholders.
 ## Rebuild
 
 The base layout is `build_deck.py` in the working temp folder; the Plan Mode page (11), the decision-ladder page (12), the slide 4 recap
-image, the slide 17 research page, slides 15-16, the slide 9 video and the slide 3 entrance were
+image, the slide 17 research page, slides 15-16, the slide 8 video and the slide 3 entrance were
 added outside that script. The deck was exported to PNG/PDF with PowerPoint for visual checks.
