@@ -82,10 +82,13 @@ six are real surfaces, no placeholders.
   Spaces page's card system. The competitor stills are from Meta/Muse's official Try On and Marketplace
   announcement films. Try On and Listing stage 1 use real HOPA captures; the stage-2 mocks remain
   labelled placeholders.
-- Slides 12 and 13 are native and were imported from
-  `DigitalMate-enhancements-with-game-and-learn.pptx`: the 24 game (12) and Learn This (13). Their
-  plaques are normalised to **DIGITALMATE ANDROID** / **DIGITALMATE**; slide 12's product chip is
-  `PRODUCT · HARMONYOS`.
+- Slide 12 is native and was imported from
+  `DigitalMate-enhancements-with-game-and-learn.pptx` (the 24 game); its plaque is normalised to
+  **DIGITALMATE ANDROID** / **DIGITALMATE** and its product chip is `PRODUCT · HARMONYOS`.
+- Slide 13 is native and was redesigned for the 2026 editorial layout: a source article flows into a
+  lesson with three depths and quote-checked key points, then a recall quiz. The stats footer keeps
+  3 levels / 3-5 points / 2-3 questions / 4 terms; the caveat keeps articles-only, on-device and no
+  profile, reaction or memory writes.
 - Slide 9 is the final approved design placed as a single 1600x1000 image, exactly as drawn:
   one main box, the stop-conditions inset, the DM rail and the `why it stops` connector.
   Its text is intentionally not editable.
@@ -115,5 +118,5 @@ six are real surfaces, no placeholders.
 ## Rebuild
 
 The base layout is `build_deck.py` in the working temp folder; the TBD page (10), the slide 3 recap
-image, the slide 14 research page, slides 12-13 and the slide 8 video were added outside that script.
-The deck was exported to PNG/PDF with PowerPoint for visual checks.
+image, the slide 14 research page, slide 12, the slide 13 redesign and the slide 8 video were added
+outside that script. The deck was exported to PNG/PDF with PowerPoint for visual checks.
