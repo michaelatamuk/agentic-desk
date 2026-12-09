@@ -63,7 +63,9 @@ placeholders.
 
 - The Family screenshot is Scene 1 from ChayaLevi/digitalmate-web `feat/family-fixtures` at 390 px,
   Mom, English. Demo panel, demo clock/tag and A2UI kicker were hidden for the presentation; the board
-  data is real.
+  data is real. It sits inside the product phone, so the board is the phone screen rather than a
+  floating card; the four feature cards are a 2x2 grid and a four-views strip (Mom, Dad, Maya, Noa)
+  closes the page.
 - The floating-button target phone is a mock; the three device screenshots are real HOPA captures.
 - The issue and solution slides use the approved copy; the loop is an image because it is a diagram.
 - The cover is the approved three-part guide: 01 External Apps Operation, 02 Family, 03 Western
