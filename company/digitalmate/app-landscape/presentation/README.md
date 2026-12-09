@@ -17,7 +17,7 @@ Architecture deck (page 12).
 3. **External Apps Operation** - section entrance: DigitalMate in the centre, western and Chinese apps around it
 4. **Recap · the decision ladder** - the previous HOPA Architecture page 12, cropped to the Decision Ladder and Action Policy Gate boxes, in the standard content area; fade transition.
 5. Issue #384: operate local apps
-6. **Four ways into an app** - API, app function, intent/deep link, accessibility tree: the four ways in, most reliable first
+6. **Four ways into an app** - API, app function, OS (HarmonyOS/Android) intent/deep link, on-device GUI automation: the four ways in, most reliable first
 7. **Recording Every Step** - the decision trail under a Run history card
 8. **Agentic Loop** - which app, who decides, what to run, how to run
 9. **TRC Anchor Based Model (Graph)** - offline graph, six steps, anchors as tools; native, with the
