@@ -17,8 +17,8 @@ Architecture deck (page 12).
 **1 · App operation (3-10)**
 3. **Recap · the decision ladder** - the previous HOPA Architecture page 12, cropped to the Decision Ladder and Action Policy Gate boxes, in the standard content area; fade transition.
 4. Issue #384: operate local apps
-5. Solution: the app-operating loop
-6. What each app exposes, and what we use
+5. What each app exposes, and what we use
+6. Solution: the app-operating loop
 7. **DigitalMate records every step of the loop** - the decision trail under a Run history card
 8. **TRC Anchor Based Model (Graph)** - offline graph, six steps, anchors as tools; native, with the
    small DM rail and the embedded 1:03 HOPA demo video
