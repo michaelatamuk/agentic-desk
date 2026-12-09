@@ -16,9 +16,9 @@ of the previous HOPA Architecture deck (page 12).
 3. **External Apps Operation** - section entrance: DigitalMate in the centre, western and Chinese apps around it
 4. **Recap · the decision ladder** - the previous HOPA Architecture page 12, cropped to the Decision Ladder and Action Policy Gate boxes, in the standard content area; fade transition.
 5. Issue #384: operate local apps
-6. **Four ways into an app** - API, app function, System Intent / deep link, on-device GUI automation: the four ways in, most reliable first
+6. **Solution: four ways to operate an app** - API, app function, System Intent / deep link, on-device GUI automation: the four ways in, most reliable first
 7. **Recording Every Step** - the Run history capture in the product phone, with what each entry keeps
-8. **Agentic Loop** - which app, who decides, what to run, how to run
+8. **The full Agentic Loop for operating apps** - which app, who decides, what to run, how to run
 9. **TRC Anchor Based Model (Graph)** - offline graph, six steps, anchors as tools; native, with the
    small DM rail and the embedded 1:03 HOPA demo video
 10. **TRC Tree-Based Model (Reranker)** - the exact approved design, as one full-slide image
