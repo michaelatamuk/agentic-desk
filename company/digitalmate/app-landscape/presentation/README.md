@@ -15,7 +15,7 @@ Architecture deck (page 12).
 2. DigitalMate and 2 supporting apps
 
 **1 · App operation (3-10)**
-3. **Last time** - HOPA Architecture v3.0, page 12, as a framed recap image with a fade transition.
+3. **Recap · the decision ladder** - the previous HOPA Architecture page 12, cropped to the Decision Ladder and Action Policy Gate boxes, in the standard content area; fade transition.
 4. Issue #384: operate local apps
 5. Solution: the app-operating loop
 6. What each app exposes, and what we use
@@ -65,9 +65,10 @@ six are real surfaces, no placeholders.
   data is real.
 - The floating-button target phone is a mock; the three device screenshots are real HOPA captures.
 - The issue and solution slides use the approved copy; the loop is an image because it is a diagram.
-- Slide 3 is the previous HOPA Architecture deck, page 12 ("Decide and act: the ladder picks the
-  move, the gate decides who acts"), placed as-is on a 1520x855 frame with a clay spine, a paper
-  shadow and a 1.25 s fade transition. The source page number 12 is kept. Source:
+- Slide 3 is a recap of the previous HOPA Architecture deck, page 12. The page is cropped to the two
+  framed boxes (Decision Ladder and Action Policy Gate); the section header, footer and page number
+  are removed. The crop is placed at 1440x652 in the standard content area (x 80, y 196) with a paper
+  shadow, under the standard kicker/title/subtitle. The slide has a 1.25 s fade transition. Source:
   `HOPA_Architecture - 26_11_2026 - ver 3.0.pptx`, page 12.
 - Slide 8 is native: the graph, screen cards, loop, dots and connectors are shapes and editable
   text; only the dot-grid fill and the DM phone screenshot are images. It also carries the 1:03
