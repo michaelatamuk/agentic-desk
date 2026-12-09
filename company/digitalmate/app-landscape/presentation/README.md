@@ -1,9 +1,9 @@
-# DigitalMate presentation deck (17 slides)
+# DigitalMate presentation deck (19 slides)
 
 Native PowerPoint, 16:9 (13.333 x 8.333 in). All titles, body text, cards, callouts, chips and tags
 are editable text; only phone screenshots, watch photos and the diagrams are images. **Slides 3, 4,
-5 and 16 are the exceptions: they are full-slide images, so their text is not editable.** Slides 3
-and 16 are approved designs; slides 4 and 5 are the Try On and Listing concept boards.
+5 and 18 are the exceptions: they are full-slide images, so their text is not editable.** Slides 3
+and 18 are approved designs; slides 4 and 5 are the Try On and Listing concept boards.
 
 ## Order
 
@@ -20,13 +20,15 @@ and 16 are approved designs; slides 4 and 5 are the Try On and Listing concept b
 7. **DigitalMate on the wrist** - Muse on Apple Watch and Wear OS vs HOPA's Wear OS app
 8. DigitalMate in the car
 9. DigitalMate for the family
-10. Issue #384: operate local apps
-11. Solution: the app-operating loop
-12. What each app exposes, and what we use
-13. **DigitalMate records every step of the loop** - the decision trail under a Run history card
-14. **TRC Anchor Based Model (Graph)** - offline graph, six steps, anchors as tools; native, with the small DM rail
-15. **TRC Tree-Based Model (Reranker)** - the exact approved design, as one full-slide image
-16. One assistant, every surface - the sun
+10. **Game of the day** - a 24 game everyone plays once a day; one puzzle, one shared tally
+11. **Learn this** - any article becomes a lesson with three depths, quoted key points and a quiz
+12. Issue #384: operate local apps
+13. Solution: the app-operating loop
+14. What each app exposes, and what we use
+15. **DigitalMate records every step of the loop** - the decision trail under a Run history card
+16. **TRC Anchor Based Model (Graph)** - offline graph, six steps, anchors as tools; native, with the small DM rail
+17. **TRC Tree-Based Model (Reranker)** - the exact approved design, as one full-slide image
+18. One assistant, every surface - the sun
 
 The cover and the last page are deliberately light. The cover keeps a single orbit on the right,
 inside the margins, with the watch now on it. The closing page is a soft sun: DigitalMate at the
@@ -39,7 +41,7 @@ six are real surfaces, no placeholders.
 |---|---|
 | `digitalmate-presentation.pptx` | The editable deck |
 | `digitalmate-presentation.pdf` | Fixed-layout copy for sharing |
-| `previews/Slide1.PNG` ... `Slide17.PNG` | 1600x1000 previews of each slide |
+| `previews/Slide1.PNG` ... `Slide19.PNG` | 1600x1000 previews of each slide |
 
 ## Notes
 
@@ -48,7 +50,7 @@ six are real surfaces, no placeholders.
   data is real.
 - The floating-button target phone is a mock; the three device screenshots are real HOPA captures.
 - The issue and solution slides use the approved copy; the loop is an image because it is a diagram.
-- Slide 15 is native: the graph, screen cards, loop, dots and connectors are shapes and editable
+- Slide 17 is native: the graph, screen cards, loop, dots and connectors are shapes and editable
   text; only the dot-grid fill and the DM phone screenshot are images.
 - Slide 3 is the approved Spaces layout as a single 1600x1000 image: HOPA Spaces local on the phone
   (stage 1) and the next stage, a shared link (stage 2). The next stage follows the HOPA Spaces
@@ -58,11 +60,15 @@ six are real surfaces, no placeholders.
   card system. The competitor stills are from Meta/Muse's official Try On and Marketplace announcement
   films. Try On and Listing stage 1 use real HOPA captures; the stage-2 mocks remain labelled
   placeholders.
-- Slide 16 is the final approved design placed as a single 1600x1000 image, exactly as drawn:
+- Slides 11 and 12 are native and were imported from
+  `DigitalMate-enhancements-with-game-and-learn.pptx`: the 24 game (11) and Learn This (12). Their
+  plaques are normalised to **DIGITALMATE ANDROID** / **DIGITALMATE**; slide 11's product chip is
+  `PRODUCT · HARMONYOS`.
+- Slide 18 is the final approved design placed as a single 1600x1000 image, exactly as drawn:
   one main box, the stop-conditions inset, the DM rail and the `why it stops` connector.
   Its text is intentionally not editable.
-- Page 15: the anchor-as-tool loop is the half that ships, so the DM rail is connected to Part 2
-  with an elbow arrow. Page 16: the reranker is the half that ships, so the arrow comes from Part 1.
+- Page 17: the anchor-as-tool loop is the half that ships, so the DM rail is connected to Part 2
+  with an elbow arrow. Page 18: the reranker is the half that ships, so the arrow comes from Part 1.
 - Slides 3, 4, 5, 8 and 9 use the same reading: the competitor card is grey and dashed (a reference), the
   HOPA card carries the clay edge and the only arrow into DigitalMate (the work). All copy is the same
   as before.
@@ -80,5 +86,6 @@ six are real surfaces, no placeholders.
 
 ## Rebuild
 
-The source layout is `build_deck.py` in the working temp folder; the deck was exported to PNG/PDF with
-PowerPoint for visual checks.
+The base layout is `build_deck.py` in the working temp folder; slides 11-12 were added by slide
+import from the source deck and are not generated by that script. The deck was exported to PNG/PDF
+with PowerPoint for visual checks.
