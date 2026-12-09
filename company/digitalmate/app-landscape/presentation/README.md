@@ -80,8 +80,8 @@ placeholders.
   HOPA demo video at the right, embedded (not linked): 7.0 MB, poster frame, click-to-play. The deck
   is ~20 MB. PDF and previews show the poster only; playback needs PowerPoint.
 - Slide 19 is the voice page: it carries the 0:20 floating-open HOPA video at the right, embedded (not
-  linked), with a poster and click-to-play. Both right-hand cards were narrowed to 760 px to make
-  room; no copy changed.
+  linked), with a poster and click-to-play. The video is untouched; inside the Grok and HOPA cards the
+  step text is re-set to 8 pt with re-spaced step rows so nothing overlaps. No copy changed.
 - Slide 16 is the approved Spaces layout as a single 1600x1000 image: HOPA Spaces local on the phone
   (stage 1) and the next stage, a shared link (stage 2). The next stage follows the HOPA Spaces
   plan, Slice 3 - share links: a snapshot on the server, opened by link, no HOPA account, revoke/expire.
