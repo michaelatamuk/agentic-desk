@@ -98,6 +98,9 @@ six are real surfaces, no placeholders.
 - Slides 16, 17, 18, 21 and 22 use the same reading: the competitor card is grey and dashed (a
   reference), the HOPA card carries the clay edge and the only arrow into DigitalMate (the work). All
   copy is the same as before.
+- Slide 2 gives DigitalMate visual priority: its card shares the exact top line with the DigitalMate
+  Android card and the exact bottom line with HOPA Android, but carries a soft shadow while the two
+  supporting cards are warm-tinted and flat.
 - Slide 2 carries the two badges that matter: **Feature parity** on DigitalMate Android and
   **On-device agent loop** on HOPA Android.
 - The voice slide is native: the two HOPA screens are real captures (`voice-open.png`, `voice-guide.png`, from the 15:44 run); the Grok mocks come from `../voice-shortcut/`; the DM card uses the same floating-button mock as the floating-button page, so the two DM cards are identical.
