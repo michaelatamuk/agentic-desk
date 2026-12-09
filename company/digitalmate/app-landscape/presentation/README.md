@@ -78,6 +78,10 @@ placeholders.
   are removed. The crop is placed at 1440x652 in the standard content area (x 80, y 196) with a paper
   shadow, under the standard kicker/title/subtitle. The slide has a 1.25 s fade transition. Source:
   `HOPA_Architecture - 26_11_2026 - ver 3.0.pptx`, page 12.
+- Slide 7 is native end to end: the step-by-step flow on the left (ovals, diamond, branch labels,
+  end nodes and loop-back arrows) and the turn wheel on the right (four coloured ring segments, four
+  numbered cards, the centre card, the User Asks / Final Answer pills) are all shapes and editable
+  text. No image remains on the page.
 - Slide 8 is native: the graph, screen cards, loop, dots and connectors are shapes and editable
   text; only the dot-grid fill and the DM phone screenshot are images. It also carries the 1:03
   HOPA demo video at the right, embedded (not linked): 7.0 MB, poster frame, click-to-play. The deck
