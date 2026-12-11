@@ -1,15 +1,27 @@
 # Portfolio inventory — 2026
 
 openJiuwen is not a single product: it is a family of products and SDKs. This year I worked on three
-of them — **Agent Studio** (visual development), **Agent Core** (the agent runtime and SDK) and
+of them — **Agent Core** (the agent runtime and SDK), **Agent Studio** (visual development) and
 **JiuwenSwarm** (the agent product) — and then built products on top.
 
-Five chapters. Each entry is one poster on the site: a name, one plain sentence, and where it lives.
+Six chapters. Each entry is one poster on the site: a name, one plain sentence, and where it lives.
 Order within a chapter is the order it should appear on the page.
 
-## 01 · Agent Studio
+## 01 · Agent Core
 
-openJiuwen's visual platform: workflows, plugins and integrations.
+The runtime and SDK that everything else is built on.
+
+| Item | What it is | Where | Status |
+|---|---|---|---|
+| Failure analysis | Read recorded sessions to find why agent tasks fail. | Agent Core | delivered |
+| Failure fixes | Fixed the recurring failures: startup crashes, loops, wrong output paths, losing the task after compression. | Agent Core, JiuwenSwarm | in review |
+| Multi-rollout and Best-of-N | Runs a task several times with different strategies and keeps the best result. | Agent Core | merged |
+| Team verification | A reviewer agent scores each teammate's output before the lead combines it. | Agent Core, JiuwenSwarm | merged |
+| Skill recommendation | Recommends the skills relevant to the current task. | Agent Core | shipped |
+
+## 02 · Agent Studio
+
+The visual platform where agents and workflows are built.
 
 | Item | What it is | Where | Status |
 |---|---|---|---|
@@ -21,27 +33,22 @@ openJiuwen's visual platform: workflows, plugins and integrations.
 | File Transfer (FTP/FTPS/SFTP) | Uploads and downloads files with authentication, retries and pooling. | Agent Studio | shipped |
 | REST API | All HTTP methods with strict validation, compatible with n8n. | Agent Studio | shipped |
 | Connect | Runs the platform from Telegram, Slack, Discord, WhatsApp, Teams, Email, SMS, CLI and MCP. | Agent Studio | shipped |
-| Platform fixes | Fixes for MCP arguments, plugin cleanup, trigger runs and Docker installs. | Agent Studio | shipped |
+| Studio fixes | Fixes for MCP arguments, plugin cleanup, trigger runs and Docker installs. | Agent Studio | shipped |
 
-## 02 · Agent Core and JiuwenSwarm
+## 03 · JiuwenSwarm
 
-The agent runtime (Agent Core) and the agent product built on it (JiuwenSwarm).
+The agent product, and the tools that let people trust it.
 
 | Item | What it is | Where | Status |
 |---|---|---|---|
-| Failure analysis | Read recorded sessions to find why agent tasks fail. | agent-core | delivered |
-| Failure fixes | Fixed the recurring failures: startup crashes, loops, wrong output paths, losing the task after compression. | agent-core, JiuwenSwarm | in review |
-| Multi-rollout and Best-of-N | Runs a task several times with different strategies and keeps the best result. | agent-core | merged |
-| Team verification | A reviewer agent scores each teammate's output before the lead combines it. | agent-core, JiuwenSwarm | merged |
 | TraceHound | A viewer that replays any past session turn by turn, with cost and tool calls. | JiuwenSwarm | shipped |
 | Evaluation System | Test suites and graders, with a pass-rate gate before release. | Agent Studio, JiuwenSwarm | shipped |
 | Usability Review | A review with nine user personas that produced 28 ranked issues. | product-wide | delivered |
 | Live agent activity | Shows model calls and worker activity while the agent is running. | JiuwenSwarm | shipped |
-| Skill recommendation | Recommends the skills relevant to the current task. | agent-core | shipped |
 
-## 03 · Where developers use it
+## 04 · Surfaces
 
-The surfaces the platform ships on.
+The other places the ecosystem ships.
 
 | Item | What it is | Where | Status |
 |---|---|---|---|
@@ -52,7 +59,7 @@ The surfaces the platform ships on.
 | BeeChat | A chat bot with a bee mascot for question-and-answer conversations. | channels | built |
 | VibeStudio | Build a web app by describing it; agents write the code with a live preview. | channels | built |
 
-## 04 · Products
+## 05 · Products
 
 Products built on the platform.
 
@@ -71,13 +78,13 @@ Products built on the platform.
 | Scout | A private job-search assistant: roles, fit, applications and interview prep. | personal | prototype |
 | OpenCode Mobile | An Android client for a self-hosted coding agent. | personal | prototype |
 
-## 05 · Research
+## 06 · Research
 
 Research and experiments.
 
 | Item | What it is | Where | Status |
 |---|---|---|---|
-| Self-evolving skills (SAGE / Hermes) | Learns from its own runs and updates its skills; part of it shipped as skill recommendation. | agent-core, sage | research |
+| Self-evolving skills (SAGE / Hermes) | Learns from its own runs and updates its skills; part of it shipped as skill recommendation. | Agent Core, sage | research |
 | Self-healing | Detects failing runs and decides how to recover. | JiuwenSwarm | research |
 | Thalamus | Selects which skills, memory sections and tools enter the context window. | cortex | implementation |
 | SkillForge | Optimises a skill definition offline against a test set. | cortex | experiment |
@@ -90,3 +97,4 @@ Research and experiments.
 - OpenCode Mobile is optional; confirm before it appears publicly.
 - Statuses marked *in review* and *prototype* must not read as shipped on the site.
 - The knowledge base and the briefings are personal/team work, not company products; keep the wording neutral.
+- Agent Core is the ground; Agent Studio and JiuwenSwarm are products on it. Do not describe them as siblings.

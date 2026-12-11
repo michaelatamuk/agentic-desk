@@ -3,21 +3,23 @@
 ## What the page is
 
 A one-shot portfolio: a reader scrolls once and comes away knowing what was built in 2026, where it
-lives, and that it is more than a list of tickets. Five chapters, each opening with a large numeral
+lives, and that it is more than a list of tickets. Six chapters, each opening with a large numeral
 and one plain sentence, followed by posters.
 
 ## Chapters, and the feeling each should give
 
-openJiuwen is an ecosystem, not a product. The page names the three products I worked on — Agent
-Studio, Agent Core and JiuwenSwarm — rather than treating "openJiuwen" as one thing.
+openJiuwen is an ecosystem, not a product. The page names the three products I worked on, and keeps
+the order of the stack: **Agent Core** is the ground, **Agent Studio** and **JiuwenSwarm** are
+products built on it.
 
 | Chapter | Holds | The feeling it should give |
 |---|---|---|
-| **01 · Agent Studio** | Workflow Import & Export, Plugin Marketplace, MCP Integration, Scheduled Triggers, Browser Automation, File Transfer, REST API, Connect, platform fixes | "He built the ground everything else stands on." |
-| **02 · Agent Core and JiuwenSwarm** | Failure analysis, Failure fixes, Multi-rollout and Best-of-N, Team verification, TraceHound, Evaluation System, Usability Review, Live agent activity, Skill recommendation | "He made an agent you can trust." |
-| **03 · Surfaces** | IDE plugins, Browser extension, JupyterLab integration, SDKs, BeeChat, VibeStudio | "It meets developers wherever they work." |
-| **04 · Products** | HOPA, CoachMe, LAIX, DigitalMate Web, openJiuwen Works, TripWise, StudyRoom, Demo applications, Engram, Pattern, Scout (plus OpenCode Mobile if confirmed) | "And then he shipped things people want." |
-| **05 · Research** | Self-evolving skills (SAGE / Hermes), Self-healing, Thalamus, SkillForge, SkillTend, Knowledge base, Agentic briefings | "He is building what comes next." |
+| **01 · Agent Core** | Failure analysis, Failure fixes, Multi-rollout and Best-of-N, Team verification, Skill recommendation | "He built the ground everything else stands on." |
+| **02 · Agent Studio** | Workflow Import & Export, Plugin Marketplace, MCP Integration, Scheduled Triggers, Browser Automation, File Transfer, REST API, Connect, Studio fixes | "He built the workshop where agents are made." |
+| **03 · JiuwenSwarm** | TraceHound, Evaluation System, Usability Review, Live agent activity | "He made an agent you can trust." |
+| **04 · Surfaces** | IDE plugins, Browser extension, JupyterLab integration, SDKs, BeeChat, VibeStudio | "It meets developers wherever they work." |
+| **05 · Products** | HOPA, CoachMe, LAIX, DigitalMate Web, openJiuwen Works, TripWise, StudyRoom, Demo applications, Engram, Pattern, Scout (plus OpenCode Mobile if confirmed) | "And then he shipped things people want." |
+| **06 · Research** | Self-evolving skills (SAGE / Hermes), Self-healing, Thalamus, SkillForge, SkillTend, Knowledge base, Agentic briefings | "He is building what comes next." |
 
 The Holds column lists the exact poster names in `inventory.md`; adding an item there means adding it
 here. The feeling is a constraint, not decoration: the chapter opener, the poster images and the
