@@ -10,6 +10,8 @@ Order within a chapter is the order it should appear on the page.
 The `Where` column lists every repository with real work behind the item, not just its primary home.
 A chapter groups items by where they mostly live; the column keeps the rest honest.
 
+Where also includes the Gitcode forks `michaelhuawei/agent-core` and `michaelhuawei/agent-studio`, whose branches were never mirrored to GitHub: `browser-component`, `ftp_component`, `rest_api_curl`, `feature/self-healing-engine`, `feature/self-evolution_hermess_style`, `trajectories_analyzer`. Work on those branches counts.
+
 ## 01 · Agent Core
 
 The runtime and SDK that everything else is built on.
@@ -33,8 +35,8 @@ The visual platform where agents and workflows are built.
 | Workflow Import & Export | Imports n8n workflows; exports workflows as standalone Python code. | Agent Studio | shipped |
 | Plugin Marketplace | A plugin marketplace with categories, schema validation and a CLI to create new plugins. | Agent Studio | shipped |
 | Scheduled Triggers | Runs agents and workflows on cron schedules, webhooks or content changes. | Agent Studio | shipped |
-| Browser Automation | Controls a real browser: navigate, click, fill, extract, screenshot. | Agent Studio | shipped |
-| File Transfer (FTP/FTPS/SFTP) | Uploads and downloads files with authentication, retries and pooling. | Agent Studio | shipped |
+| Browser Automation | Controls a real browser: navigate, click, fill, extract, screenshot. | Agent Core, Agent Studio | shipped |
+| File Transfer (FTP/FTPS/SFTP) | Uploads and downloads files with authentication, retries and pooling. | Agent Core, Agent Studio | shipped |
 | Connect | Runs the platform from Telegram, Slack, Discord, WhatsApp, Teams, Email, SMS, CLI and MCP. | Agent Studio | shipped |
 | Studio fixes | Fixes for MCP arguments, plugin cleanup, trigger runs and Docker installs. | Agent Studio | shipped |
 
@@ -44,7 +46,7 @@ The agent product, and the tools that let people trust it.
 
 | Item | What it is | Where | Status |
 |---|---|---|---|
-| TraceHound | A viewer that replays any past session turn by turn, with cost and tool calls. | JiuwenSwarm | shipped |
+| TraceHound | A viewer that replays any past session turn by turn, with cost and tool calls. | JiuwenSwarm, Agent Core | shipped |
 | Evaluation System | Test suites and graders, with a pass-rate gate before release. | Agent Studio, JiuwenSwarm | shipped |
 | Usability Review | A review with nine user personas that produced 28 ranked issues. | product-wide | delivered |
 | Live agent activity | Shows model calls and worker activity while the agent is running. | JiuwenSwarm | shipped |
@@ -88,7 +90,7 @@ Research and experiments.
 | Item | What it is | Where | Status |
 |---|---|---|---|
 | Self-evolving skills (SAGE / Hermes) | Learns from its own runs and updates its skills; part of it shipped as skill recommendation. | Agent Core, sage | research |
-| Self-healing | Detects failing runs and decides how to recover. | JiuwenSwarm | research |
+| Self-healing | Detects failing runs and decides how to recover. | Agent Core, JiuwenSwarm | research |
 | Thalamus | Selects which skills, memory sections and tools enter the context window. | cortex | implementation |
 | SkillForge | Optimises a skill definition offline against a test set. | cortex | experiment |
 | SkillTend | Keeps skills and memory up to date while the agent runs. | cortex | experiment |
