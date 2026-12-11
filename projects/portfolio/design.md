@@ -6,6 +6,21 @@ A one-shot portfolio: a reader scrolls once and comes away knowing what was buil
 lives, and that it is more than a list of tickets. Five chapters, each opening with a large numeral
 and one plain sentence, followed by posters.
 
+## Chapters, and the feeling each should give
+
+| Chapter | Holds | The feeling it should give |
+|---|---|---|
+| **01 · OpenJiuwen** | Platform capabilities, Connect | "He built the ground everything else stands on." |
+| **02 · The agent** | Failure analysis and fixes, rollout and verification, TraceHound, evaluation, usability review, live activity, skill recommendation | "He made an agent you can trust." |
+| **03 · Surfaces** | IDE, browser, JupyterLab, SDKs, BeeChat, VibeStudio | "It meets developers wherever they work." |
+| **04 · Products** | HOPA, CoachMe, LAIX, DigitalMate Web, Works, TripWise, StudyRoom, demos, Engram, Pattern, Scout | "And then he shipped things people want." |
+| **05 · Research** | Self-evolving skills, self-healing, Thalamus, SkillForge, SkillTend, knowledge base, briefings | "He is building what comes next." |
+
+The feeling is a constraint, not decoration: the chapter opener, the poster images and the one-line
+descriptions all have to serve it. A poster that does not support its chapter's feeling either moves
+to another chapter or leaves the page.
+
+
 ## Page anatomy
 
 1. **Hero** — name, one line of positioning, one line of scope ("OpenJiuwen, the agent, the surfaces,
