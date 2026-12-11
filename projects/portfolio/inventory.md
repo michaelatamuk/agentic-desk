@@ -12,7 +12,7 @@ A chapter groups items by where they mostly live; the column keeps the rest hone
 
 Where also includes the Gitcode forks `michaelhuawei/agent-core` and `michaelhuawei/agent-studio`, whose branches were never mirrored to GitHub: `browser-component`, `ftp_component`, `rest_api_curl`, `feature/self-healing-engine`, `feature/self-evolution_hermess_style`, `trajectories_analyzer`. Work on those branches counts.
 
-A capability that exists in more than one product appears in every chapter that ships it, with the same poster and the same Where column. Agent Core is the foundation, so several items appear in both the core chapter and the product chapters that expose them.
+A capability that exists in more than one product appears in every chapter that ships it, with the same poster and the same Where column. Agent Core is the foundation, so several items appear in both the core chapter and the product chapters that expose them. Research items stay in the research chapter even when they touch a product.
 
 ## 01 · Agent Core
 
@@ -58,7 +58,7 @@ The agent product, and the tools that let people trust it.
 | Team verification | A reviewer agent scores each teammate's output before the lead combines it. | Agent Core, JiuwenSwarm | merged |
 | TraceHound | A viewer that replays any past session turn by turn, with cost and tool calls. | JiuwenSwarm | shipped |
 | Evaluation System | Test suites and graders, with a pass-rate gate before release. | Agent Studio, JiuwenSwarm | shipped |
-| Usability Review | A review with nine user personas that produced 28 ranked issues. | product-wide | delivered |
+| Usability Review | A review with nine user personas that produced 28 ranked issues. | Agent Studio, JiuwenSwarm | delivered |
 | Live agent activity | Shows model calls and worker activity while the agent is running. | JiuwenSwarm | shipped |
 
 ## 04 · Surfaces
@@ -104,6 +104,7 @@ Research and experiments.
 | Thalamus | Selects which skills, memory sections and tools enter the context window. | cortex | implementation |
 | SkillForge | Optimises a skill definition offline against a test set. | cortex | experiment |
 | SkillTend | Keeps skills and memory up to date while the agent runs. | cortex | experiment |
+| Plugin architecture | A design for making Agent Core and JiuwenSwarm fully pluggable; design only. | Agent Core, JiuwenSwarm | design |
 | Knowledge base | 207 questions on AI engineering, each with how Jiuwen implements it; site, EPUB, Anki and Android app. | personal | published |
 | Agentic briefings | A monthly summary of the agentic AI industry, written for the team. | internal | series |
 
