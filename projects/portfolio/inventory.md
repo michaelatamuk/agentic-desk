@@ -29,6 +29,7 @@ The runtime and SDK that everything else is built on.
 | REST API | All HTTP methods with strict validation, compatible with n8n. | Agent Core, Agent Studio | shipped |
 | Browser Automation | Controls a real browser: navigate, click, fill, extract, screenshot. | Agent Core, Agent Studio | shipped |
 | File Transfer (FTP/FTPS/SFTP) | Uploads and downloads files with authentication, retries and pooling. | Agent Core, Agent Studio | shipped |
+| TraceHound | A viewer that replays any past session turn by turn, with cost and tool calls. | JiuwenSwarm, Agent Core | shipped |
 
 ## 02 · Agent Studio
 
@@ -41,8 +42,11 @@ The visual platform where agents and workflows are built.
 | Scheduled Triggers | Runs agents and workflows on cron schedules, webhooks or content changes. | Agent Studio | shipped |
 | Browser Automation | Controls a real browser: navigate, click, fill, extract, screenshot. | Agent Core, Agent Studio | shipped |
 | File Transfer (FTP/FTPS/SFTP) | Uploads and downloads files with authentication, retries and pooling. | Agent Core, Agent Studio | shipped |
+| MCP Integration | Connects to MCP servers and discovers their tools automatically. | Agent Core, Agent Studio | shipped |
+| REST API | All HTTP methods with strict validation, compatible with n8n. | Agent Core, Agent Studio | shipped |
 | Connect | Runs the platform from Telegram, Slack, Discord, WhatsApp, Teams, Email, SMS, CLI and MCP. | Agent Studio | shipped |
 | Studio fixes | Fixes for MCP arguments, plugin cleanup, trigger runs and Docker installs. | Agent Studio | shipped |
+| Evaluation System | Test suites and graders, with a pass-rate gate before release. | Agent Studio, JiuwenSwarm | shipped |
 
 ## 03 · JiuwenSwarm
 
@@ -50,6 +54,8 @@ The agent product, and the tools that let people trust it.
 
 | Item | What it is | Where | Status |
 |---|---|---|---|
+| Failure fixes | Fixed the recurring failures: startup crashes, loops, wrong output paths, losing the task after compression. | Agent Core, JiuwenSwarm | in review |
+| Team verification | A reviewer agent scores each teammate's output before the lead combines it. | Agent Core, JiuwenSwarm | merged |
 | TraceHound | A viewer that replays any past session turn by turn, with cost and tool calls. | JiuwenSwarm, Agent Core | shipped |
 | Evaluation System | Test suites and graders, with a pass-rate gate before release. | Agent Studio, JiuwenSwarm | shipped |
 | Usability Review | A review with nine user personas that produced 28 ranked issues. | product-wide | delivered |
