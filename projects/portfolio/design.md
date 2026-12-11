@@ -8,10 +8,13 @@ and one plain sentence, followed by posters.
 
 ## Chapters, and the feeling each should give
 
+openJiuwen is an ecosystem, not a product. The page names the three products I worked on — Agent
+Studio, Agent Core and JiuwenSwarm — rather than treating "openJiuwen" as one thing.
+
 | Chapter | Holds | The feeling it should give |
 |---|---|---|
-| **01 · OpenJiuwen** | Workflow Import & Export, Plugin Marketplace, MCP Integration, Scheduled Triggers, Browser Automation, File Transfer, REST API, Connect, platform fixes | "He built the ground everything else stands on." |
-| **02 · The agent** | Failure analysis, Failure fixes, Multi-rollout and Best-of-N, Team verification, TraceHound, Evaluation System, Usability Review, Live agent activity, Skill recommendation | "He made an agent you can trust." |
+| **01 · Agent Studio** | Workflow Import & Export, Plugin Marketplace, MCP Integration, Scheduled Triggers, Browser Automation, File Transfer, REST API, Connect, platform fixes | "He built the ground everything else stands on." |
+| **02 · Agent Core and JiuwenSwarm** | Failure analysis, Failure fixes, Multi-rollout and Best-of-N, Team verification, TraceHound, Evaluation System, Usability Review, Live agent activity, Skill recommendation | "He made an agent you can trust." |
 | **03 · Surfaces** | IDE plugins, Browser extension, JupyterLab integration, SDKs, BeeChat, VibeStudio | "It meets developers wherever they work." |
 | **04 · Products** | HOPA, CoachMe, LAIX, DigitalMate Web, openJiuwen Works, TripWise, StudyRoom, Demo applications, Engram, Pattern, Scout (plus OpenCode Mobile if confirmed) | "And then he shipped things people want." |
 | **05 · Research** | Self-evolving skills (SAGE / Hermes), Self-healing, Thalamus, SkillForge, SkillTend, Knowledge base, Agentic briefings | "He is building what comes next." |

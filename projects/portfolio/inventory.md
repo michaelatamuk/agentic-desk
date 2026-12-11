@@ -1,27 +1,31 @@
 # Portfolio inventory — 2026
 
+openJiuwen is not a single product: it is a family of products and SDKs. This year I worked on three
+of them — **Agent Studio** (visual development), **Agent Core** (the agent runtime and SDK) and
+**JiuwenSwarm** (the agent product) — and then built products on top.
+
 Five chapters. Each entry is one poster on the site: a name, one plain sentence, and where it lives.
 Order within a chapter is the order it should appear on the page.
 
-## 01 · OpenJiuwen platform
+## 01 · Agent Studio
 
-The platform and what it can do.
+openJiuwen's visual platform: workflows, plugins and integrations.
 
 | Item | What it is | Where | Status |
 |---|---|---|---|
-| Workflow Import & Export | Imports n8n workflows; exports workflows as standalone Python code. | Studio | shipped |
-| Plugin Marketplace | A plugin marketplace with categories, schema validation and a CLI to create new plugins. | Studio | shipped |
-| MCP Integration | Connects to MCP servers and discovers their tools automatically. | Studio | shipped |
-| Scheduled Triggers | Runs agents and workflows on cron schedules, webhooks or content changes. | Studio | shipped |
-| Browser Automation | Controls a real browser: navigate, click, fill, extract, screenshot. | Studio | shipped |
-| File Transfer (FTP/FTPS/SFTP) | Uploads and downloads files with authentication, retries and pooling. | Studio | shipped |
-| REST API | All HTTP methods with strict validation, compatible with n8n. | Studio | shipped |
-| Connect | Runs the platform from Telegram, Slack, Discord, WhatsApp, Teams, Email, SMS, CLI and MCP. | Studio | shipped |
-| Platform fixes | Fixes for MCP arguments, plugin cleanup, trigger runs and Docker installs. | Studio | shipped |
+| Workflow Import & Export | Imports n8n workflows; exports workflows as standalone Python code. | Agent Studio | shipped |
+| Plugin Marketplace | A plugin marketplace with categories, schema validation and a CLI to create new plugins. | Agent Studio | shipped |
+| MCP Integration | Connects to MCP servers and discovers their tools automatically. | Agent Studio | shipped |
+| Scheduled Triggers | Runs agents and workflows on cron schedules, webhooks or content changes. | Agent Studio | shipped |
+| Browser Automation | Controls a real browser: navigate, click, fill, extract, screenshot. | Agent Studio | shipped |
+| File Transfer (FTP/FTPS/SFTP) | Uploads and downloads files with authentication, retries and pooling. | Agent Studio | shipped |
+| REST API | All HTTP methods with strict validation, compatible with n8n. | Agent Studio | shipped |
+| Connect | Runs the platform from Telegram, Slack, Discord, WhatsApp, Teams, Email, SMS, CLI and MCP. | Agent Studio | shipped |
+| Platform fixes | Fixes for MCP arguments, plugin cleanup, trigger runs and Docker installs. | Agent Studio | shipped |
 
-## 02 · Agent runtime and tooling
+## 02 · Agent Core and JiuwenSwarm
 
-The agent runtime and the tools around it.
+The agent runtime (Agent Core) and the agent product built on it (JiuwenSwarm).
 
 | Item | What it is | Where | Status |
 |---|---|---|---|
@@ -30,7 +34,7 @@ The agent runtime and the tools around it.
 | Multi-rollout and Best-of-N | Runs a task several times with different strategies and keeps the best result. | agent-core | merged |
 | Team verification | A reviewer agent scores each teammate's output before the lead combines it. | agent-core, JiuwenSwarm | merged |
 | TraceHound | A viewer that replays any past session turn by turn, with cost and tool calls. | JiuwenSwarm | shipped |
-| Evaluation System | Test suites and graders, with a pass-rate gate before release. | Studio, JiuwenSwarm | shipped |
+| Evaluation System | Test suites and graders, with a pass-rate gate before release. | Agent Studio, JiuwenSwarm | shipped |
 | Usability Review | A review with nine user personas that produced 28 ranked issues. | product-wide | delivered |
 | Live agent activity | Shows model calls and worker activity while the agent is running. | JiuwenSwarm | shipped |
 | Skill recommendation | Recommends the skills relevant to the current task. | agent-core | shipped |
@@ -59,7 +63,7 @@ Products built on the platform.
 | LAIX | A decision layer that decides whether an agent should wait, act, ask or escalate. | Creative Apps | v0.18.0 |
 | DigitalMate Web | A web and Android port of another team's HarmonyOS app, used for testing. | Creative Apps | live |
 | openJiuwen Works | A software factory: a bug report goes in, a reproduced and proven fix comes out. | Creative Apps | in progress |
-| TripWise | A multi-agent travel planner that builds a full itinerary. | Studio | shipped |
+| TripWise | A multi-agent travel planner that builds a full itinerary. | Agent Studio | shipped |
 | StudyRoom | A small-group learning room that decides when to wait, hint or call the teacher. | demo | built |
 | Demo applications | Seven small apps: geospatial change, event planning, root-cause analysis, meeting recall, bug reproduction, study guides, daily workouts. | demos | live |
 | Engram | A private knowledge base that searches your own markdown notes. | personal | prototype |
