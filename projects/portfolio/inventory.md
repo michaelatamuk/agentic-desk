@@ -25,6 +25,7 @@ The runtime and SDK that everything else is built on.
 | Multi-rollout and Best-of-N | Runs a task several times with different strategies and keeps the best result. | Agent Core | merged |
 | Team verification | A reviewer agent scores each teammate's output before the lead combines it. | Agent Core, JiuwenSwarm | merged |
 | Skill recommendation | Recommends the skills relevant to the current task. | Agent Core | shipped |
+| Trajectory capture | Records agent turns and tool calls, stores them as samples and sends them to a judge for scoring, feeding online learning. | Agent Core | merged |
 | MCP Integration | Connects to MCP servers and discovers their tools automatically. | Agent Core, Agent Studio | shipped |
 | REST API | All HTTP methods with strict validation, compatible with n8n. | Agent Core, Agent Studio | shipped |
 | Browser Automation | Controls a real browser: navigate, click, fill, extract, screenshot. | Agent Core, Agent Studio | shipped |
@@ -107,7 +108,7 @@ Research and experiments.
 | Agentic briefings | A monthly summary of the agentic AI industry, written for the team. | internal | series |
 
 ## Open questions
-- Candidate: the `trajectories_analyzer` branch on the agent-core fork records turns and tool calls for online learning. It is not TraceHound; confirm before it becomes its own poster.
+- Trajectory capture is a core capability, distinct from TraceHound: the first records and scores runs for learning, the second replays them for people.
 
 - OpenCode Mobile is included as a prototype; drop it if you would rather not show it publicly.
 - Statuses marked *in review* and *prototype* must not read as shipped on the site.
