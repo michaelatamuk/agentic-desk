@@ -23,7 +23,7 @@ The runtime and SDK that everything else is built on.
 | Failure analysis | Read recorded sessions to find why agent tasks fail. | Agent Core | delivered |
 | Failure fixes | Fixed the recurring failures: startup crashes, loops, wrong output paths, losing the task after compression. | Agent Core, JiuwenSwarm | in review |
 | Multi-rollout and Best-of-N | Runs a task several times with different strategies and keeps the best result. | Agent Core | merged |
-| Team verification | A reviewer agent scores each teammate's output before the lead combines it. | Agent Core, JiuwenSwarm | merged |
+| Team verification | A reviewer agent scores each teammate's output before the lead combines it. | Agent Core, JiuwenSwarm | in review |
 | Skill recommendation | Recommends the skills relevant to the current task. | Agent Core | shipped |
 | Trajectory capture | Records agent turns and tool calls, stores them as samples and sends them to a judge for scoring, feeding online learning. | Agent Core | merged |
 | MCP Integration | Connects to MCP servers and discovers their tools automatically. | Agent Core, Agent Studio | shipped |
@@ -55,7 +55,7 @@ The agent product, and the tools that let people trust it.
 | Item | What it is | Where | Status |
 |---|---|---|---|
 | Failure fixes | Fixed the recurring failures: startup crashes, loops, wrong output paths, losing the task after compression. | Agent Core, JiuwenSwarm | in review |
-| Team verification | A reviewer agent scores each teammate's output before the lead combines it. | Agent Core, JiuwenSwarm | merged |
+| Team verification | A reviewer agent scores each teammate's output before the lead combines it. | Agent Core, JiuwenSwarm | in review |
 | TraceHound | A viewer that replays any past session turn by turn, with cost and tool calls. | JiuwenSwarm | shipped |
 | Evaluation System | Test suites and graders, with a pass-rate gate before release. | Agent Studio, JiuwenSwarm | shipped |
 | Usability Review | A review with nine user personas that produced 28 ranked issues. | Agent Studio, JiuwenSwarm | delivered |
@@ -100,13 +100,22 @@ Research and experiments.
 | Item | What it is | Where | Status |
 |---|---|---|---|
 | Self-evolving skills (SAGE / Hermes) | Learns from its own runs and updates its skills; part of it shipped as skill recommendation. | Agent Core, sage | research |
-| Self-healing | Detects failing runs and decides how to recover. | Agent Core, JiuwenSwarm | research |
-| Thalamus | Selects which skills, memory sections and tools enter the context window. | cortex | implementation |
-| SkillForge | Optimises a skill definition offline against a test set. | cortex | experiment |
-| SkillTend | Keeps skills and memory up to date while the agent runs. | cortex | experiment |
+| Self-healing | Detects failing runs and decides how to recover. | Agent Core, JiuwenSwarm | built |
+| Thalamus | Selects which skills, memory sections and tools enter the context window. | cortex | built |
+| SkillForge | Optimises a skill definition offline against a test set. | cortex | built |
+| SkillTend | Keeps skills and memory up to date while the agent runs. | cortex | built |
 | Plugin architecture | A design for making Agent Core and JiuwenSwarm fully pluggable; design only. | Agent Core, JiuwenSwarm | design |
 | Knowledge base | 207 questions on AI engineering, each with how Jiuwen implements it; site, EPUB, Anki and Android app. | personal | published |
 | Agentic briefings | A monthly summary of the agentic AI industry, written for the team. | internal | series |
+
+## 07 · In the field
+
+Where the work meets the industry.
+
+| Item | What it is | Where | Status |
+|---|---|---|---|
+| Future of AI 2026 | Represented openJiuwen at the Tel Aviv conference: full-day booth, live demos and technical Q&A; the project gained about 1,900 GitHub stars in two weeks and national press coverage. | Tel Aviv | 2026 |
+| AAIF working groups | Contributed to the Agentic AI Foundation's working groups on interoperability, evaluation standards and agent architecture. | AAIF | participant |
 
 ## Open questions
 - Trajectory capture is a core capability, distinct from TraceHound: the first records and scores runs for learning, the second replays them for people.

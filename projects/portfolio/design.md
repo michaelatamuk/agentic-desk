@@ -3,7 +3,7 @@
 ## What the page is
 
 A one-shot portfolio: a reader scrolls once and comes away knowing what was built in 2026, where it
-lives, and that it is more than a list of tickets. Six chapters, each opening with a large numeral
+lives, and that it is more than a list of tickets. Seven chapters, each opening with a large numeral
 and one plain sentence, followed by posters.
 
 ## Chapters, and the feeling each should give
@@ -20,6 +20,7 @@ products built on it.
 | **04 · Surfaces** | IDE plugins, Browser extension, JupyterLab integration, SDKs, BeeChat, VibeStudio | "It meets developers wherever they work." |
 | **05 · Products** | HOPA, CoachMe, LAIX, DigitalMate Web, openJiuwen Works, TripWise, StudyRoom, Demo applications, Engram, Pattern, Scout, OpenCode Mobile | "And then he shipped things people want." |
 | **06 · Research** | Self-evolving skills (SAGE / Hermes), Self-healing, Thalamus, SkillForge, SkillTend, Plugin architecture, Knowledge base, Agentic briefings | "He is building what comes next." |
+| **07 · In the field** | Future of AI 2026, AAIF working groups | "He takes the work outside the building." |
 
 The Holds column lists the exact poster names in `inventory.md`; adding an item there means adding it
 here. The feeling is a constraint, not decoration: the chapter opener, the poster images and the

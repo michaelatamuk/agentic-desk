@@ -5,7 +5,7 @@ The site itself is the public artifact; this folder is its source of truth.
 
 ## Status
 
-- **Content inventory** — complete (December 2026), six chapters, see `inventory.md`
+- **Content inventory** — complete (December 2026), seven chapters, see `inventory.md`
 - **Design** — three directions proposed, none chosen yet, see `design.md`
 - **Build** — not started
 
@@ -13,7 +13,7 @@ The site itself is the public artifact; this folder is its source of truth.
 
 | File | Contents |
 |---|---|
-| `inventory.md` | Every item in the portfolio, grouped into six chapters, with a plain description and where it lives |
+| `inventory.md` | Every item in the portfolio, grouped into seven chapters, with a plain description and where it lives |
 | `design.md` | Visual directions, page anatomy, poster format, assets and stack |
 
 ## Relation to the rest of the repo
