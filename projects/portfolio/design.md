@@ -14,7 +14,7 @@ products built on it.
 
 | Chapter | Holds | The feeling it should give |
 |---|---|---|
-| **01 · Agent Core** | Failure analysis, Failure fixes, Multi-rollout and Best-of-N, Team verification, Skill recommendation, MCP Integration, REST API, Browser Automation, File Transfer (FTP/FTPS/SFTP), TraceHound | "He built the ground everything else stands on." |
+| **01 · Agent Core** | Failure analysis, Failure fixes, Multi-rollout and Best-of-N, Team verification, Skill recommendation, MCP Integration, REST API, Browser Automation, File Transfer (FTP/FTPS/SFTP) | "He built the ground everything else stands on." |
 | **02 · Agent Studio** | Workflow Import & Export, Plugin Marketplace, Scheduled Triggers, Browser Automation, File Transfer (FTP/FTPS/SFTP), Connect, Studio fixes, MCP Integration, REST API, Evaluation System | "He built the workshop where agents are made." |
 | **03 · JiuwenSwarm** | TraceHound, Evaluation System, Usability Review, Live agent activity, Failure fixes, Team verification | "He made an agent you can trust." |
 | **04 · Surfaces** | IDE plugins, Browser extension, JupyterLab integration, SDKs, BeeChat, VibeStudio | "It meets developers wherever they work." |

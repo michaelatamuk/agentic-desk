@@ -29,7 +29,6 @@ The runtime and SDK that everything else is built on.
 | REST API | All HTTP methods with strict validation, compatible with n8n. | Agent Core, Agent Studio | shipped |
 | Browser Automation | Controls a real browser: navigate, click, fill, extract, screenshot. | Agent Core, Agent Studio | shipped |
 | File Transfer (FTP/FTPS/SFTP) | Uploads and downloads files with authentication, retries and pooling. | Agent Core, Agent Studio | shipped |
-| TraceHound | A viewer that replays any past session turn by turn, with cost and tool calls. | JiuwenSwarm, Agent Core | shipped |
 
 ## 02 · Agent Studio
 
@@ -56,7 +55,7 @@ The agent product, and the tools that let people trust it.
 |---|---|---|---|
 | Failure fixes | Fixed the recurring failures: startup crashes, loops, wrong output paths, losing the task after compression. | Agent Core, JiuwenSwarm | in review |
 | Team verification | A reviewer agent scores each teammate's output before the lead combines it. | Agent Core, JiuwenSwarm | merged |
-| TraceHound | A viewer that replays any past session turn by turn, with cost and tool calls. | JiuwenSwarm, Agent Core | shipped |
+| TraceHound | A viewer that replays any past session turn by turn, with cost and tool calls. | JiuwenSwarm | shipped |
 | Evaluation System | Test suites and graders, with a pass-rate gate before release. | Agent Studio, JiuwenSwarm | shipped |
 | Usability Review | A review with nine user personas that produced 28 ranked issues. | product-wide | delivered |
 | Live agent activity | Shows model calls and worker activity while the agent is running. | JiuwenSwarm | shipped |
@@ -108,6 +107,7 @@ Research and experiments.
 | Agentic briefings | A monthly summary of the agentic AI industry, written for the team. | internal | series |
 
 ## Open questions
+- Candidate: the `trajectories_analyzer` branch on the agent-core fork records turns and tool calls for online learning. It is not TraceHound; confirm before it becomes its own poster.
 
 - OpenCode Mobile is included as a prototype; drop it if you would rather not show it publicly.
 - Statuses marked *in review* and *prototype* must not read as shipped on the site.
