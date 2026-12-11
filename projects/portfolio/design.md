@@ -10,15 +10,16 @@ and one plain sentence, followed by posters.
 
 | Chapter | Holds | The feeling it should give |
 |---|---|---|
-| **01 · OpenJiuwen** | Platform capabilities, Connect | "He built the ground everything else stands on." |
-| **02 · The agent** | Failure analysis and fixes, rollout and verification, TraceHound, evaluation, usability review, live activity, skill recommendation | "He made an agent you can trust." |
-| **03 · Surfaces** | IDE, browser, JupyterLab, SDKs, BeeChat, VibeStudio | "It meets developers wherever they work." |
-| **04 · Products** | HOPA, CoachMe, LAIX, DigitalMate Web, Works, TripWise, StudyRoom, demos, Engram, Pattern, Scout | "And then he shipped things people want." |
-| **05 · Research** | Self-evolving skills, self-healing, Thalamus, SkillForge, SkillTend, knowledge base, briefings | "He is building what comes next." |
+| **01 · OpenJiuwen** | Workflow Import & Export, Plugin Marketplace, MCP Integration, Scheduled Triggers, Browser Automation, File Transfer, REST API, Connect, platform fixes | "He built the ground everything else stands on." |
+| **02 · The agent** | Failure analysis, Failure fixes, Multi-rollout and Best-of-N, Team verification, TraceHound, Evaluation System, Usability Review, Live agent activity, Skill recommendation | "He made an agent you can trust." |
+| **03 · Surfaces** | IDE plugins, Browser extension, JupyterLab integration, SDKs, BeeChat, VibeStudio | "It meets developers wherever they work." |
+| **04 · Products** | HOPA, CoachMe, LAIX, DigitalMate Web, openJiuwen Works, TripWise, StudyRoom, Demo applications, Engram, Pattern, Scout (plus OpenCode Mobile if confirmed) | "And then he shipped things people want." |
+| **05 · Research** | Self-evolving skills (SAGE / Hermes), Self-healing, Thalamus, SkillForge, SkillTend, Knowledge base, Agentic briefings | "He is building what comes next." |
 
-The feeling is a constraint, not decoration: the chapter opener, the poster images and the one-line
-descriptions all have to serve it. A poster that does not support its chapter's feeling either moves
-to another chapter or leaves the page.
+The Holds column lists the exact poster names in `inventory.md`; adding an item there means adding it
+here. The feeling is a constraint, not decoration: the chapter opener, the poster images and the
+one-line descriptions all have to serve it. A poster that does not support its chapter's feeling
+either moves to another chapter or leaves the page.
 
 
 ## Page anatomy
