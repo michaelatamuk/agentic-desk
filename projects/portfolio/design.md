@@ -14,8 +14,8 @@ products built on it.
 
 | Chapter | Holds | The feeling it should give |
 |---|---|---|
-| **01 · Agent Core** | Failure analysis, Failure fixes, Multi-rollout and Best-of-N, Team verification, Skill recommendation | "He built the ground everything else stands on." |
-| **02 · Agent Studio** | Workflow Import & Export, Plugin Marketplace, MCP Integration, Scheduled Triggers, Browser Automation, File Transfer, REST API, Connect, Studio fixes | "He built the workshop where agents are made." |
+| **01 · Agent Core** | Failure analysis, Failure fixes, Multi-rollout and Best-of-N, Team verification, Skill recommendation, MCP Integration, REST API | "He built the ground everything else stands on." |
+| **02 · Agent Studio** | Workflow Import & Export, Plugin Marketplace, Scheduled Triggers, Browser Automation, File Transfer, Connect, Studio fixes | "He built the workshop where agents are made." |
 | **03 · JiuwenSwarm** | TraceHound, Evaluation System, Usability Review, Live agent activity | "He made an agent you can trust." |
 | **04 · Surfaces** | IDE plugins, Browser extension, JupyterLab integration, SDKs, BeeChat, VibeStudio | "It meets developers wherever they work." |
 | **05 · Products** | HOPA, CoachMe, LAIX, DigitalMate Web, openJiuwen Works, TripWise, StudyRoom, Demo applications, Engram, Pattern, Scout (plus OpenCode Mobile if confirmed) | "And then he shipped things people want." |

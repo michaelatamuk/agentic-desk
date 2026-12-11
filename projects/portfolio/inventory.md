@@ -21,6 +21,8 @@ The runtime and SDK that everything else is built on.
 | Multi-rollout and Best-of-N | Runs a task several times with different strategies and keeps the best result. | Agent Core | merged |
 | Team verification | A reviewer agent scores each teammate's output before the lead combines it. | Agent Core, JiuwenSwarm | merged |
 | Skill recommendation | Recommends the skills relevant to the current task. | Agent Core | shipped |
+| MCP Integration | Connects to MCP servers and discovers their tools automatically. | Agent Core, Agent Studio | shipped |
+| REST API | All HTTP methods with strict validation, compatible with n8n. | Agent Core, Agent Studio | shipped |
 
 ## 02 · Agent Studio
 
@@ -30,11 +32,9 @@ The visual platform where agents and workflows are built.
 |---|---|---|---|
 | Workflow Import & Export | Imports n8n workflows; exports workflows as standalone Python code. | Agent Studio | shipped |
 | Plugin Marketplace | A plugin marketplace with categories, schema validation and a CLI to create new plugins. | Agent Studio | shipped |
-| MCP Integration | Connects to MCP servers and discovers their tools automatically. | Agent Core, Agent Studio | shipped |
 | Scheduled Triggers | Runs agents and workflows on cron schedules, webhooks or content changes. | Agent Studio | shipped |
 | Browser Automation | Controls a real browser: navigate, click, fill, extract, screenshot. | Agent Studio | shipped |
 | File Transfer (FTP/FTPS/SFTP) | Uploads and downloads files with authentication, retries and pooling. | Agent Studio | shipped |
-| REST API | All HTTP methods with strict validation, compatible with n8n. | Agent Core, Agent Studio | shipped |
 | Connect | Runs the platform from Telegram, Slack, Discord, WhatsApp, Teams, Email, SMS, CLI and MCP. | Agent Studio | shipped |
 | Studio fixes | Fixes for MCP arguments, plugin cleanup, trigger runs and Docker installs. | Agent Studio | shipped |
 
