@@ -12,6 +12,8 @@ A chapter groups items by where they mostly live; the column keeps the rest hone
 
 Where also includes the Gitcode forks `michaelhuawei/agent-core` and `michaelhuawei/agent-studio`, whose branches were never mirrored to GitHub: `browser-component`, `ftp_component`, `rest_api_curl`, `feature/self-healing-engine`, `feature/self-evolution_hermess_style`, `trajectories_analyzer`. Work on those branches counts.
 
+A capability that exists in more than one product appears in every chapter that ships it, with the same poster and the same Where column. Agent Core is the foundation, so several items appear in both the core chapter and the product chapters that expose them.
+
 ## 01 · Agent Core
 
 The runtime and SDK that everything else is built on.
@@ -37,6 +39,8 @@ The visual platform where agents and workflows are built.
 | Workflow Import & Export | Imports n8n workflows; exports workflows as standalone Python code. | Agent Studio | shipped |
 | Plugin Marketplace | A plugin marketplace with categories, schema validation and a CLI to create new plugins. | Agent Studio | shipped |
 | Scheduled Triggers | Runs agents and workflows on cron schedules, webhooks or content changes. | Agent Studio | shipped |
+| Browser Automation | Controls a real browser: navigate, click, fill, extract, screenshot. | Agent Core, Agent Studio | shipped |
+| File Transfer (FTP/FTPS/SFTP) | Uploads and downloads files with authentication, retries and pooling. | Agent Core, Agent Studio | shipped |
 | Connect | Runs the platform from Telegram, Slack, Discord, WhatsApp, Teams, Email, SMS, CLI and MCP. | Agent Studio | shipped |
 | Studio fixes | Fixes for MCP arguments, plugin cleanup, trigger runs and Docker installs. | Agent Studio | shipped |
 
