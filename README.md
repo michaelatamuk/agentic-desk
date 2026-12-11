@@ -22,6 +22,7 @@ middleware we are building on top of it, and products our company builds elsewhe
 | `projects/apps/` | Apps built on top of the platform, and the interface they may use |
 | `projects/apps/max/` | Max, the smart home app: product, algorithms and demo |
 | `projects/openjiuwen/channels/` | Channels, the shipped surfaces, as portfolio material |
+| `projects/portfolio/` | A personal 2026 portfolio page: content inventory (`inventory.md`) and design (`design.md`) |
 
 Before starting a new app, read the [agentic app build playbook](projects/openjiuwen/agentic-app-build-playbook.md): the boundary, contracts, order of work and traps that should survive a change of domain.
 
