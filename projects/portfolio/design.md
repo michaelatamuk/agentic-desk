@@ -18,7 +18,7 @@ products built on it.
 | **02 · Agent Studio** | Workflow Import & Export, Plugin Marketplace, Scheduled Triggers, Browser Automation, File Transfer (FTP/FTPS/SFTP), Connect, Studio fixes | "He built the workshop where agents are made." |
 | **03 · JiuwenSwarm** | TraceHound, Evaluation System, Usability Review, Live agent activity | "He made an agent you can trust." |
 | **04 · Surfaces** | IDE plugins, Browser extension, JupyterLab integration, SDKs, BeeChat, VibeStudio | "It meets developers wherever they work." |
-| **05 · Products** | HOPA, CoachMe, LAIX, DigitalMate Web, openJiuwen Works, TripWise, StudyRoom, Demo applications, Engram, Pattern, Scout (plus OpenCode Mobile if confirmed) | "And then he shipped things people want." |
+| **05 · Products** | HOPA, CoachMe, LAIX, DigitalMate Web, openJiuwen Works, TripWise, StudyRoom, Demo applications, Engram, Pattern, Scout, OpenCode Mobile | "And then he shipped things people want." |
 | **06 · Research** | Self-evolving skills (SAGE / Hermes), Self-healing, Thalamus, SkillForge, SkillTend, Knowledge base, Agentic briefings | "He is building what comes next." |
 
 The Holds column lists the exact poster names in `inventory.md`; adding an item there means adding it

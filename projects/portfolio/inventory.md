@@ -99,7 +99,7 @@ Research and experiments.
 
 ## Open questions
 
-- OpenCode Mobile is optional; confirm before it appears publicly.
+- OpenCode Mobile is included as a prototype; drop it if you would rather not show it publicly.
 - Statuses marked *in review* and *prototype* must not read as shipped on the site.
 - The knowledge base and the briefings are personal/team work, not company products; keep the wording neutral.
 - Agent Core is the ground; Agent Studio and JiuwenSwarm are products on it. Do not describe them as siblings.
