@@ -7,6 +7,7 @@ projects have built, a catalog of relevant repositories, and a bottom-up map of 
 |---|---|
 | `briefings/` | One briefing per month, plus the process and format documents |
 | `studies/` | Snapshots of what other companies and projects have built |
+| `podcasts/` | Hebrew audio overviews of external articles and papers, with transcripts |
 | `repos/` | Catalogs of relevant public repositories |
 | `agentic-stack/` | A 14-layer, bottom-up map of the agentic industry; each layer has a short page and one visual |
 
@@ -19,6 +20,15 @@ projects have built, a catalog of relevant repositories, and a bottom-up map of 
 - `studies/deepseek-harness.md` — DeepSeek's plugin kernel, the model for the plugin proposal
 - `studies/icode.md` - iCode architecture
 - `studies/laya.md` - Laya, an on-device decision engine
+
+## Podcasts
+
+Three two-host episodes in Hebrew, one per source, each walking the source in order. Audio and
+transcripts together; see `podcasts/README.md`.
+
+- `podcasts/2026-12-12-building-persistent-agents-he` — the LangChain white paper on persistent agents
+- `podcasts/2026-12-12-building-always-on-agents-he` — Anthropic's guide to always-on agents
+- `podcasts/2026-12-12-openjiuwen-paper-he` — the openJiuwen paper on composable harnesses
 
 ## Repo catalogs
 
