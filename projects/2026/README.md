@@ -6,7 +6,7 @@ does not make a case for the person who did it. That distinction decides everyth
 ## Status
 
 - **Index** — built and live: one page, two parts and a coda, 46 entries in nine groups (see "Shipped structure")
-- **Grouping** — by what the work touched: six capability groups. The product an entry lived in is a label on the line, not a heading.
+- **Grouping** — three logical parts: Agent runtime, Agent Studio, JiuwenSwarm. Every entry, research included, belongs to exactly one.
 - **Pages** — two exist: HOPA, CoachMe. The rest are single lines.
 - **`inventory.md`** — the source inventory; still uses the older seven-chapter split
 - **`design.md`** — superseded; describes a rejected chapter/poster model
@@ -44,7 +44,7 @@ shareable by link, not discoverable.
 
 ## Shipped structure
 
-1. **OpenJiuwen Harness** — what runs the work · when it fails · evidence · tools · where it is reached · what it knows. Each line names where it lived: Core, Studio, JiuwenSwarm, Channels or Research.
+1. **OpenJiuwen Harness** — three parts, one per product: **Agent runtime** (what both products run on) · **Agent Studio** (visual building) · **JiuwenSwarm** (the product people run).
 2. **On top of it** — Phone Personal Agent · Systems · Layer · Agentic apps
 3. **In the field** — conference, standards work, knowledge base, briefings
 
