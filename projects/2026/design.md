@@ -1,3 +1,5 @@
+> **Superseded.** The chapter/poster model below was abandoned; the site is now a single year record. Kept for the record, not as a plan.
+
 # Portfolio design
 
 ## What the page is
