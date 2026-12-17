@@ -13,6 +13,7 @@ projects have built, a catalog of relevant repositories, and a bottom-up map of 
 
 ## Studies
 
+- `studies/2026-12-17-aaif-project-proposals.md` — all 72 AAIF project proposals (accepted, under review, postponed, declined), grouped by theme, with outcome notes
 - `studies/2026-11-30-apps-on-agents.md` — the app layer above agents: what launched in China, the world and Huawei in November 2026
 - `studies/2026-11-21-software-factories.md` — what a software factory is, what happened in the last six weeks in the US and China, and what the evidence says
 - `studies/2026-10-06-competitor-mechanisms.md` - competitor agent mechanisms and demos
