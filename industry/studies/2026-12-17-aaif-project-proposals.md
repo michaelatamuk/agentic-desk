@@ -1,172 +1,502 @@
-# AAIF project proposals — full landscape
+# AAIF project proposals — what people are building
 
-*Snapshot: 17 December 2026. Source: [aaif/project-proposals](https://github.com/aaif/project-proposals/issues) — all 72 non-PR proposal issues (#1–#82; missing numbers are PRs or non-proposal items). Outcomes taken from issue labels and Technical Committee comments on the snapshot date.*
+*Snapshot: 17 December 2026. Source: [aaif/project-proposals](https://github.com/aaif/project-proposals/issues) — all 72 non-PR project proposals (#1–#82). This is a reading guide to the ideas, not an endorsement of any project.*
 
-This is a study list of what people are proposing to the Agentic AI Foundation (AAIF), including rejected and too-early submissions. Each entry is grouped by primary theme; descriptions are short paraphrases of the proposals, not endorsements. Follow the issue number link to read the original application and full discussion.
+Each entry is grouped by the problem it solves and written to be understood on its own, without opening the original issue. The issue number links to the full application and discussion. A short status is included at the end of each entry for context, but the main point of this document is **what each project is about**.
 
-## At a glance
+**Quick glossary:** **MCP** (Model Context Protocol) is a common way for AI assistants to call external tools and data. An **MCP server** is a service that exposes tools or data through MCP. **A2A** (Agent2Agent) is a protocol for AI agents to talk to each other. **Policy-as-code** means rules for what an agent may do are written as machine-readable code and checked automatically. **REST / gRPC / SOAP (WSDL)** are common ways software systems call each other. **OAuth** is a standard way to grant an app limited access to an account. **RAG** (retrieval-augmented generation) means an AI model looks up external information before answering. **SQLite** is a small database stored in a single file. **Kubernetes** is a system for running containerized software across servers. **Ed25519** is a modern digital-signature algorithm. **Zero-knowledge proof** is a cryptographic way to prove something is true without revealing the underlying data. **Hash chain / Merkle tree** is a tamper-evident record where each entry is linked to fingerprints of earlier entries. **SSRF** (server-side request forgery) is an attack that tricks a server into calling internal systems.
 
-| Outcome | Count |
-|---|---:|
-| Approved / signed | 7 |
-| TC approved (GB vote / paperwork) | 3 |
-| Under review | 9 |
-| Postponed | 4 |
-| Too early / declined | 19 |
-| Declined | 26 |
-| Duplicate | 1 |
-| Withdrew | 1 |
-| Closed / other | 2 |
-| **Total** | **72** |
+## Categories at a glance
 
-### Category overview
+| Category | Projects | What it covers |
+|---|---:|---|
+| [Protocols & interoperability](#protocols) | 16 | Formats and protocols that let agents talk to tools, models, editors, other agents, or each other. |
+| [Gateways, registries & discovery](#gateways) | 7 | Proxies, gateways, directories and registries that route traffic, find agent resources, or manage a catalog of them. |
+| [Security, policy & guardrails](#security) | 16 | Tools that check, limit, filter or block what an agent is allowed to do or see. |
+| [Identity, receipts & audit](#trust) | 11 | Ways to know who an agent is, what it did, under whose authority, and how to verify that later. |
+| [Memory & context](#memory) | 6 | Ways for agents to remember conversations, facts, skills or user preferences across sessions. |
+| [Runtime, orchestration & sandboxes](#runtime) | 10 | Platforms that run agents safely, coordinate multiple agents, recover jobs, or supply compute. |
+| [Apps, UX & other ideas](#apps) | 6 | End-user experiences, visual agent interfaces, community projects and early ideas. |
 
-| Category | Proposals | Accepted / advancing | Under review | Postponed | Declined / too early / other |
-|---|---:|---:|---:|---:|---:|
-| [Protocols, interoperability & standards](#protocols) | 16 | 5 | 1 | 0 | 10 |
-| [Gateways, registries & discovery](#gateways) | 7 | 2 | 1 | 4 | 0 |
-| [Security, policy & runtime guardrails](#security) | 16 | 0 | 2 | 0 | 14 |
-| [Identity, provenance & accountability](#trust) | 11 | 0 | 3 | 0 | 8 |
-| [Memory, context & knowledge](#memory) | 6 | 0 | 2 | 0 | 4 |
-| [Runtime, orchestration & execution infrastructure](#runtime) | 10 | 3 | 0 | 0 | 7 |
-| [Agent UX, apps & community ideas](#apps) | 6 | 0 | 0 | 0 | 6 |
+### What people are building — the short version
 
-## What the list shows
-
-- **This is an infrastructure/standards venue, not a consumer-app venue.** Almost all proposals fall into protocols, gateways/registries, security/policy, identity/provenance, memory, runtime/orchestration. End-user apps are rare (#9 prompts.chat, #25, #33, #66) and were declined or too early; one consumer-adjacent web UI was declined as a venue question. A travel planner like TripWise would be an outlier unless framed around a reusable agent-safety mechanism.
-- **Accepted projects look like real standards/runtimes with multi-organisation backing:** A2A (#37), ACP (#1), Agent Skills (#47), Open Responses (#41), OpenEnv (#50), agentgateway (#11), Agent Router (#18), OpenSandbox (#26), Agent Plugins (#56), meshllm (#70). Several were already Linux Foundation/ecosystem projects or had cross-vendor maintainers and external contributors.
-- **The dominant rejection reason is 'Too Early' — not quality, but outside signal.** In the recent wave (Nov–Dec 2026), #79 Quilzo, #78 Fabric, #71 Aertun, #69 Runkite, #65 kdeps, #54 legacy2mcp, #73 hippo-memory, #72 anySQL, #82 Software Factory and #81 Ambit were all declined for a short public track record and/or no users, contributors, implementers or evaluators outside the author's project. Two independent proposals (#71, #79) came from the same solo author; #81 Ambit chose to go through a working group first.
-- **Technical quality alone is not enough.** Several declined proposals were explicitly praised for careful engineering (#31 Safe Zone, #32 Ferridis, #49 Flywheel, #53 WCP, #54 legacy2mcp) but still failed on outside signal, public history or stage fit.
-- **Other decline reasons:** spec-in-isolation/pre-implementation (#17 DAP, #33 GovGR, #76 Harmony VM, #25), out of scope for AAIF's infrastructure layer (#74 sources-lib, #67 URACE, #9 prompts.chat), missing source code/binaries only (#63 OTS), umbrella/too-broad scope (#8 MCP Tools, #19 Agent Governance Toolkit), refusal to transfer trademarks/domain or standards-contribution model (#38), overlap/registry fragmentation (#29, #59, #75 postponed), and Growth-stage evidence not meeting the bar in earlier 2026 reviews (#2, #5, #7, #10, #12, #14, #15, #16, #20).
-- **What gets accepted at Sandbox/Growth:** working implementation, public repo and open-source license, roughly 3+ months of public history, outside contributors/users/implementers, multi-organisation maintainership, clear governance, willingness to transfer project assets, and a clear relation to existing AAIF projects/workstreams. Recent policy added Sandbox (earlier 2026 reviews note there was no Sandbox tier yet, which explains some older declines like #27).
-- **Recurring technical themes:**
-  - identity, signed receipts, provenance and audit of agent actions (#80, #81, #42, #71, #20, #14, #40, #43, #68);
-  - policy enforcement/firewalls/guardrails (#51 Prismor, #19, #12 SINT, #16 PIC, #17 DAP, #7, #31, #62, #77);
-  - memory layers (#52 Neo4j Agent Memory, #48 Spector, #73 hippo-memory, #5 MnemoPay);
-  - registries/gateways for MCP and agent resources (#11, #18, #29, #39, #57, #59, #75);
-  - sandboxes and orchestration (#26 OpenSandbox, #34 Durable Agents, #50 OpenEnv, #69 Runkite, #82 Software Factory, #79 Quilzo);
-  - formats/skills/plugins (#47 Agent Skills, #56 Agent Plugins, #46 ANP, #45 PACT, #1 ACP, #37 A2A).
+- **Making agents talk to things:** protocols for editors ↔ coding agents, agent ↔ agent communication, tool descriptions, skills and plugin packaging.
+- **Watching and controlling agents:** policy checkpoints, firewalls, privacy filters, sandboxes, approval gates and spend/audit controls.
+- **Proving what happened:** agent identity, signed receipts, tamper-evident audit logs and outside-verifiable records of actions.
+- **Remembering:** memory layers for conversations, facts, coding conventions and user preferences.
+- **Finding and routing:** gateways, registries and proxies for MCP servers, agents and reusable resources.
+- **Running agents:** execution environments, workflow engines, control planes, job recovery and distributed inference.
+- **Very few consumer apps:** almost everything submitted is infrastructure or a developer tool; end-user apps and community content were rare and mostly declined.
 
 ---
 
-## <a id="protocols"></a>Protocols, interoperability & standards
+## <a id="protocols"></a>Protocols & interoperability
 
-Specifications and formats that let agents, tools, models or codebases interoperate.
+Formats and protocols that let agents talk to tools, models, editors, other agents, or each other.
 
-| # | Project | Outcome / note | What it is |
-|---:|---|---|---|
-| [#74](https://github.com/aaif/project-proposals/issues/74) | **sources-lib** | Declined — scope: general integration library, not agentic infrastructure layer | sources-lib: Rust crate providing a uniform `SourceAdapter` protocol over files, shell, HTTP, Git/GitHub, databases, metrics, MCP servers and A2A agents, with a JSON-RPC MCP sidecar and Axum HTTP control plane. |
-| [#63](https://github.com/aaif/project-proposals/issues/63) | **Open Tool Specification (OTS)** | Declined — binaries only/no source code; short history | Open Tool Specification (OTS): declarative, language-agnostic, contract-first specification for MCP tools, resources and prompts — 'OpenAPI for MCP capabilities'. |
-| [#56](https://github.com/aaif/project-proposals/issues/56) | **Agent Plugins** | TC Approved · Growth (GB vote, paperwork unsigned) | Agent Plugins: open vendor-neutral standard for packaging reusable agent extensions (Agent Skills + MCP server configurations) into distributable plugins across compatible clients. |
-| [#55](https://github.com/aaif/project-proposals/issues/55) | **agentproto-privacy-preserving-dialog-recovery** | Too Early · Declined — repo created hours before filing; no public history | agentproto privacy-preserving dialog recovery: research prototype for reliable multi-agent communication and dialog recovery across independent administrative domains with authorization enforcement. |
-| [#54](https://github.com/aaif/project-proposals/issues/54) | **legacy2mcp** | Too Early · Declined — good safety design and outside contributors arriving, but repo too new | legacy2mcp: generates typed MCP servers/tools from legacy enterprise systems (SOAP/WSDL, relational databases, older REST APIs); validates every call and never lets the LLM write SQL. |
-| [#53](https://github.com/aaif/project-proposals/issues/53) | **Weft Coordination Protocol (WCP) and Agent Hooks Core** | Declined — right direction; advised to build on OWASP ACS and via AAIF working groups; too early | Weft Coordination Protocol (WCP) + Agent Hooks Core: moves multi-agent code-collision detection to edit time via pre/post tool-call hooks and a per-repository ordered event log. |
-| [#47](https://github.com/aaif/project-proposals/issues/47) | **Agent Skills** | Approved · Impact (signed) | Agent Skills: lightweight open format for extending agents with a folder containing `SKILL.md` metadata/instructions plus optional scripts and resources. |
-| [#46](https://github.com/aaif/project-proposals/issues/46) | **Agent Network Protocol (ANP)** | Under Review · Sandbox | Agent Network Protocol (ANP): communication protocol stack for agents on the open Internet — cross-platform identity, discovery, secure communication and collaboration. |
-| [#45](https://github.com/aaif/project-proposals/issues/45) | **PACT** | Too Early · Declined — short track record / outside signal | PACT: small, human-readable vendor-neutral spec describing an AI agent via capability, cognition, contract and interface fields; designed not to replace A2A/MCP/ANP. |
-| [#44](https://github.com/aaif/project-proposals/issues/44) | **RelayReady** | Too Early · Declined — repo/org created an hour before filing; no outside history | RelayReady: portable handoff/readback contract plus deterministic validator for unfinished agent tasks — goals, invariants, stale facts, rejected approaches, open human questions. |
-| [#41](https://github.com/aaif/project-proposals/issues/41) | **Open Responses** | Approved · Impact (signed) | Open Responses: vendor-neutral specification and conformance project for LLM APIs derived from the OpenAI Responses API — requests, output items, multimodal content, tool calls, streaming. |
-| [#37](https://github.com/aaif/project-proposals/issues/37) | **Agent2Agent Protocol (A2A)** | Approved · Growth (signed; already LF project) | Agent2Agent Protocol (A2A): open standard for communication and interoperability between independent, potentially opaque agent systems — discovery, interaction model, secure collaboration. |
-| [#32](https://github.com/aaif/project-proposals/issues/32) | **Ferridis** | Too Early · Declined — careful engineering, but short track record / outside signal | Ferridis: Rust reference design for an experience layer above MCP/A2A — user-authorized OAuth connections, federated capability mesh, lazy-loaded schemas and manifest signing. |
-| [#27](https://github.com/aaif/project-proposals/issues/27) | **workspace.json** | Declined — requested Sandbox when AAIF had only Growth entry; not a working project fit | workspace.json: convention/spec for structured codebase intelligence (`.agents/workspace.json`) describing fragile files, past AI breakage and project-specific agent rules. |
-| [#8](https://github.com/aaif/project-proposals/issues/8) | **MCP Tools** | Declined — umbrella of loosely related projects; too early, no roadmap/production deployments | MCP Tools: community organisation and umbrella of multiple MCP development/data-integration projects. |
-| [#1](https://github.com/aaif/project-proposals/issues/1) | **Agent Client Protocol (ACP)** | TC Approved · Growth (GB vote, paperwork unsigned) | Agent Client Protocol (ACP): standardises communication between code editors/IDEs and AI coding agents (like LSP for agents); created by Zed Industries with JetBrains. |
+### sources-lib · [#74](https://github.com/aaif/project-proposals/issues/74)
+
+A Rust library that gives one adapter interface for many data sources — files, shell, HTTP, Git/GitHub, databases, directories, metrics, MCP servers and A2A agents — with a JSON-RPC MCP sidecar and an HTTP control server.
+
+*Status at snapshot: Declined.*
+
+### Open Tool Specification (OTS) · [#63](https://github.com/aaif/project-proposals/issues/63)
+
+A contract-first, language-agnostic specification for describing MCP tools, resources and prompts — like OpenAPI does for REST APIs — so people and machines can read what a tool does and what inputs it needs.
+
+*Status at snapshot: Declined.*
+
+### Agent Plugins · [#56](https://github.com/aaif/project-proposals/issues/56)
+
+An open, vendor-neutral standard for packaging reusable agent extensions into installable plugins. A plugin can bundle reusable skill folders (instructions and scripts) and MCP server configurations, and works across compatible AI clients.
+
+*Status at snapshot: TC approved · Growth (GB vote / paperwork).*
+
+### agentproto-privacy-preserving-dialog-recovery · [#55](https://github.com/aaif/project-proposals/issues/55)
+
+A research prototype for keeping multi-agent conversations recoverable when a gateway fails, while preserving each domain's identifiers and enforcing authorization rules across administrative boundaries.
+
+*Status at snapshot: Declined · too early.*
+
+### legacy2mcp · [#54](https://github.com/aaif/project-proposals/issues/54)
+
+A tool that turns legacy enterprise systems — SOAP/WSDL services, relational databases and older REST APIs — into typed MCP tools that AI agents can call safely. Tools are generated from the live schema, every call is validated, and the model never writes SQL itself.
+
+*Status at snapshot: Declined · too early.*
+
+### Weft Coordination Protocol (WCP) and Agent Hooks Core · [#53](https://github.com/aaif/project-proposals/issues/53)
+
+A coordination protocol for multiple coding agents editing the same repository at once. Every edit passes through tool-call hooks to a per-repository coordinator that keeps one ordered event log, so collisions are caught when edits happen instead of at merge time.
+
+*Status at snapshot: Declined.*
+
+### Agent Skills · [#47](https://github.com/aaif/project-proposals/issues/47)
+
+A simple open format for giving an AI agent a new skill. A skill is a folder with a `SKILL.md` file containing metadata and instructions, plus optional scripts and reference files that the agent can load when relevant.
+
+*Status at snapshot: Approved · Impact (signed).*
+
+### Agent Network Protocol (ANP) · [#46](https://github.com/aaif/project-proposals/issues/46)
+
+A communication protocol for agents on the open internet: how agents from different platforms identify themselves, discover each other, and communicate and collaborate securely.
+
+*Status at snapshot: Under review · Sandbox.*
+
+### PACT · [#45](https://github.com/aaif/project-proposals/issues/45)
+
+A small, human-readable spec for describing an AI agent in a machine-readable way, covering four things: what it can do, how it works, what it promises (contract) and how to connect to it (interface).
+
+*Status at snapshot: Declined · too early.*
+
+### RelayReady · [#44](https://github.com/aaif/project-proposals/issues/44)
+
+A handoff format and validator for unfinished agent tasks. The sender records goals, things that must stay true, out-of-date facts, rejected approaches and open questions; the receiver must acknowledge them before continuing.
+
+*Status at snapshot: Declined · too early.*
+
+### Open Responses · [#41](https://github.com/aaif/project-proposals/issues/41)
+
+A vendor-neutral specification for language-model APIs, based on OpenAI's Responses API. It defines how requests, streamed output, tool calls and mixed text/image content are represented so providers and client libraries can interoperate.
+
+*Status at snapshot: Approved · Impact (signed).*
+
+### Agent2Agent Protocol (A2A) · [#37](https://github.com/aaif/project-proposals/issues/37)
+
+An open standard that lets AI agents built by different vendors or frameworks talk to each other. Agents can discover each other's capabilities, exchange tasks and collaborate even when built on different systems.
+
+*Status at snapshot: Approved · Growth (signed).*
+
+### Ferridis · [#32](https://github.com/aaif/project-proposals/issues/32)
+
+A Rust reference implementation for an 'experience layer' above MCP and A2A. Instead of installing servers, users approve OAuth connections to services; capabilities are discovered through a federated catalog with signed manifests and lazy-loaded schemas.
+
+*Status at snapshot: Declined · too early.*
+
+### workspace.json · [#27](https://github.com/aaif/project-proposals/issues/27)
+
+A convention for a JSON file (`.agents/workspace.json`) that describes a codebase to AI coding agents: what the project does, which files are fragile, what tools broke things before, and how agents should behave in that repository.
+
+*Status at snapshot: Declined.*
+
+### MCP Tools · [#8](https://github.com/aaif/project-proposals/issues/8)
+
+A community organisation that gathers many separate open-source projects for making MCP (tool-use) development, data integration and security easier. It is an umbrella of loosely related repositories, not one single project.
+
+*Status at snapshot: Declined.*
+
+### Agent Client Protocol (ACP) · [#1](https://github.com/aaif/project-proposals/issues/1)
+
+A common language between code editors (IDEs) and AI coding agents. Instead of building a separate integration for every editor–agent pair, any editor can talk to any compatible coding agent. Created by Zed Industries and JetBrains.
+
+*Status at snapshot: TC approved · Growth (GB vote / paperwork).*
 
 ## <a id="gateways"></a>Gateways, registries & discovery
 
-Proxies, gateways, directories and registries that route, discover or govern agent resources.
+Proxies, gateways, directories and registries that route traffic, find agent resources, or manage a catalog of them.
 
-| # | Project | Outcome / note | What it is |
-|---:|---|---|---|
-| [#75](https://github.com/aaif/project-proposals/issues/75) | **ai-registry** | Postponed — registry landscape not settled; outside engagement praised | ai-registry: Apache-2.0 spec for interoperable registries of AI artifacts (versions, approval/deprecation status) plus an open-source `aireg` client syncing artifacts across agent harnesses. |
-| [#59](https://github.com/aaif/project-proposals/issues/59) | **Agentic Resource Registry** | Postponed — overlaps three other registry proposals | Agentic Resource Registry (formerly Observal): Apache-2.0 self-hosted registry/system of record for Agent Skills, MCP servers, hooks, prompts, sandboxes and agents, plus usage insights. |
-| [#57](https://github.com/aaif/project-proposals/issues/57) | **AGNTCY** | Under Review | AGNTCY: open infrastructure for multi-agent systems — Agent Directory discovery, agent identity, secure communication and observability/evaluation (OASF), with its own governance. |
-| [#39](https://github.com/aaif/project-proposals/issues/39) | **ContextForge Hosted Project Application** | Postponed — registry/gateway landscape not settled | ContextForge: open-source registry and proxy federating MCP, A2A and REST/gRPC APIs with centralised governance, discovery, observability and plugins. |
-| [#29](https://github.com/aaif/project-proposals/issues/29) | **MCP Gateway Registry** | Postponed — registry/gateway landscape not settled (4 registry proposals) | MCP Gateway Registry: unified platform centralising MCP servers, AI agents and skills with registry/gateway, discovery, governance and observability. |
-| [#18](https://github.com/aaif/project-proposals/issues/18) | **Agent Router (previously Envoy AI Gateway)** | Approved · Growth (signed; renamed from Envoy AI Gateway) | Agent Router (previously Envoy AI Gateway): Envoy-based gateway for LLM/AI inference traffic at enterprise scale, with security, observability and governance. |
-| [#11](https://github.com/aaif/project-proposals/issues/11) | **agentgateway** | Approved · Growth (signed) | agentgateway: open-source AI-native proxy for agent-to-LLM, agent-to-tool and agent-to-agent traffic; works as MCP, A2A, LLM or inference gateway with security and observability. |
+### ai-registry · [#75](https://github.com/aaif/project-proposals/issues/75)
 
-## <a id="security"></a>Security, policy & runtime guardrails
+An open specification and client for registries of AI artifacts such as skills, agents and MCP setups. It defines how artifacts are listed with versions and approval or deprecation status so different agent tools can share them.
 
-Policy engines, firewalls, privacy filters, governance frameworks and runtime security.
+*Status at snapshot: Postponed.*
 
-| # | Project | Outcome / note | What it is |
-|---:|---|---|---|
-| [#77](https://github.com/aaif/project-proposals/issues/77) | **Warble Army (warble-oss)** | Under Review · Sandbox | Warble Army (warble-oss): Kubernetes tools letting agents observe clusters, scan manifests for policy/security issues and propose dry-run fixes safely over MCP — read-only default, guarded LLM fallback, gated writes and per-project sandboxes. |
-| [#76](https://github.com/aaif/project-proposals/issues/76) | **Harmony VM (HVM): An Open Governance Substrate for Non-Deterministic Computation** | Too Early · Declined — pre-implementation; no working code/repo/license/contributors | Harmony VM (HVM): proposed vendor-neutral computational governance architecture preserving human authority over non-deterministic computation; pre-implementation and subject of an Australian provisional patent. |
-| [#64](https://github.com/aaif/project-proposals/issues/64) | **ToolSurface** | Declined — spec repo created minutes before filing; short track record | ToolSurface: open specification for safe MCP tool `description` fields, targeting prompt-injection and tool-poisoning payloads hidden in free-text descriptions. |
-| [#62](https://github.com/aaif/project-proposals/issues/62) | **Maskura** | Too Early · Declined — no outside signal beyond the project itself | Maskura: open-source policy boundary between agents and S3-compatible object storage — plaintext, PII-filtered or envelope-encrypted representations bound to the exact policy code. |
-| [#61](https://github.com/aaif/project-proposals/issues/61) | **nono** | Withdrew | nono: agent runtime security tool using kernel-enforced sandboxing to protect agents, tools, credentials, skills and instructions, with verification, audit and recovery. |
-| [#51](https://github.com/aaif/project-proposals/issues/51) | **Prismor** | Under Review · Growth | Prismor: Apache-2.0 self-hosted control plane intercepting agent tool calls before execution and returning allow/block/transform/approval verdicts from policy-as-code. |
-| [#38](https://github.com/aaif/project-proposals/issues/38) | **Agent Governance & Accountability Working Group** | Declined — standards/working-group contribution, not project donation; refused trademark/domain transfer | Agent Governance & Accountability Working Group: proposed standards contribution (Agent Authorization Protocol with 27 specs) for authorization, delegation, risk/policy enforcement and auditable accountability. |
-| [#31](https://github.com/aaif/project-proposals/issues/31) | **Safe Zone** | Too Early · Declined — outside signal lacking despite good engineering | Safe Zone: open-source zero-trust security, privacy and policy enforcement gateway between apps/agents/MCP servers/models; detects, redacts, masks, blocks and audits sensitive data. |
-| [#19](https://github.com/aaif/project-proposals/issues/19) | **Agent Governance Toolkit** | Declined — repo too broad/mixed adoption; hard to govern or know where to start | Agent Governance Toolkit: Microsoft's MIT multi-language runtime governance framework for agents with a deterministic policy engine intercepting tool calls. |
-| [#17](https://github.com/aaif/project-proposals/issues/17) | **DAP - Data Access and Processing Policy (supporting all protocols, all governance framework and all platforms)** | Declined — spec-in-isolation / pre-implementation; expects working project | DAP (Data Access and Processing Policy): declarative 10-field JSON policy telling an agent what it may do with received data — retention, processing, sharing, logging. |
-| [#16](https://github.com/aaif/project-proposals/issues/16) | **PIC Standard -- fail-closed action security layer for MCP and OpenClaw tool calls** | Declined — technical thesis praised, but Growth criteria not met | PIC Standard (Provenance & Intent Contracts): fail-closed pre-execution verification layer for high-impact agent actions, requiring a structured Action Proposal (intent, impact, provenance, claims, evidence). |
-| [#12](https://github.com/aaif/project-proposals/issues/12) | **SINT Protocol — Policy Bundle Specification for Agent Governance** | Declined — Growth evidence insufficient; at that time no Sandbox path | SINT Protocol: machine-readable Policy Bundle specification for agent governance with runtime enforcement and tamper-evident hash-chained audit trails. |
-| [#10](https://github.com/aaif/project-proposals/issues/10) | **Sanctuary Framework** | Declined — solo-maintained, no external code contributions, limited production deployment | Sanctuary Framework: open standard + reference implementation for agent sovereignty/governance: encrypted runtime state, sandbox isolation, selective disclosure and portable reputation. |
-| [#7](https://github.com/aaif/project-proposals/issues/7) | **Agent Guard** | Declined — multi-org maintainership and adoption not demonstrated | Agent Guard: runtime governance firewall between agent frameworks and tools; policy-checks each action and keeps a hash-chained audit trail. |
-| [#6](https://github.com/aaif/project-proposals/issues/6) | **<ButterClaw>** | Declined — no cross-org contributors; limited adoption; stage confusion (no Sandbox then) | ButterClaw: local-first probabilistic SOC and kinetic-response layer for autonomous agents, catching obfuscated prompt injections and cross-site WebSocket hijacking before execution. |
-| [#2](https://github.com/aaif/project-proposals/issues/2) | **Add APS (Agent Policy Specification)** | Declined — solo founder; needed multi-org maintainers, production adoption and landed governance | Agent Policy Specification (APS): standard interception layer between AI agents and LLM runtimes for policy evaluation, safety and compliance. |
+### Agentic Resource Registry · [#59](https://github.com/aaif/project-proposals/issues/59)
 
-## <a id="trust"></a>Identity, provenance & accountability
+A self-hosted registry and system of record for the reusable resources a company builds for its coding agents — skills, MCP servers, hooks, prompts, sandboxes and agents — plus analytics showing which resources are actually used. Formerly called Observal.
 
-Identity, signing, receipts, audit trails, observability and third-party-verifiable records.
+*Status at snapshot: Postponed.*
 
-| # | Project | Outcome / note | What it is |
-|---:|---|---|---|
-| [#81](https://github.com/aaif/project-proposals/issues/81) | **Ambit** | Too Early · Declined — author moving to working group first; resubmit after outside work | Ambit: open action-receipt project from Ond — tamper-evident, offline-verifiable receipts binding pre-action allow/deny/approval decisions to dispatched actions and outcomes (including unknown outcomes). |
-| [#80](https://github.com/aaif/project-proposals/issues/80) | **Agent Action Capsule : An open protocol for agents to request and verify each other's signed action records, offline, over any transport.** | Under Review · Sandbox | Agent Action Capsule: open protocol for signed records ('capsules') of who acted, under what authority, what was done and what evidence backs it; includes requests for offline verification across organisations. |
-| [#72](https://github.com/aaif/project-proposals/issues/72) | **anySQL** | Too Early · Declined — commits on only 7 days; no outside signal | anySQL: Python library recording LLM/agent/RAG telemetry into canonical Apache Arrow tables queryable with SQL; transparent OpenAI/Anthropic wrappers and agent/RAG tracers. |
-| [#71](https://github.com/aaif/project-proposals/issues/71) | **Aertun** | Too Early · Declined — short track record; no outside signal | Aertun: open self-hosted evidence and verification layer for AI agents — checks what agents claim they did against gateway logs and target-system audit trails, with hash-chained Merkle audit logs. |
-| [#68](https://github.com/aaif/project-proposals/issues/68) | **Zeko** | Under Review · Sandbox | Zeko: open-source agentic rollup protocol for verifiable shared state across agent applications, enabling people, agents and organisations to delegate authority and interoperate. |
-| [#43](https://github.com/aaif/project-proposals/issues/43) | **RCAN: Robot Communication and Addressing Network** | Too Early · Declined — no independent signal (no forks; all issues/PRs own) | RCAN (Robot Communication and Addressing Network): CC BY 4.0 spec for checking and recording an AI agent's authority to act on a physical robot via signed command envelopes. |
-| [#42](https://github.com/aaif/project-proposals/issues/42) | **TRACE Specification** | Under Review · Sandbox | TRACE Specification: open spec for a signed, third-party-verifiable Trust Record of an agent run: model digest, runtime measurement, policy hash, actions and evidence. |
-| [#40](https://github.com/aaif/project-proposals/issues/40) | **<regent-httpsig>** | Declined — short repo history, no outside signal | regent-httpsig: Python library implementing RFC 9421 HTTP Message Signatures to sign/verify autonomous agent HTTP traffic, with SSRF guards on key-directory fetching. |
-| [#20](https://github.com/aaif/project-proposals/issues/20) | **Nobulex** | Declined — Growth criteria evidence not supported | Nobulex: cryptographic accountability infrastructure emitting bilateral Ed25519 receipts per agent action (pre-execution authorization + post-execution result), hash-chained with RFC 8785 canonicalization. |
-| [#15](https://github.com/aaif/project-proposals/issues/15) | **SOUL.md** | Declined — technical thesis praised, but Growth criteria not met | SOUL.md: open Markdown + YAML-frontmatter format for persistent agent identity (name, semver, personality, tone, values, constraints, knowledge domains). |
-| [#14](https://github.com/aaif/project-proposals/issues/14) | **Agent Passport System (APS): Cryptographic Identity and Delegation for AI Agents** | Declined — Growth criteria evidence not supported | Agent Passport System (APS): Ed25519-anchored cryptographic agent passports, scoped delegation and signed accountability receipts with attestation grades G0–G3. |
+### AGNTCY · [#57](https://github.com/aaif/project-proposals/issues/57)
 
-## <a id="memory"></a>Memory, context & knowledge
+An open infrastructure project for multi-agent systems: a directory so agents can discover each other, identity and verification, secure communication, and observability/evaluation tools. Several components live under one governance structure.
 
-Memory layers, knowledge stores, context conventions and payment-memory experiments.
+*Status at snapshot: Under review.*
 
-| # | Project | Outcome / note | What it is |
-|---:|---|---|---|
-| [#73](https://github.com/aaif/project-proposals/issues/73) | **hippo-memory** | Too Early · Declined — npm growth real, but no named outside user/implementer/evaluator | hippo-memory: MIT local-first memory layer for coding agents and MCP clients; writes to SQLite plus git-committable Markdown mirrors in `.hippo/`, shared across Claude Code, Codex, Cursor, OpenCode and others. |
-| [#52](https://github.com/aaif/project-proposals/issues/52) | **Neo4j Agent Memory** | Under Review · Sandbox | Neo4j Agent Memory: graph-native memory layer giving agents short-term conversation memory, a long-term knowledge graph (POLE+O model) and reasoning memory in one property graph. |
-| [#48](https://github.com/aaif/project-proposals/issues/48) | **Spector: Memory Engine for AI Agents** | Under Review · Sandbox | Spector: cognitive memory engine for autonomous agents — working, episodic, semantic and procedural memory tiers with power-law recall scoring. |
-| [#5](https://github.com/aaif/project-proposals/issues/5) | **MnemoPay** | Declined — solo lead; no multi-org maintainers or verified production deployments | MnemoPay: open-source MCP server + SDK for persistent cognitive memory, micropayments and fraud-aware trust scoring with a payment-memory feedback loop. |
-| [#4](https://github.com/aaif/project-proposals/issues/4) | **MnemoPay** | Duplicate — closed | MnemoPay: duplicate submission of the same MCP memory/payments/trust proposal. |
-| [#3](https://github.com/aaif/project-proposals/issues/3) | **MnemoPay — Agent Trust Attestation Protocol (ATAP)** | Closed by author — resubmitted via template | MnemoPay — Agent Trust Attestation Protocol (ATAP): early version of the MnemoPay MCP memory + micropayments + trust-scoring proposal. |
+### ContextForge · [#39](https://github.com/aaif/project-proposals/issues/39)
 
-## <a id="runtime"></a>Runtime, orchestration & execution infrastructure
+An open-source registry and proxy that connects MCP tool servers, A2A agents and REST/gRPC APIs in one place, adding discovery, governance, observability and plugins.
 
-Sandboxes, control planes, workflow engines, job recovery and distributed compute.
+*Status at snapshot: Postponed.*
 
-| # | Project | Outcome / note | What it is |
-|---:|---|---|---|
-| [#82](https://github.com/aaif/project-proposals/issues/82) | **Software Factory** | Too Early · Declined — repo 22 days old; first release day before; no outside signal | Software Factory: local-first open-source control plane for running, verifying and governing AI coding/operations agents across repos and teams; ships CLI, web UI, self-hosted server, GitHub Action and optional clients. |
-| [#79](https://github.com/aaif/project-proposals/issues/79) | **Quilzo** | Too Early · Declined — no outside users/contributors; all commits/issues/PRs own or Dependabot | Quilzo: self-hosted single Go binary where AI agents work under reviewable declarations and people decide what matters; every action can be proved afterwards. |
-| [#78](https://github.com/aaif/project-proposals/issues/78) | **Fabric** | Too Early · Declined — repo public 42 days; no outside signal besides Dependabot | Fabric: MIT recovery layer for coding-agent jobs — retains stable job identity and acknowledged workspace checkpoint across worker replacement and refuses results from retired attempts. |
-| [#70](https://github.com/aaif/project-proposals/issues/70) | **meshllm** | TC Approved · Sandbox (GB vote, paperwork unsigned) | meshllm: distributed compute network for LLM inference using edge/consumer devices, isolated servers and spare GPUs, with standard APIs and a trust/verification story. |
-| [#69](https://github.com/aaif/project-proposals/issues/69) | **Runkite** | Too Early · Declined — compressed public history; outside signal lacking | Runkite: Apache-2.0 self-hosted control plane separating agent operation from the model loop — auth, run admission/dispatch, connectors, human approval, spend accounting, audit and ops UI; Python/TypeScript runners. |
-| [#65](https://github.com/aaif/project-proposals/issues/65) | **kdeps** | Too Early · Declined — no outside contributors or use yet | kdeps: Go declarative, git-native YAML framework for deterministic AI agent workflows with orchestration and air-gapped deployment as container, binary, bootable ISO or Kubernetes manifests; workflows expose HTTP APIs or MCP servers. |
-| [#50](https://github.com/aaif/project-proposals/issues/50) | **OpenEnv** | Approved · Growth (signed) | OpenEnv: framework for isolated execution environments for agentic reinforcement learning — Gymnasium-style APIs (`reset`, `step`, `state`) using MCP between model and environment, packaged as containers on Hugging Face Hub. |
-| [#49](https://github.com/aaif/project-proposals/issues/49) | **Flywheel** | Declined — <3 months public history; all commits own/release bot, no outside signal | Flywheel: Go CLI orchestrating multiple AI coding agents concurrently on one codebase with planner/builder/checker seats, per-unit cost tracking and reproducible runs. |
-| [#34](https://github.com/aaif/project-proposals/issues/34) | **Durable Agents (previously Dapr Agents)** | Declined — TC vote failed at Sandbox; technical work liked and resubmission welcomed | Durable Agents (previously Dapr Agents): Linux Foundation/CNCF framework for stateful, long-running AI agents with durable execution, state management and multi-agent coordination. |
-| [#26](https://github.com/aaif/project-proposals/issues/26) | **OpenSandbox** | Approved · Sandbox (signed) | OpenSandbox: general-purpose sandbox platform for AI applications — multi-language SDKs, sandbox lifecycle/execution APIs, CLI, MCP server, Docker/Kubernetes runtimes. |
+### MCP Gateway Registry · [#29](https://github.com/aaif/project-proposals/issues/29)
 
-## <a id="apps"></a>Agent UX, apps & community ideas
+A self-hosted registry and gateway for an organisation's AI resources — MCP tool servers, agents and skills. It centralises access, discovery and observability so people can find and control those resources.
 
-End-user experiences, community content, governance proposals and early ideas.
+*Status at snapshot: Postponed.*
 
-| # | Project | Outcome / note | What it is |
-|---:|---|---|---|
-| [#67](https://github.com/aaif/project-proposals/issues/67) | **URACE Project Proposal** | Declined — scope: market for agent-made code changes, not AAIF infrastructure | URACE: peer-to-peer lifecycle control plane / market where AI executors collaboratively discover, propose, qualify and distribute software improvements. |
-| [#66](https://github.com/aaif/project-proposals/issues/66) | **bbot and the Agent Face Protocol (AFP)** | Too Early · Declined — sporadic short history; no outside signal | bbot and Agent Face Protocol (AFP): transport-agnostic JSON protocol for an agent to show state, emotions, one-shot reactions and lip-synced speech; bbot provides the face. |
-| [#60](https://github.com/aaif/project-proposals/issues/60) | **URACE Specification** | Closed (unlabeled) — superseded by author's later URACE #67 | URACE Specification: early specification for a decentralised lifecycle control plane where AI executors propose, qualify and distribute software improvements (same author later filed #67). |
-| [#33](https://github.com/aaif/project-proposals/issues/33) | **<Project Name>** | Declined — spec-in-isolation / pre-implementation idea | GovGR AI: modular AI decision-support system for drafting, validating and archiving government resolutions and circulars in India. |
-| [#25](https://github.com/aaif/project-proposals/issues/25) | **ai video screener and detecter (an app which detect video thats is made using ai or jenune)[Project Proposal] <ADD Project Name>** | Declined — idea only; no working project, code, contributors or users | AI video screener/detector: an idea for an app that classifies AI-generated vs real videos; no existing project/code/contributors. |
-| [#9](https://github.com/aaif/project-proposals/issues/9) | **prompts.chat** | Declined — venue question: community prompt library/data, not infrastructure | prompts.chat: large open-source prompt library and community sharing platform (157k+ stars). |
+### Agent Router (previously Envoy AI Gateway) · [#18](https://github.com/aaif/project-proposals/issues/18)
 
+An open-source gateway built on Envoy (a widely used proxy) for AI and LLM traffic. It adds security, observability and governance when applications call AI models. Previously called Envoy AI Gateway.
+
+*Status at snapshot: Approved · Growth (signed).*
+
+### agentgateway · [#11](https://github.com/aaif/project-proposals/issues/11)
+
+An open-source proxy that sits between AI agents, tools, models and other agents. It adds security, observability and policy control to agent traffic using MCP, A2A and LLM APIs — similar to an API gateway, but built for agent protocols.
+
+*Status at snapshot: Approved · Growth (signed).*
+
+## <a id="security"></a>Security, policy & guardrails
+
+Tools that check, limit, filter or block what an agent is allowed to do or see.
+
+### Warble Army (warble-oss) · [#77](https://github.com/aaif/project-proposals/issues/77)
+
+Kubernetes tools that let AI agents inspect clusters, scan deployment manifests for security and policy problems, and propose safe dry-run fixes over MCP. Agents are read-only by default, writes are gated, and each project gets an isolated sandbox.
+
+*Status at snapshot: Under review · Sandbox.*
+
+### Harmony VM (HVM): An Open Governance Substrate for Non-Deterministic Computation · [#76](https://github.com/aaif/project-proposals/issues/76)
+
+A proposed architecture for keeping humans in control of non-deterministic programs such as AI agents. It is a pre-implementation design, not yet a working project, and is linked to an Australian provisional patent filing.
+
+*Status at snapshot: Declined · too early.*
+
+### ToolSurface · [#64](https://github.com/aaif/project-proposals/issues/64)
+
+A proposed safer format for MCP tool descriptions (the free-text `description` field), because hidden prompt-injection or tool-poisoning instructions can be placed in that text.
+
+*Status at snapshot: Declined.*
+
+### Maskura · [#62](https://github.com/aaif/project-proposals/issues/62)
+
+A policy layer between AI agents and S3-compatible object storage. It decides which version of stored data crosses the boundary — plaintext, with personal data removed, or encrypted — and ties that decision to the exact policy code that ran.
+
+*Status at snapshot: Declined · too early.*
+
+### nono · [#61](https://github.com/aaif/project-proposals/issues/61)
+
+A runtime security tool for AI agents that uses operating-system-level sandboxing to protect an agent's tools, credentials, skills and instructions, with verification, audit and recovery features.
+
+*Status at snapshot: Withdrew.*
+
+### Prismor · [#51](https://github.com/aaif/project-proposals/issues/51)
+
+A self-hosted control plane that intercepts an AI agent's tool calls before they run and applies policy-as-code to return one of four verdicts: allow, block, transform, or require human approval.
+
+*Status at snapshot: Under review · Growth.*
+
+### Agent Governance & Accountability Working Group · [#38](https://github.com/aaif/project-proposals/issues/38)
+
+A proposal to contribute a family of 27 policy and authorisation specifications (the Agent Authorization Protocol) covering delegation, trust zones, risk checks, revocation and auditable accountability. It was framed as a standards contribution rather than a project donation.
+
+*Status at snapshot: Declined.*
+
+### Safe Zone · [#31](https://github.com/aaif/project-proposals/issues/31)
+
+A zero-trust security gateway for AI systems. It sits between apps, agents, MCP servers, APIs and model providers, and detects, redacts, masks, blocks and audits sensitive data before it leaves.
+
+*Status at snapshot: Declined · too early.*
+
+### Agent Governance Toolkit · [#19](https://github.com/aaif/project-proposals/issues/19)
+
+Microsoft's multi-language toolkit for controlling agents at runtime. A deterministic policy engine sits between agents and their tools and decides whether each action is allowed.
+
+*Status at snapshot: Declined.*
+
+### DAP — Data Access and Processing Policy · [#17](https://github.com/aaif/project-proposals/issues/17)
+
+A small JSON policy format that tells an AI agent what it may do with data it receives from a tool, API or another agent: how long it may keep it, whether it may process or share it, and what must be logged.
+
+*Status at snapshot: Declined.*
+
+### PIC Standard -- fail-closed action security layer for MCP and OpenClaw tool calls · [#16](https://github.com/aaif/project-proposals/issues/16)
+
+A security layer for high-impact agent actions. Before an action runs, the agent must present a structured 'action proposal' describing intent, impact, where it came from, claims and evidence; if the proposal cannot be verified, the action is blocked (fail-closed).
+
+*Status at snapshot: Declined.*
+
+### SINT Protocol — Policy Bundle Specification for Agent Governance · [#12](https://github.com/aaif/project-proposals/issues/12)
+
+A governance specification for AI agents. A machine-readable 'policy bundle' states what an agent may do in a given context; the rules are enforced at runtime, and a tamper-evident audit log records compliance.
+
+*Status at snapshot: Declined.*
+
+### Sanctuary Framework · [#10](https://github.com/aaif/project-proposals/issues/10)
+
+An open standard and reference implementation for keeping agents under human control: encrypted agent state, isolated execution, ways to prove a capability without revealing extra data (zero-knowledge proofs), and portable reputation.
+
+*Status at snapshot: Declined.*
+
+### Agent Guard · [#7](https://github.com/aaif/project-proposals/issues/7)
+
+A runtime firewall between popular agent frameworks (LangChain, CrewAI, AutoGen and others) and the tools they call. Every action is checked against policy before execution, with a tamper-evident audit trail and coverage of common agentic security risks.
+
+*Status at snapshot: Declined.*
+
+### <ButterClaw> · [#6](https://github.com/aaif/project-proposals/issues/6)
+
+A local security operations centre for AI agents. It watches what an agent sends to websites and tries to stop prompt-injection attacks and cross-site WebSocket hijacking before they run, using a small local model to judge suspicious traffic.
+
+*Status at snapshot: Declined.*
+
+### Agent Policy Specification (APS) · [#2](https://github.com/aaif/project-proposals/issues/2)
+
+A proposed standard that puts a policy checkpoint between an AI agent and the language model it uses. Each request is checked against rules for safety, compliance and allowed behaviour before the model handles it.
+
+*Status at snapshot: Declined.*
+
+## <a id="trust"></a>Identity, receipts & audit
+
+Ways to know who an agent is, what it did, under whose authority, and how to verify that later.
+
+### Ambit · [#81](https://github.com/aaif/project-proposals/issues/81)
+
+An action-receipt project from Ond. For an action along a connected tool path, it creates a tamper-evident receipt tying the decision (allow, deny, or route for approval) to what happened, distinguishes a dispatched call from a confirmed result, and can be verified offline.
+
+*Status at snapshot: Declined · too early.*
+
+### Agent Action Capsule : An open protocol for agents to request and verify each other's signed action records, offline, over any transport. · [#80](https://github.com/aaif/project-proposals/issues/80)
+
+An open protocol for signed records ('capsules') that state who acted, under whose authority, what was done and what evidence supports it. It also defines how one agent can ask another for those records and verify them offline across organisations.
+
+*Status at snapshot: Under review · Sandbox.*
+
+### anySQL · [#72](https://github.com/aaif/project-proposals/issues/72)
+
+A Python library that records telemetry from LLM apps, agents and RAG (retrieval-augmented generation) pipelines into standard Apache Arrow tables so it can be queried with ordinary SQL. It includes wrappers for OpenAI and Anthropic clients and tracers for agents and RAG flows.
+
+*Status at snapshot: Declined · too early.*
+
+### Aertun · [#71](https://github.com/aaif/project-proposals/issues/71)
+
+An evidence and verification layer for AI agents. It checks what an agent claims it did against logs the agent did not write (gateway logs and target-system audit trails) and keeps a signed, tamper-evident audit log where each entry is linked to earlier entries.
+
+*Status at snapshot: Declined · too early.*
+
+### Zeko · [#68](https://github.com/aaif/project-proposals/issues/68)
+
+An open-source protocol (inspired by blockchain rollups) for shared, verifiable state between agent applications. It aims to let people, agents and organisations delegate authority and transact with fast confirmation while staying interoperable with other agents and services.
+
+*Status at snapshot: Under review · Sandbox.*
+
+### RCAN: Robot Communication and Addressing Network · [#43](https://github.com/aaif/project-proposals/issues/43)
+
+A specification for how an AI agent's authority to command a physical robot is checked before the robot moves, with signed command records that a third party can verify later.
+
+*Status at snapshot: Declined · too early.*
+
+### TRACE Specification · [#42](https://github.com/aaif/project-proposals/issues/42)
+
+An open specification for a signed, outside-verifiable record of an agent run: which model and runtime were used, which policy was enforced, what actions happened and what evidence exists. A third party can check it without having to trust the operator.
+
+*Status at snapshot: Under review · Sandbox.*
+
+### <regent-httpsig> · [#40](https://github.com/aaif/project-proposals/issues/40)
+
+A Python library that signs and verifies HTTP requests made by AI agents using the existing RFC 9421 standard for HTTP Message Signatures, so a server can check who sent a request. It also includes protections against server-side request forgery (SSRF).
+
+*Status at snapshot: Declined.*
+
+### Nobulex · [#20](https://github.com/aaif/project-proposals/issues/20)
+
+Cryptographic accountability for AI agents. For every action an agent takes, it creates two signed records — approval before the action and the result afterwards — linked in a tamper-evident chain that an outside party can verify.
+
+*Status at snapshot: Declined.*
+
+### SOUL.md · [#15](https://github.com/aaif/project-proposals/issues/15)
+
+A proposed file format for an agent's identity: a Markdown document with structured header fields for its name, version, personality, tone, values, constraints and areas of knowledge. Any tool that can read YAML and Markdown can read it.
+
+*Status at snapshot: Declined.*
+
+### Agent Passport System (APS) · [#14](https://github.com/aaif/project-proposals/issues/14)
+
+A protocol for giving each AI agent a cryptographic identity (an Ed25519-based passport), limiting what it may do on someone's behalf through scoped delegation, and producing signed receipts for its actions.
+
+*Status at snapshot: Declined.*
+
+## <a id="memory"></a>Memory & context
+
+Ways for agents to remember conversations, facts, skills or user preferences across sessions.
+
+### hippo-memory · [#73](https://github.com/aaif/project-proposals/issues/73)
+
+A local-first memory layer for coding agents and MCP clients. It stores what a developer teaches an agent in SQLite with readable Markdown copies in `.hippo/`, so multiple coding tools can share the same memory.
+
+*Status at snapshot: Declined · too early.*
+
+### Neo4j Agent Memory · [#52](https://github.com/aaif/project-proposals/issues/52)
+
+A graph-based memory layer for AI agents built on the Neo4j graph database. It keeps conversation history, a connected map of people, objects, places, events and organisations, and a record of past reasoning in one database.
+
+*Status at snapshot: Under review · Sandbox.*
+
+### Spector: Memory Engine for AI Agents · [#48](https://github.com/aaif/project-proposals/issues/48)
+
+A memory engine for AI agents that stores experience at several levels — working memory, past episodes, general knowledge and learned procedures — and scores which memories are most useful to recall.
+
+*Status at snapshot: Under review · Sandbox.*
+
+### MnemoPay · [#5](https://github.com/aaif/project-proposals/issues/5)
+
+An open-source memory server and toolkit for AI agents. It stores what an agent learns, supports small payments, and gives agents a fraud-aware trust score; successful payments are fed back into memory to improve later choices.
+
+*Status at snapshot: Declined.*
+
+### MnemoPay · [#4](https://github.com/aaif/project-proposals/issues/4)
+
+Duplicate copy of the MnemoPay proposal (#5).
+
+*Status at snapshot: Duplicate.*
+
+### MnemoPay — Agent Trust Attestation Protocol (ATAP) · [#3](https://github.com/aaif/project-proposals/issues/3)
+
+An early version of MnemoPay: a memory service for AI agents that also handles small payments and gives agents a trust score based on their payment history.
+
+*Status at snapshot: Closed — resubmitted.*
+
+## <a id="runtime"></a>Runtime, orchestration & sandboxes
+
+Platforms that run agents safely, coordinate multiple agents, recover jobs, or supply compute.
+
+### Software Factory · [#82](https://github.com/aaif/project-proposals/issues/82)
+
+A local-first open-source control plane for running, checking and governing AI coding and operations agents across repositories and teams. It includes a command-line tool, web UI, self-hosted server, GitHub Action and optional desktop/mobile clients, scaling from SQLite on one machine to team use.
+
+*Status at snapshot: Declined · too early.*
+
+### Quilzo · [#79](https://github.com/aaif/project-proposals/issues/79)
+
+A self-hosted, single-binary platform for AI agents. Each agent is defined by a reviewable declaration of its tools, permissions and autonomy; people approve actions, and every action can be verified afterwards.
+
+*Status at snapshot: Declined · too early.*
+
+### Fabric · [#78](https://github.com/aaif/project-proposals/issues/78)
+
+A recovery layer for coding-agent jobs. It keeps a stable job identity and workspace checkpoint when a worker is replaced, and rejects late results from the retired worker.
+
+*Status at snapshot: Declined · too early.*
+
+### meshllm · [#70](https://github.com/aaif/project-proposals/issues/70)
+
+A network for running large language models on distributed spare compute — consumer devices, isolated servers and GPUs — exposed through familiar APIs, with an emphasis on trust and verification.
+
+*Status at snapshot: TC approved · Sandbox (GB vote / paperwork).*
+
+### Runkite · [#69](https://github.com/aaif/project-proposals/issues/69)
+
+A self-hosted control plane for running AI agents. It separates operating an agent (login, scheduling, approvals, spending limits, audit, web UI) from the model loop itself, and supports Python and TypeScript runners.
+
+*Status at snapshot: Declined · too early.*
+
+### kdeps · [#65](https://github.com/aaif/project-proposals/issues/65)
+
+A Go framework for defining deterministic AI agent workflows in YAML files stored in Git. The same workflow can be packaged as a container, single binary, bootable ISO or Kubernetes manifests, and exposed as an HTTP API or MCP server, including in offline or air-gapped environments.
+
+*Status at snapshot: Declined · too early.*
+
+### OpenEnv · [#50](https://github.com/aaif/project-proposals/issues/50)
+
+A framework for creating isolated execution environments for agent reinforcement learning (training agents by trial and reward). Environments use the standard Gymnasium-style interface, communicate with models over MCP, and can be packaged as containers and shared on Hugging Face.
+
+*Status at snapshot: Approved · Growth (signed).*
+
+### Flywheel · [#49](https://github.com/aaif/project-proposals/issues/49)
+
+A command-line tool written in Go that runs several AI coding agents at the same time on one codebase. Agents take defined roles (planner, builder, checker), with cost tracking and reproducible runs.
+
+*Status at snapshot: Declined.*
+
+### Durable Agents (previously Dapr Agents) · [#34](https://github.com/aaif/project-proposals/issues/34)
+
+A Linux Foundation/CNCF framework for building long-running, stateful AI agents. It adds durable execution, saved state and coordination so agents survive restarts and run reliably in production. Previously called Dapr Agents.
+
+*Status at snapshot: Declined (Sandbox vote).*
+
+### OpenSandbox · [#26](https://github.com/aaif/project-proposals/issues/26)
+
+An open-source platform for running AI-generated code and agents in isolated sandboxes. It provides SDKs, a command-line tool, an MCP server and Docker/Kubernetes runtimes for coding agents, browser agents, evaluation and reinforcement learning.
+
+*Status at snapshot: Approved · Sandbox (signed).*
+
+## <a id="apps"></a>Apps, UX & other ideas
+
+End-user experiences, visual agent interfaces, community projects and early ideas.
+
+### URACE · [#67](https://github.com/aaif/project-proposals/issues/67)
+
+A peer-to-peer network and market for AI-made software changes: AI workers discover, propose, qualify and distribute improvements to software products without a central authority.
+
+*Status at snapshot: Declined.*
+
+### bbot and the Agent Face Protocol (AFP) · [#66](https://github.com/aaif/project-proposals/issues/66)
+
+A visual 'face' for AI agents plus a small JSON protocol that tells the avatar what the agent is doing (thinking, working, waiting), how it feels, one-shot reactions such as nodding, and speech with lip-sync.
+
+*Status at snapshot: Declined · too early.*
+
+### URACE Specification · [#60](https://github.com/aaif/project-proposals/issues/60)
+
+An early specification for a decentralised 'lifecycle control plane' where AI programs propose, qualify and distribute software improvements to each other without a central authority.
+
+*Status at snapshot: Closed — replaced by #67.*
+
+### <Project Name> · [#33](https://github.com/aaif/project-proposals/issues/33)
+
+A proposed AI decision-support system for Indian government offices to draft, validate and archive government resolutions, circulars and orders.
+
+*Status at snapshot: Declined.*
+
+### ai video screener and detecter (an app which detect video thats is made using ai or jenune)[Project Proposal] <ADD Project Name> · [#25](https://github.com/aaif/project-proposals/issues/25)
+
+An idea for an app that detects whether a video was generated by AI. It was submitted without existing code, maintainers or users.
+
+*Status at snapshot: Declined.*
+
+### prompts.chat · [#9](https://github.com/aaif/project-proposals/issues/9)
+
+A very popular open-source library and social platform where people share prompts (instructions) for AI models. It began as a Markdown list and grew to more than 157,000 GitHub stars.
+
+*Status at snapshot: Declined.*
+
+---
+
+## Status notes (secondary)
+
+- **Approved / TC approved (10 total — 7 signed, 3 awaiting Governing Board vote and paperwork):** Agent Client Protocol (#1, TC approved), agentgateway (#11), Agent Router (#18), OpenSandbox (#26), A2A (#37), Open Responses (#41), Agent Skills (#47), OpenEnv (#50), Agent Plugins (#56, TC approved), meshllm (#70, TC approved).
+- **Under review (9):** #42 TRACE, #46 ANP, #51 Prismor, #52 Neo4j Agent Memory, #57 AGNTCY, #68 Zeko, #77 Warble Army, #80 Agent Action Capsule, #48 Spector.
+- **Postponed (4):** #29, #39, #59, #75 — mostly registry proposals waiting for the registry picture to settle.
+- **Declined / too early (~45):** most often because the project was very new, had no users or contributors outside the author, was only a specification or idea, or fell outside AAIF's infrastructure scope. A few were declined for being too broad or overlapping other proposals. Some authors (e.g. #81 Ambit) chose to work through an AAIF working group first and return later.
+
+Statuses are from the issue labels and Technical Committee comments on the snapshot date; they can change. For decisions and discussion, open the linked issue.
