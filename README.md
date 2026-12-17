@@ -46,6 +46,7 @@ for the boundary.
 | `company/hopa/` | HOPA, a phone-operating personal assistant with a hard payment gate |
 | `company/orbit/` | Orbit, a desktop workspace where a team and its AI agents work in shared rooms |
 | `company/sciencediscovery/` | ScienceDiscovery, a local research workspace built on JiuwenSwarm |
+| `company/openskydive/` | openSkydive, a desktop overlay that drives an openJiuwen computer-use agent through your apps |
 
 ## Conventions
 

@@ -8,7 +8,7 @@ One distinction matters: openJiuwen is a company platform we **contribute to**, 
 folder holds its product context; our issues, designs and release notes are in
 `../projects/openjiuwen/`.
 
-**Deck:** [`company-products.pptx`](company-products.pptx) — all 12 one-pagers and their product images, one per slide, grouped by field.
+**Deck:** [`company-products.pptx`](company-products.pptx) — the 12 earlier one-pagers and their product images, one per slide, grouped by field (openSkydive is not yet in this merged deck).
 **JiuwenSwarm November deck:** [`openjiuwen/jiuwenswarm-november-2026.pptx`](openjiuwen/jiuwenswarm-november-2026.pptx) — 15 slides on the month's team, surface and platform changes.
 
 | Folder | Product | What it is |
@@ -25,6 +25,7 @@ folder holds its product context; our issues, designs and release notes are in
 | `hopa/` | HOPA | A phone-operating personal assistant with a hard payment gate |
 | `orbit/` | Orbit | A desktop workspace where a team and its AI agents work in shared project rooms |
 | `sciencediscovery/` | ScienceDiscovery | A local research workspace built on JiuwenSwarm |
+| `openskydive/` | openSkydive | A desktop glass overlay that drives a computer-use agent through your apps by voice, text or MCP |
 
 Two boundaries keep this folder useful:
 

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" role="img" aria-labelledby="titleB descB">
+  <title id="titleB">openSkydive one-pager</title>
+  <desc id="descB">A glass overlay that drives your real apps with an openJiuwen computer-use agent. Press a hotkey, say or type a task; a pill shows every step. Esc Esc stops it.</desc>
+  <defs>
+    <marker id="arrowB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#111111"/>
+    </marker>
+    <style>
+      .sans { font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
+      .kicker { font-size: 13px; font-weight: 700; letter-spacing: 2.4px; fill: #E33A2E; }
+      .body { font-size: 22px; fill: #111111; }
+      .small { font-size: 15px; fill: #4E4E4A; }
+      .boxTitle { font-size: 13px; font-weight: 700; letter-spacing: 1.2px; fill: #111111; }
+      .boxSub { font-size: 12px; fill: #4E4E4A; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1100" fill="#F7F5EF"/>
+  <line x1="60" y1="56" x2="1540" y2="56" stroke="#111111" stroke-width="2"/>
+
+  <text class="sans" x="58" y="188" font-size="128" font-weight="700" fill="#111111" letter-spacing="-5">openSkydive</text>
+  <text class="sans" x="1520" y="96" text-anchor="end" font-size="13" font-weight="700" letter-spacing="2" fill="#E33A2E">COMPANY PRODUCT</text>
+  <text class="sans" x="1520" y="124" text-anchor="end" font-size="22" font-weight="600" fill="#111111">16 DEC 2026</text>
+  <text class="sans" x="60" y="250" font-size="29" fill="#111111">A glass overlay that drives your real apps.</text>
+  <text class="sans" x="60" y="284" font-size="16.5" fill="#4E4E4A">Press a hotkey, say or type a task; a pill shows every step. Esc Esc stops it. Voice, text or MCP. Any model.</text>
+  <line x1="60" y1="318" x2="1540" y2="318" stroke="#111111" stroke-width="2"/>
+  <line x1="940" y1="318" x2="940" y2="1012" stroke="#111111" stroke-width="1"/>
+
+  <text class="sans kicker" x="60" y="368">WHAT IT IS</text>
+  <text class="sans body" x="60" y="410">openSkydive is a small glass overlay at the top of</text>
+  <text class="sans body" x="60" y="440">your screen. Press &#8997;Space (Ctrl+Shift+Space on</text>
+  <text class="sans body" x="60" y="470">Windows and Linux), say or type a task, and an</text>
+  <text class="sans body" x="60" y="500">agent clicks and types through your real apps.</text>
+
+  <text class="sans kicker" x="60" y="562">WHAT IT DOES</text>
+  <line x1="60" y1="582" x2="900" y2="582" stroke="#111111" stroke-width="1"/>
+
+  <text class="sans" x="60" y="616" font-size="17" font-weight="700" fill="#111111">Voice or text</text>
+  <text class="sans small" x="60" y="636">Speak while the bar is open, or type. A finished sentence starts the task.</text>
+  <text class="sans" x="60" y="664" font-size="17" font-weight="700" fill="#111111">Three modes</text>
+  <text class="sans small" x="60" y="684">Act does the task. Dry run plans and clicks nothing. Guide circles your next click.</text>
+  <text class="sans" x="60" y="712" font-size="17" font-weight="700" fill="#111111">Asks before risky steps</text>
+  <text class="sans small" x="60" y="732">Before sending, deleting, paying or entering a password it waits for Allow or Skip.</text>
+  <text class="sans" x="60" y="760" font-size="17" font-weight="700" fill="#111111">Three looks</text>
+  <text class="sans small" x="60" y="780">Top pill, menu bar popover, or Beebou the mascot in a corner.</text>
+  <text class="sans" x="60" y="808" font-size="17" font-weight="700" fill="#111111">MCP server</text>
+  <text class="sans small" x="60" y="828">Claude Code, Codex or Cursor can drive the desktop step by step or hand off a whole task.</text>
+
+  <text class="sans kicker" x="60" y="878">WHY IT MATTERS</text>
+  <line x1="60" y1="898" x2="900" y2="898" stroke="#111111" stroke-width="1"/>
+
+  <text class="sans" x="60" y="926" font-size="14.5" fill="#111111"><tspan font-weight="700">The gate is in the bridge.</tspan> A rail holds the tool call before it runs; the model cannot skip it.</text>
+  <text class="sans" x="60" y="952" font-size="14.5" fill="#111111"><tspan font-weight="700">Honest about limits.</tspan> Risk detection is best effort; ask-before-every-step is the hard guarantee.</text>
+  <text class="sans" x="60" y="978" font-size="14.5" fill="#111111"><tspan font-weight="700">One hotkey, your real apps.</tspan> No new workspace; the overlay lives over what you use.</text>
+
+  <text class="sans small" x="60" y="1022">Today: v0.1.0 alpha, Apache-2.0; public 15 Dec 2026; built on openJiuwen computer-use.</text>
+
+  <text class="sans kicker" x="980" y="368">HOW IT WORKS</text>
+
+  <rect x="1050" y="400" width="430" height="62" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+  <text class="boxTitle" x="1070" y="427">YOU: VOICE, TEXT OR MCP</text>
+  <text class="boxSub" x="1070" y="447">a task in plain words</text>
+  <path d="M1265 462 L1265 496" stroke="#111111" stroke-width="2" marker-end="url(#arrowB)"/>
+  <rect x="1050" y="500" width="430" height="62" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+  <text class="boxTitle" x="1070" y="527">OVERLAY + RUST CORE (TAURI 2)</text>
+  <text class="boxSub" x="1070" y="547">hotkey, pill, panel, pause, stop; settings, history, keys</text>
+  <path d="M1265 562 L1265 596" stroke="#111111" stroke-width="2" marker-end="url(#arrowB)"/>
+  <rect x="1050" y="600" width="430" height="62" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+  <text class="boxTitle" x="1070" y="627" fill="#E33A2E">PYTHON BRIDGE: MODE GATE</text>
+  <text class="boxSub" x="1070" y="647">risky-step confirmation, hands-off pause, modes</text>
+  <path d="M1265 662 L1265 696" stroke="#111111" stroke-width="2" marker-end="url(#arrowB)"/>
+  <rect x="1050" y="700" width="430" height="62" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+  <text class="boxTitle" x="1070" y="727">OPENJIUWEN COMPUTER-USE AGENT</text>
+  <text class="boxSub" x="1070" y="747">accessibility tree + screenshots; clicks and types in your apps</text>
+
+  <text class="sans small" x="980" y="800">One JSON-lines protocol, tested in TypeScript, Rust and</text>
+  <text class="sans small" x="980" y="822">Python; keys stay in the OS keychain. A rail holds the call.</text>
+
+  <line x1="980" y1="880" x2="1520" y2="880" stroke="#111111" stroke-width="2"/>
+  <text class="sans" x="980" y="932" font-size="30" font-weight="700" fill="#111111">It does not open a new workspace.</text>
+  <text class="sans" x="980" y="974" font-size="30" font-weight="700" fill="#E33A2E">It drives the apps you already use.</text>
+
+  <text class="sans" x="60" y="1074" font-size="13" fill="#4E4E4A">Source: company/openskydive/overview.md  &#183;  Built by another team in the company.  &#183;  Context, not our roadmap.</text>
+  <text class="sans" x="1520" y="1074" text-anchor="end" font-size="13" fill="#4E4E4A">agentic-desk &#183; one-pager</text>
+</svg>
