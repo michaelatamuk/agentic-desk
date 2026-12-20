@@ -1,9 +1,9 @@
-# DigitalMate presentation deck (26 slides)
+# DigitalMate presentation deck (28 slides)
 
 Native PowerPoint, 16:9 (13.333 x 8.333 in). All titles, body text, cards, callouts, chips and tags
 are editable text; only phone screenshots, watch photos and the diagrams are images, plus the
-previous-deck recap on slide 4 and embedded MP4s on slides 9 and 23. **Slides 4 and 10 are image-based,
-so their text is not editable.** Slide 10 is the approved reranker design; slide 4 is the framed recap
+previous-deck recap on slide 4 and embedded MP4s on slides 11 and 25. **Slides 4 and 12 are image-based,
+so their text is not editable.** Slide 12 is the approved reranker design; slide 4 is the framed recap
 of the previous HOPA Architecture deck (page 12).
 
 ## Structure
@@ -12,40 +12,42 @@ of the previous HOPA Architecture deck (page 12).
 1. **Cover** - DigitalMate enhancements; three-part guide: External Apps Operation, New Features, Western Assistances research.
 2. **DigitalMate on HarmonyOS and Android** - the original HarmonyOS app (source of truth) and the parity Android build, which also runs the agent loop on the phone; the Android card carries the **Feature parity** and **On-device agent loop** badges and a compact turn-loop diagram on its right
 
-**1 · App operation (3-13)**
+**1 · App operation (3-15)**
 3. **External Apps Operation** - section entrance: DigitalMate in the centre, western and Chinese apps around it
 4. **Recap · the decision ladder** - the previous HOPA Architecture page 12, cropped to the Decision Ladder and Action Policy Gate boxes, in the standard content area; fade transition.
-5. Issue #384: operate local apps
-6. **Solution: four ways to operate an app** - API, app function, System Intent / deep link, on-device GUI automation: the four ways in, most reliable first
-7. **The full Agentic Loop for operating apps** - which app, who decides, what to run, how to run
-8. **Apps Agent** - the phone-side agent page: the app agent, and the two path groups (Go to the app / Decide on the phone) inside section 2
-9. **Rule-Based Decision Graph (DA)** - offline graph, six steps, anchors as tools; native, with the
+5. **Computer use on desktop: the industry** - the "How computer use works" visual band (READ / CHOOSE / ACT + repeat), two main cards (OpenAI Skydive, ThinkFlowLab openSkydive) and five small boxes (Anthropic Claude computer use, Microsoft Copilot Studio computer use, Google Gemini computer use, Meta Muse computer use, xAI Grok Bot)
+6. **Mobile apps operation: the industry** - three technology columns with players in cards: 1 Screen control (openJiuwen computer-use marked as framework with no wrapper app yet, Google Gemini Intelligence (1), Honor YOYO (1), Zhipu AutoGLM, Mika, ByteDance Doubao Phone Assistant offline and separated at the bottom), 2 App functions (Gemini Intelligence (2), Apple Siri + App Intents, Samsung Bixby, Samsung × Perplexity Galaxy S26 agent, Huawei Xiaoyi Agent, YOYO (2)), 3 OAuth2 connections (OpenAI ChatGPT, Claude Duet, Microsoft Copilot, Meta Muse, xAI Grok Bot, Perplexity Comet / app, Instinct)
+7. Issue #384: operate local apps
+8. **Solution: four ways to operate an app** - API, app function, System Intent / deep link, on-device GUI automation: the four ways in, most reliable first
+9. **The full Agentic Loop for operating apps** - which app, who decides, what to run, how to run
+10. **Apps Agent** - the phone-side agent page: the app agent, and the two path groups (Go to the app / Decide on the phone) inside section 2
+11. **Rule-Based Decision Graph (DA)** - offline graph, six steps, anchors as tools; native, with the
    small DM rail and the embedded 1:03 HOPA demo video
-10. **Local Decision Model** - the approved reranker design as a full-slide image; the title is overlaid as editable text
-11. **Logging Every Step** - the Run history capture in the product phone, with what each entry keeps
-12. **One sentence becomes a four-task plan** (Plan Mode) - a cancelled train becomes one request, four tasks and one approval
-13. **Escalation - only when it must** - the decision ladder in action: four approved tasks become eleven steps, each starting at rung 1 and dropping a level only when the rung above is not confident
+12. **Local Decision Model** - the approved reranker design as a full-slide image; the title is overlaid as editable text
+13. **Logging Every Step** - the Run history capture in the product phone, with what each entry keeps
+14. **One sentence becomes a four-task plan** (Plan Mode) - a cancelled train becomes one request, four tasks and one approval
+15. **Escalation - only when it must** - the decision ladder in action: four approved tasks become eleven steps, each starting at rung 1 and dropping a level only when the rung above is not confident
 
-**2 · New features (14-17)**
-14. **New Features that keep you in the assistant** - section entrance: a light three-band index of the family board, the daily game and Learn This
-15. DigitalMate for the family
-16. **A 24 game everyone plays, once a day** - one puzzle, one shared tally
-17. **Any article becomes a lesson you can check** (Learn This) - three levels, quoted key points and a short quiz
+**2 · New features (16-19)**
+16. **New Features that keep you in the assistant** - section entrance: a light three-band index of the family board, the daily game and Learn This
+17. DigitalMate for the family
+18. **A 24 game everyone plays, once a day** - one puzzle, one shared tally
+19. **Any article becomes a lesson you can check** (Learn This) - three levels, quoted key points and a short quiz
 
-**3 · Western assistances research (18-25)**
-18. **Western Assistances research** - four apps studied (Meta Muse, Grok Bot, OpenAI, Instinct), three shared patterns, and the result: features first built in DigitalMate Android, then each can go into HarmonyOS (next pages)
-19. Apps generated by users - approved layout: HOPA Spaces (local, stage 1) + the shared-link stage 2
-20. **Try on before you buy** - Meta Muse Try On vs HOPA Camera Studio's clean shot (stage 1) and the next try-on
+**3 · Western assistances research (20-27)**
+20. **Western Assistances research** - four apps studied (Meta Muse, Grok Bot, OpenAI, Instinct), three shared patterns, and the result: features first built in DigitalMate Android, then each can go into HarmonyOS (next pages)
+21. Apps generated by users - approved layout: HOPA Spaces (local, stage 1) + the shared-link stage 2
+22. **Try on before you buy** - Meta Muse Try On vs HOPA Camera Studio's clean shot (stage 1) and the next try-on
     stage (stage 2)
-21. **From photo to live listing** - Meta Muse Marketplace listing vs HOPA's clean shot + draft (stage 1) and
+23. **From photo to live listing** - Meta Muse Marketplace listing vs HOPA's clean shot + draft (stage 1) and
     price/approval/publish (stage 2)
-22. DigitalMate help in any app (floating button)
-23. **DigitalMate by voice, one press from the system** - Grok's Android panel vs HOPA's launcher shortcut
-24. **DigitalMate on the wrist** - Muse on Apple Watch and Wear OS vs HOPA's Wear OS app
-25. DigitalMate in the car
+24. DigitalMate help in any app (floating button)
+25. **DigitalMate by voice, one press from the system** - Grok's Android panel vs HOPA's launcher shortcut
+26. **DigitalMate on the wrist** - Muse on Apple Watch and Wear OS vs HOPA's Wear OS app
+27. DigitalMate in the car
 
-**Close (26)**
-26. One assistant, every surface - the sun
+**Close (28)**
+28. One assistant, every surface - the sun
 
 The cover is deliberately light: a three-part guide to External Apps Operation, Family and Western
 Assistances research. The closing page is a soft sun: DigitalMate at the centre, rounded petals to
@@ -58,7 +60,7 @@ placeholders.
 |---|---|
 | `digitalmate-presentation.pptx` | The editable deck |
 | `digitalmate-presentation.pdf` | Fixed-layout copy for sharing |
-| `previews/Slide1.PNG` ... `Slide26.PNG` | 1600x1000 previews of each slide |
+| `previews/Slide1.PNG` ... `Slide28.PNG` | 1600x1000 previews of each slide |
 
 ## Notes
 
@@ -69,6 +71,7 @@ placeholders.
   closes the page.
 - The floating-button target phone is a mock; the three device screenshots are real HOPA captures.
 - The issue and solution slides use the approved copy; the loop is an image because it is a diagram.
+- Slides 5 and 6 were added on 20 Dec as the industry-review pair: slide 5 covers desktop computer use and slide 6 covers mobile apps operation. In both, the cards, labels, titles, paragraphs, meta rows and chips are editable native text and shapes; the diagram visuals (the method flow panels, card illustrations and icons) are embedded images cropped from the approved 1600x1000 design. Both slides are self-contained and reference no other slide.
 - The cover is the approved three-part guide: 01 External Apps Operation, 02 New Features that keep
   you in the assistant, 03 Western Assistances research, each with three bullets; the small DigitalMate bee seal stays top-right.
 - Slide 3 is the section entrance for External Apps Operation: DigitalMate at the centre with 12 apps
@@ -79,36 +82,36 @@ placeholders.
   are removed. The crop is placed at 1440x652 in the standard content area (x 80, y 196) with a paper
   shadow, under the standard kicker/title/subtitle. The slide has a 1.25 s fade transition. Source:
   `HOPA_Architecture - 26_11_2026 - ver 3.0.pptx`, page 12.
-- Slide 7 keeps the manual layout: the step-by-step flow on the left is native and grouped (ovals, diamond,
+- Slide 9 keeps the manual layout: the step-by-step flow on the left is native and grouped (ovals, diamond,
   branch labels, end nodes, loop-back arrows, User Asks pill and divider). The turn wheel on the right
   is the original vector artwork from `hopa/docs/media/digitalmate-turn-loop.svg`, rendered at 2x with
   a transparent background and placed at 650,330 (780x627), with the deck's labels: Decision Ladder,
   Rule-based Decision Graph (DA), Local Decision Model, Local small multi-modal model.
-- Slide 9 is native: the graph, screen cards, loop, dots and connectors are shapes and editable
+- Slide 11 is native: the graph, screen cards, loop, dots and connectors are shapes and editable
   text; only the dot-grid fill and the DM phone screenshot are images. It also carries the 1:03
   HOPA demo video at the right, embedded (not linked): 7.0 MB, poster frame, click-to-play. The deck
   is ~20 MB. PDF and previews show the poster only; playback needs PowerPoint.
-- Slide 23 is the voice page: it carries the 0:20 floating-open HOPA video at the right, embedded (not
+- Slide 25 is the voice page: it carries the 0:20 floating-open HOPA video at the right, embedded (not
   linked), with a poster and click-to-play. The video is untouched; inside the Grok and HOPA cards the
   step text is re-set to 8 pt with re-spaced step rows so nothing overlaps. No copy changed.
-- Slides 19-21 are native rebuilds of the original concept boards (Spaces, Try On, Listing). Cards,
+- Slides 21-23 are native rebuilds of the original concept boards (Spaces, Try On, Listing). Cards,
   headings, copy, chips, captions and the NOW/NEXT box are editable text and shapes; the phone
   captures, competitor stills and the stage-2 mini-UIs are cropped from the original 1600x1000
   artwork, so they keep the same pixels. They keep the approved card system and the stage 1/stage 2
-  reading. Slide 19 follows the HOPA Spaces plan, Slice 3 - share links: a snapshot on the server,
+  reading. Slide 21 follows the HOPA Spaces plan, Slice 3 - share links: a snapshot on the server,
   opened by link, no HOPA account, revoke/expire (link sharing, not live multiplayer). The competitor
-  stills on 20 and 21 are from Meta/Muse's official Try On and Marketplace announcement films; the
+  stills on 22 and 23 are from Meta/Muse's official Try On and Marketplace announcement films; the
   stage-2 mocks remain labelled placeholders.
-- Slides 16 and 17 are native and were imported from
-  `DigitalMate-enhancements-with-game-and-learn.pptx`: the 24 game (16) and Learn This (17). Their
-  plaques are normalised to **DIGITALMATE ANDROID** / **DIGITALMATE**; slide 16's product chip is
+- Slides 18 and 19 are native and were imported from
+  `DigitalMate-enhancements-with-game-and-learn.pptx`: the 24 game (18) and Learn This (19). Their
+  plaques are normalised to **DIGITALMATE ANDROID** / **DIGITALMATE**; slide 18's product chip is
   `PRODUCT · HARMONYOS`.
-- Slide 10 is the final approved design placed as a single 1600x1000 image, exactly as drawn:
+- Slide 12 is the final approved design placed as a single 1600x1000 image, exactly as drawn:
   one main box, the stop-conditions inset, the DM rail and the `why it stops` connector.
   Its text is intentionally not editable.
-- Page 9: the anchor-as-tool loop is the half that ships, so the DM rail is connected to Part 2
-  with an elbow arrow. Page 10: the reranker is the half that ships, so the arrow comes from Part 1.
-- Slides 19, 20, 21, 24 and 25 use the same reading: the competitor card is grey and dashed (a
+- Page 11: the anchor-as-tool loop is the half that ships, so the DM rail is connected to Part 2
+  with an elbow arrow. Page 12: the reranker is the half that ships, so the arrow comes from Part 1.
+- Slides 21, 22, 23, 26 and 27 use the same reading: the competitor card is grey and dashed (a
   reference), the HOPA card carries the clay edge and the only arrow into DigitalMate (the work). All
   copy is the same as before.
 - Slide 2 is two equal product cards: DigitalMate on HarmonyOS (the original and the source of truth)
@@ -125,18 +128,18 @@ placeholders.
 - The tree-model slide (Reranker) is the plain-English version of the 14:45 guarded-controller
   video: look, guess, block, follow, check, stop; two tries, 7 taps then 4. The stop-conditions
   inset is connected to the Stop step.
-- Slide 18 is the research opener: four apps studied (Meta Muse, Grok Bot, OpenAI, Instinct) and
+- Slide 20 is the research opener: four apps studied (Meta Muse, Grok Bot, OpenAI, Instinct) and
   three patterns seen in all four: many surfaces, other app users in the loop, and connection with
   the outside (content/tasks come in; you can use and research them from outside). The result line is
   the only forward-looking DigitalMate mention: features were first built in DigitalMate Android, then each
   can go into DigitalMate.
-- Slide 12 is native and designed in the deck's card grammar: a product card with the Plan Mode phone,
+- Slide 14 is native and designed in the deck's card grammar: a product card with the Plan Mode phone,
   a large line over the grid ("A cancelled train becomes 1 request and a 4-task plan"), four feature
   cards in 2x2 (trigger, request, plan, where it runs) and a data strip (4 tasks, 1 sentence, 1
   approval, 0 per-step prompts). Source copy: `plan.pptx`; no TBD placeholder remains.
-- Slide 13 is the supplied `HOPA-decision-ladder-in-DigitalMate-style.pptx` page, placed as drawn: one
+- Slide 15 is the supplied `HOPA-decision-ladder-in-DigitalMate-style.pptx` page, placed as drawn: one
   dark map card (the ladder is a transparent PNG, already at 1600x1000) and four editable stat blocks.
-- Slide 14 is the section entrance for the new features: a light, typographic index of three
+- Slide 16 is the section entrance for the new features: a light, typographic index of three
   hairline-separated bands, each with a pale numeral, a thin accent bar, the feature name, one line
   and a tinted promise chip (one board, four views / one puzzle, once a day / one article, three
   depths). A small bee and one closing line sign the page; no footer.
@@ -145,6 +148,6 @@ placeholders.
 
 ## Rebuild
 
-The base layout is `build_deck.py` in the working temp folder; the Plan Mode page (11), the decision-ladder page (12), the slide 4 recap
-image, the slide 17 research page, slides 15-16, the slide 8 video and the slide 3 entrance were
+The base layout is `build_deck.py` in the working temp folder; the Plan Mode page (14), the decision-ladder page (15), the slide 4 recap
+image, the slide 19 research page, slides 18-19, the slide 11 video, the slide 3 entrance and the industry-review slides 5-6 were
 added outside that script. The deck was exported to PNG/PDF with PowerPoint for visual checks.
